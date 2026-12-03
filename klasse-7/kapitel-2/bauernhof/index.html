@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2 · Teil C + D: Bauernhof, Stadt und Land · Deutsch Klasse 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433; --teal:#1f6b75; --teal-d:#174f57; --orange:#c8552b; --blue:#3557c9;
+  --cream:#fffaf0; --card:#ffffff; --line:#cfe3e6;
+  --p-blue:#e3f0f3; --p-peach:#fbe3d3; --p-green:#e2f1e6; --p-lav:#e4e9fb;
+  --ok:#2e8b57; --ok-bg:#dff3e6; --bad:#c8402b; --bad-bg:#fbe1dc; --muted:#5d6675;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Lato,system-ui,sans-serif;font-size:17px;line-height:1.45}
+.stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--orange) 0 14px,var(--cream) 14px 22px,var(--blue) 22px 36px,var(--cream) 36px 44px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.poppins{font-family:Poppins,system-ui,sans-serif}
+header.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:28px 0 8px}
+.kicker{font-family:Poppins;font-weight:700;letter-spacing:.18em;color:var(--orange);font-size:13px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:6px 0 6px;color:var(--teal)}
+.sub{font-family:Poppins;font-weight:700;font-size:clamp(20px,3vw,28px);margin:0}
+.ru{color:var(--muted)}
+.hero-ru{font-size:19px;margin:6px 0 0}
+.hero-art{width:270px;max-width:38vw}
+@media(max-width:640px){header.hero{grid-template-columns:1fr}.hero-art{max-width:70vw;justify-self:center}}
+
+nav.chips{position:sticky;top:0;z-index:20;background:rgba(255,250,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:14px}
+nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;align-items:center}
+nav.chips a{flex:none;text-decoration:none;color:var(--teal);font-weight:700;font-size:14px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px}
+nav.chips a:hover{border-color:var(--teal)}
+.score{margin-left:auto;flex:none;font-family:Poppins;font-weight:700;background:var(--teal);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.score.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+
+section{padding:34px 0 10px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-family:Poppins;font-weight:800;display:grid;place-items:center;font-size:18px}
+.sec-head h2{margin:0;font-size:26px;color:var(--teal)}
+.sec-head p{margin:2px 0 0}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:12px;padding:8px 14px}
+.btn:hover{background:var(--p-blue)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-d)}
+.speak{cursor:pointer;border:none;background:var(--p-blue);border-radius:50%;width:36px;height:36px;font-size:17px;display:inline-grid;place-items:center;flex:none}
+.speak:hover{background:#cfe6ea}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Wortschatz */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;padding:6px 14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{perspective:900px;height:300px;cursor:pointer}
+.card .inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--line);background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.face svg{width:132px;height:132px}
+.face h3{margin:4px 0 0;font-size:21px}
+.face .pl{font-size:13px;color:var(--muted)}
+.face .r{font-size:15px;color:var(--muted);margin-top:2px}
+.face .hint{margin-top:auto;font-size:12px;color:var(--teal);font-weight:700}
+.front .speak{position:absolute;top:10px;right:10px}
+.back{transform:rotateY(180deg);justify-content:flex-start;gap:6px}
+.bubble{position:relative;background:var(--orange);color:#fff;font-family:Poppins;font-weight:800;font-size:22px;border-radius:16px;padding:8px 16px;margin:6px 0 6px}
+.bubble:after{content:"";position:absolute;left:24px;bottom:-10px;border:10px solid transparent;border-top-color:var(--orange);border-bottom:0}
+.back .rulaut{font-size:13px;color:var(--muted)}
+.back .verb{font-family:Poppins;font-weight:700;font-size:19px;color:var(--teal);margin-top:4px}
+.back .forms{font-size:14px}
+.back .forms b{color:var(--ink)}
+.back .satz{font-size:14px;font-style:italic;background:var(--p-blue);border-radius:10px;padding:6px 8px;margin-top:auto}
+.back .extra{font-size:13px;color:var(--orange);font-weight:700}
+.card.wiggle .face svg{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+
+/* Verbtabelle */
+.tbl-wrap{overflow-x:auto}
+table.verbs{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+table.verbs th{background:var(--teal);color:#fff;text-align:left;font-family:Poppins;font-size:14px;padding:10px}
+table.verbs td{padding:8px 10px;border-top:1px solid #e6eef0;font-size:16px;vertical-align:middle}
+table.verbs tr.noge td{background:#fff4e8}
+table.verbs tr.strong td{background:#eef1fd}
+table.verbs td.inf{font-weight:900}
+table.verbs td.who{font-size:14px;color:var(--muted)}
+.merke{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.merke div{border-radius:16px;padding:12px 14px;font-size:15px}
+.merke h4{margin:0 0 4px;font-family:Poppins;font-size:15px}
+.laute{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.laute div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.laute b{display:block;font-family:Poppins;color:var(--orange);font-size:16px}
+
+/* Verbinden */
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 90px;padding:6px 0}
+@media(max-width:560px){.match{gap:10px 40px}}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:10px}
+.mi{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px;cursor:pointer;height:66px;font-weight:700;font-size:18px;user-select:none;transition:background .2s,border-color .2s}
+.mi svg{width:50px;height:50px;flex:none}
+.mi.right{justify-content:center;font-family:Poppins}
+.mi:hover{border-color:var(--teal)}
+.mi.sel{border-color:var(--orange);background:var(--p-peach)}
+.mi.done{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.mi.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.feedback{min-height:28px;font-weight:700;margin-top:10px}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
+
+/* Quiz */
+.quiz-q{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px;min-height:120px}
+.quiz-q .bubble{font-size:34px;padding:14px 26px}
+.quiz-q svg{width:120px;height:120px}
+.quiz-q .qtext{font-family:Poppins;font-weight:700;font-size:24px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:620px){.opts{grid-template-columns:repeat(2,1fr)}}
+.opt{cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;font-weight:700;font-size:17px;transition:transform .15s}
+.opt:hover{transform:translateY(-3px);border-color:var(--teal)}
+.opt svg{width:90px;height:90px;display:block;margin:0 auto}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.txt{font-family:Poppins;font-size:22px;padding:22px 10px}
+.progress{height:10px;background:#e6eef0;border-radius:999px;overflow:hidden;margin:4px 0 14px}
+.progress span{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+
+/* Formen-Puzzle */
+table.puzzle{width:100%;border-collapse:separate;border-spacing:8px}
+table.puzzle th{font-family:Poppins;font-size:14px;color:var(--teal);text-align:left;padding:0 4px}
+table.puzzle td.inf{font-weight:900;font-size:18px;white-space:nowrap}
+.drop{height:48px;min-width:120px;border:2px dashed #9fc4ca;border-radius:12px;background:#f7fbfc;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;transition:background .2s}
+.drop.hover{background:var(--p-peach);border-color:var(--orange)}
+.drop.filled{border-style:solid;border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:12px;background:var(--p-blue);border-radius:14px;min-height:64px}
+.chip{background:#fff;border:2px solid var(--teal);border-radius:10px;padding:8px 12px;font-weight:700;cursor:grab;user-select:none}
+.chip.sel{background:var(--orange);color:#fff;border-color:var(--orange)}
+@media(max-width:640px){table.puzzle,table.puzzle tbody,table.puzzle tr,table.puzzle td{display:block}table.puzzle thead{display:none}table.puzzle tr{margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}table.puzzle td{margin:6px 0}.drop:before{content:attr(data-label);font-size:12px;color:var(--muted);margin-right:8px;font-weight:400}}
+
+/* Lückentext */
+.gaps{display:grid;gap:10px;counter-reset:g}
+.gap{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px;counter-increment:g;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gap:before{content:counter(g);font-family:Poppins;font-weight:800;color:var(--teal);min-width:22px}
+.gap input{font:inherit;font-weight:700;width:150px;border:none;border-bottom:3px solid var(--teal);background:var(--p-blue);border-radius:6px 6px 0 0;padding:2px 8px;color:var(--ink)}
+.gap input.ok{border-color:var(--ok);background:var(--ok-bg)}
+.gap input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.gap .h{font-size:14px;color:var(--orange);font-weight:700}
+.gap .sol{font-size:14px;color:var(--ok);font-weight:700}
+
+/* Satzbau */
+.sb-target{min-height:58px;border-bottom:3px solid var(--teal);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;align-items:center}
+.sb-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:50px}
+.tile{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:18px;cursor:pointer;user-select:none;box-shadow:0 3px 0 var(--ink)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.sb-target .tile{border-color:var(--teal);box-shadow:0 3px 0 var(--teal);color:var(--teal)}
+.sb-ru{color:var(--muted);font-size:15px;margin-bottom:6px}
+
+/* Memory */
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px}
+.mem{aspect-ratio:1/1;perspective:700px;cursor:pointer}
+.mem .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mem.open .inner,.mem.done .inner{transform:rotateY(180deg)}
+.mem .f,.mem .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mem .f{background:var(--teal);background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18) 0 18%,transparent 19%),radial-gradient(circle at 70% 70%,rgba(255,255,255,.12) 0 22%,transparent 23%);color:#fff;font-size:34px;font-family:Poppins;font-weight:800}
+.mem .b{background:#fff;border:2px solid var(--line);transform:rotateY(180deg);font-weight:700;font-size:clamp(12px,2.6vw,17px)}
+.mem .b svg{width:70%;height:auto}
+.mem .b .baby{font-size:clamp(22px,5vw,34px)}
+.mem .b small{font-weight:400;color:var(--muted);font-size:12px}
+.mem.done .b{border-color:var(--ok);background:var(--ok-bg)}
+details.spick{margin-top:14px}
+details.spick summary{cursor:pointer;font-weight:700;color:var(--teal)}
+table.fam{border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff}
+table.fam td,table.fam th{border:1px solid var(--line);padding:5px 9px;text-align:left}
+table.fam th{background:var(--p-blue);font-family:Poppins;font-size:13px}
+
+/* Sprechen */
+.speak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.speak-grid div{border-radius:16px;padding:14px;font-size:17px}
+.speak-grid b{font-family:Poppins}
+footer{padding:40px 0 30px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--teal);font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:50;transition:transform .35s;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* ===== Tabs & Kopf ===== */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,250,240,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:14px}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;align-items:center}
+.tabs button.tab{flex:none;font:inherit;font-weight:800;font-size:14px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px}
+.tabs button.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tabpane{display:none}.tabpane.on{display:block}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+.subnav a{text-decoration:none;color:var(--teal);font-weight:700;font-size:13px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px}
+.voicebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
+.voicebar select{font:inherit;font-size:14px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;max-width:260px;background:#fff}
+.partbadge{display:inline-block;font-family:Poppins;font-weight:700;font-size:12px;border-radius:6px;padding:2px 8px;color:#fff;background:var(--orange);vertical-align:middle;margin-left:6px}
+.partbadge.d{background:var(--teal)}
+.lw{color:#e0a12a;font-size:14px}
+.art-der{color:#2f5fd0}.art-die{color:#c8402b}.art-das{color:#2e8b57}
+
+/* ===== Wörterbuch ===== */
+.dict-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.dict-tools input{font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-width:240px;flex:1;max-width:380px;background:#fff}
+.dgroup{margin-top:22px}
+.dgroup h3{font-family:Poppins;font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.dgroup h3 .dot{width:12px;height:12px;border-radius:50%}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.drow{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px 10px}
+.drow svg{width:42px;height:42px;flex:none}
+.drow .t{flex:1;min-width:0}
+.drow .de{font-weight:900;font-size:17px}
+.drow .sm{font-size:13px;color:var(--muted)}
+.drow .ex{font-size:13px;font-style:italic;color:#3c4656;margin-top:2px}
+table.dverbs{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+table.dverbs th{background:var(--teal);color:#fff;text-align:left;font-family:Poppins;font-size:13px;padding:8px}
+table.dverbs td{padding:6px 8px;border-top:1px solid #e6eef0}
+table.dverbs tr.strong td{background:#eef1fd}
+.redgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.redbox{border-radius:16px;padding:12px 14px;background:#fff;border:2px solid var(--line)}
+.redbox h4{margin:0 0 6px;font-family:Poppins;color:var(--teal)}
+.redbox li{margin:5px 0;font-size:15px}
+.redbox ul{margin:0;padding-left:18px}
+.hidden{display:none!important}
+
+/* ===== Karten ===== */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.fc-tools select{font:inherit;font-weight:700;border:2px solid var(--teal);border-radius:12px;padding:7px 10px;background:#fff;color:var(--teal)}
+.seg{display:inline-flex;border:2px solid var(--teal);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-weight:700;border:none;background:#fff;color:var(--teal);padding:7px 12px;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.fc-stage{max-width:560px;margin:0 auto}
+.fc{perspective:1000px;height:330px;cursor:pointer;margin:6px 0 12px}
+.fc .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .inner{transform:rotateY(180deg)}
+.fc .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:3px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:0 8px 0 #e3ecee}
+.fc .back{transform:rotateY(180deg);background:#fdfbf6}
+.fc .big{font-family:Poppins;font-weight:700;font-size:clamp(26px,5vw,38px);line-height:1.15}
+.fc .mid{font-size:20px;margin-top:8px}
+.fc .small{font-size:15px;color:var(--muted);margin-top:6px}
+.fc .exs{font-style:italic;font-size:16px;background:var(--p-blue);border-radius:12px;padding:8px 12px;margin-top:12px}
+.fc svg{width:110px;height:110px;margin-bottom:6px}
+.fc .tap{position:absolute;bottom:12px;font-size:12px;color:var(--teal);font-weight:700}
+.fc .lwmark{position:absolute;top:12px;left:16px}
+.fc .partmark{position:absolute;top:12px;right:16px}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc-btns .btn{padding:12px;font-size:17px}
+.btn.again{border-color:#d97a2b;color:#b85d14}.btn.again:hover{background:#fdeedd}
+.btn.known{border-color:var(--ok);color:#fff;background:var(--ok)}.btn.known:hover{background:#25744a}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;margin:4px 0;font-weight:700;font-size:14px}
+.fc-audio{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.fc-done{text-align:center;padding:40px 10px}
+.fc-done .big{font-family:Poppins;font-size:30px;color:var(--teal)}
+.art-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.art-btns button{font:inherit;font-family:Poppins;font-weight:800;font-size:24px;padding:14px;border-radius:16px;cursor:pointer;background:#fff;border:3px solid}
+.art-btns .b-der{border-color:#2f5fd0;color:#2f5fd0}.art-btns .b-die{border-color:#c8402b;color:#c8402b}.art-btns .b-das{border-color:#2e8b57;color:#2e8b57}
+.art-btns button.ok{background:var(--ok-bg)}.art-btns button.bad{background:var(--bad-bg)}
+
+/* ===== Allgemeine Übungsbausteine ===== */
+.ex-intro{font-size:15px;color:var(--muted);margin:-4px 0 10px}
+.baskets{display:grid;gap:10px;margin-top:12px}
+.basket{border:2px dashed #9fc4ca;border-radius:16px;padding:10px;min-height:90px;background:#fff;cursor:pointer;transition:background .2s}
+.basket h4{margin:0 0 8px;font-family:Poppins;font-size:15px}
+.basket .in{display:flex;flex-wrap:wrap;gap:6px}
+.basket.hover{background:var(--p-peach);border-color:var(--orange)}
+.basket .chip{cursor:default;border-color:var(--ok);background:var(--ok-bg)}
+.sel-gap{font:inherit;font-weight:700;border:none;border-bottom:3px solid var(--teal);background:var(--p-blue);border-radius:6px 6px 0 0;padding:2px 4px;color:var(--ink);max-width:100%}
+.sel-gap.ok{border-color:var(--ok);background:var(--ok-bg)}.sel-gap.bad{border-color:var(--bad);background:var(--bad-bg)}
+.lines{display:grid;gap:8px}
+.line-item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.9}
+.line-item .who{font-family:Poppins;font-weight:700;color:var(--teal);margin-right:6px}
+.rf{display:grid;gap:8px}
+.rf-item{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px}
+.rf-item .s{flex:1}
+.rf-item button{font:inherit;font-weight:800;border-radius:10px;padding:6px 12px;cursor:pointer;background:#fff;border:2px solid var(--line)}
+.rf-item button.ok{background:var(--ok-bg);border-color:var(--ok)}.rf-item button.bad{background:var(--bad-bg);border-color:var(--bad)}
+.rf-item .fix{flex-basis:100%;font-size:14px;color:var(--ok);font-weight:700;margin-left:2px}
+.rf-item{flex-wrap:wrap}
+.odd{display:grid;gap:10px}
+.odd-row{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.odd-row h4{margin:0 0 8px;font-family:Poppins;font-size:15px}
+.odd-row .w{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:10px;border:2px solid var(--line);cursor:pointer;font-weight:700;background:#fff}
+.odd-row .w.ok{background:var(--ok-bg);border-color:var(--ok);text-decoration:line-through}
+.odd-row .w.bad{background:var(--bad-bg);border-color:var(--bad)}
+.snake{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
+.snake span{width:34px;height:42px;display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:20px;border-radius:8px;background:#fff;border:2px solid var(--line);cursor:pointer;user-select:none}
+.snake span.st{background:var(--orange);color:#fff;border-color:var(--orange)}
+.snake span.f{color:#fff;border-color:transparent}
+.found{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.found>span{background:#fff;border:2px solid var(--ok);border-radius:10px;padding:5px 10px;font-weight:800}
+.textbox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:17px;line-height:1.6}
+.textbox p{margin:0 0 8px}
+details.text{margin-bottom:12px}
+details.text summary{cursor:pointer;font-weight:800;color:var(--teal);padding:6px 0}
+.gram{border-radius:16px;padding:14px 16px;background:var(--p-lav);margin-bottom:12px}
+.gram h4{margin:0 0 6px;font-family:Poppins}
+.gram table{border-collapse:collapse;font-size:15px;background:#fff;margin-top:6px}
+.gram td,.gram th{border:1px solid var(--line);padding:4px 10px}
+.wa{display:inline-flex;gap:4px;margin:0 4px;vertical-align:middle}
+.wa button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:8px;padding:1px 10px;cursor:pointer}
+.wa button.ok{background:var(--ok-bg);border-color:var(--ok)}.wa button.bad{background:var(--bad-bg);border-color:var(--bad)}
+.disc{border-radius:20px;padding:20px;background:#fff;border:3px solid var(--teal);text-align:center}
+.disc .these{font-family:Poppins;font-weight:700;font-size:24px;margin:8px 0 14px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left}
+@media(max-width:700px){.steps3{grid-template-columns:1fr}}
+.steps3 div{border-radius:14px;padding:10px 12px;font-size:15px}
+.steps3 b{font-family:Poppins;display:block}
+textarea.write{width:100%;min-height:120px;font:inherit;border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="kicker">DEUTSCH · KLASSE 7 · KAPITEL 2 · TEIL C + D</div>
+      <h1>Bauernhof, Stadt und Land</h1>
+      <p class="sub">Auf dem Bauernhof · In der Stadt oder auf dem Lande?</p>
+      <p class="hero-ru ru">Ферма и животные, жизнь в городе и в деревне: плюсы и минусы · Учебник с. 101–121</p>
+      <div class="voicebar">🔊 Stimme: <select id="voiceSel"><option value="">Standard (Deutsch)</option></select>
+        <span>Звук на телефоне включить!</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 300 170" aria-hidden="true">
+<circle cx="236" cy="40" r="30" fill="#fbe3d3"/>
+<rect x="18" y="58" width="34" height="100" fill="#1f6b75"/><rect x="58" y="34" width="38" height="124" fill="#174f57"/><rect x="100" y="76" width="28" height="82" fill="#1f6b75"/>
+<g fill="#fffaf0"><rect x="25" y="68" width="7" height="8"/><rect x="38" y="68" width="7" height="8"/><rect x="25" y="86" width="7" height="8"/><rect x="38" y="86" width="7" height="8"/><rect x="25" y="104" width="7" height="8"/><rect x="38" y="104" width="7" height="8"/>
+<rect x="66" y="46" width="8" height="9"/><rect x="80" y="46" width="8" height="9"/><rect x="66" y="64" width="8" height="9"/><rect x="80" y="64" width="8" height="9"/><rect x="66" y="82" width="8" height="9"/><rect x="80" y="82" width="8" height="9"/><rect x="66" y="100" width="8" height="9"/><rect x="80" y="100" width="8" height="9"/>
+<rect x="106" y="86" width="6" height="7"/><rect x="117" y="86" width="6" height="7"/><rect x="106" y="102" width="6" height="7"/><rect x="117" y="102" width="6" height="7"/></g>
+<path d="M136 156 Q200 138 290 150" fill="none" stroke="#7fbf72" stroke-width="6"/>
+<rect x="160" y="88" width="70" height="66" fill="#c8552b"/><path d="M152 92 L195 56 L238 92Z" fill="#8e3a1d"/>
+<rect x="183" y="112" width="24" height="42" fill="#fffaf0"/><path d="M183 112 L207 154 M207 112 L183 154" stroke="#c8552b" stroke-width="3.5"/>
+<rect x="188" y="70" width="14" height="12" fill="#fffaf0"/>
+<g transform="translate(236 118) scale(.36)"><circle cx="60" cy="64" r="32" fill="#f7c1c1" stroke="#1d2433" stroke-width="5"/><ellipse cx="60" cy="74" rx="15" ry="11" fill="#f2a0a0" stroke="#1d2433" stroke-width="5"/><circle cx="48" cy="54" r="4" fill="#1d2433"/><circle cx="72" cy="54" r="4" fill="#1d2433"/></g>
+<circle cx="278" cy="146" r="8" fill="#ffd84d" stroke="#1d2433" stroke-width="2"/><circle cx="273" cy="137" r="5.5" fill="#ffd84d" stroke="#1d2433" stroke-width="2"/><path d="M268 137 L263 139 L268 141Z" fill="#f29a1e"/>
+<path d="M10 160 H292" stroke="#1d2433" stroke-width="4"/></svg>
+  </header>
+</div>
+
+<nav class="tabs"><div class="wrap">
+  <button class="tab on" data-tab="woerterbuch">📖 Wörterbuch</button>
+  <button class="tab" data-tab="karten">🃏 Karten</button>
+  <button class="tab" data-tab="tiere">🐄 Tiere &amp; Laute</button>
+  <button class="tab" data-tab="hof">🚜 Auf dem Bauernhof</button>
+  <button class="tab" data-tab="stadtland">🏙️ Stadt oder Land?</button>
+  <button class="tab" data-tab="sprechen">💬 Sprechen</button>
+  <span class="score" id="score">⭐ 0</span>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= WÖRTERBUCH ================= -->
+<div class="tabpane on" id="tab-woerterbuch">
+<section>
+  <div class="sec-head"><div class="num">📖</div><div>
+    <h2>Wörterbuch: Teil C und D</h2>
+    <p class="ru">Все слова темы. <span class="lw">★</span> — слова из Lernwortschatz учебника (с. 109–110, 120–121). Нажми 🔊, чтобы послушать слово и пример.</p>
+  </div></div>
+  <div class="dict-tools">
+    <input id="dSearch" type="search" placeholder="Suchen … / Поиск …" aria-label="Suchen">
+    <div class="filters" id="dFilter" style="margin:0">
+      <button class="on" data-f="alle">Alle</button><button data-f="C">Teil C: Bauernhof</button><button data-f="D">Teil D: Stadt &amp; Land</button><button data-f="lw">nur ★</button>
+    </div>
+  </div>
+  <p class="ru" style="font-size:14px;margin:4px 0 0">Артикли цветом: <b class="art-der">der</b> · <b class="art-die">die</b> · <b class="art-das">das</b></p>
+  <div id="dNouns"></div>
+  <div class="dgroup" data-sec="verbs"><h3><span class="dot" style="background:#1d2433"></span>Verben <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· глаголы (3 формы)</span></h3>
+    <div class="tbl-wrap"><table class="dverbs" id="dVerbs"><thead><tr><th></th><th>Infinitiv</th><th>er / sie / es</th><th>Präteritum</th><th>Perfekt</th><th>Russisch</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="ru" style="font-size:13px;margin:6px 0 0">Голубым — сильные глаголы. Перфект с <b>ist</b>: fahren, aufwachsen, umziehen (движение, изменение состояния).</p>
+  </div>
+  <div class="dgroup" data-sec="adj"><h3><span class="dot" style="background:#e0a12a"></span>Adjektive <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· прилагательные</span></h3><div class="dgrid" id="dAdj"></div></div>
+  <div class="dgroup" data-sec="aus"><h3><span class="dot" style="background:#8e3a1d"></span>Ausdrücke <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· выражения</span></h3><div class="dgrid" id="dAus"></div></div>
+  <div class="dgroup" data-sec="red"><h3><span class="dot" style="background:#1f6b75"></span>Redemittel <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· речевые обороты</span></h3><div class="redgrid" id="dRed"></div></div>
+</section>
+</div>
+
+<!-- ================= KARTEN ================= -->
+<div class="tabpane" id="tab-karten">
+<section>
+  <div class="sec-head"><div class="num">🃏</div><div>
+    <h2>Karten: Wörter lernen</h2>
+    <p class="ru">Карточки: нажми на карточку, чтобы перевернуть. «Gewusst» — знаю, «Nochmal» — карточка вернётся позже. Клавиши: пробел — перевернуть, ← nochmal, → gewusst.</p>
+  </div></div>
+  <div class="fc-tools">
+    <select id="fcDeck" aria-label="Kartenstapel"></select>
+    <div class="seg" id="fcMode"><button class="on" data-m="karten">Karten</button><button data-m="artikel">Artikel erraten</button></div>
+    <div class="seg" id="fcDir"><button class="on" data-d="de">Deutsch → Russisch</button><button data-d="ru">Russisch → Deutsch</button></div>
+    <button class="btn" id="fcShuffle">Neu mischen ↻</button>
+  </div>
+  <div class="fc-stage">
+    <div class="fc-meta"><span id="fcInfo"></span><span id="fcKnown"></span></div>
+    <div class="progress"><span id="fcBar"></span></div>
+    <div id="fcArea"></div>
+  </div>
+</section>
+</div>
+
+<!-- ================= TIERE & LAUTE ================= -->
+<div class="tabpane" id="tab-tiere">
+  <div class="subnav"><a href="#wortschatz">Tiere</a><a href="#verben">Verben</a><a href="#verbinden">Verbinden</a><a href="#quiz">Wer ist das?</a><a href="#raetsel">Tierrätsel</a><a href="#formen">Formen</a><a href="#luecken">Lücken</a><a href="#satzbau">Sätze</a><a href="#memory">Memory</a></div>
+  <section id="wortschatz">
+  <div class="sec-head"><div class="num">1</div><div>
+    <h2>Wörter: Wer lebt hier?</h2>
+    <p class="ru">Нажми на карточку: увидишь, как «говорит» животное. 🔊 — послушать.</p>
+  </div></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<!-- 2 VERBEN -->
+<section id="verben">
+  <div class="sec-head"><div class="num">2</div><div>
+    <h2>Tierlaute: Verben mit allen Formen</h2>
+    <p class="ru">Глаголы «речи» животных: инфинитив, 3-е лицо, претерит, перфект.</p>
+  </div></div>
+  <div class="tbl-wrap"><table class="verbs" id="verbtable">
+    <thead><tr><th>Infinitiv</th><th>er / sie / es</th><th>Präteritum</th><th>Perfekt</th><th>Wer?</th><th>Russisch</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="merke">
+    <div style="background:var(--p-green)"><h4>Immer mit „hat“</h4>Alle Tierlaut-Verben bilden das Perfekt mit <b>haben</b>: <i>Der Hund hat gebellt.</i><br><span class="ru">Все эти глаголы — с hat.</span></div>
+    <div style="background:var(--p-peach)"><h4>Ohne ge-! ⚠️</h4><b>miauen → hat miaut</b>, <b>iahen → hat iaht</b>. Die Betonung ist nicht auf der 1. Silbe, wie bei <i>studieren → hat studiert</i>.<br><span class="ru">Ударение не на первом слоге → без ge-.</span></div>
+    <div style="background:var(--p-lav)"><h4>Stark: 3 Formen lernen</h4><b>singen – sang – hat gesungen</b><br><b>rufen – rief – hat gerufen</b><br><span class="ru">Сильные глаголы: меняют гласную.</span></div>
+    <div style="background:var(--p-blue)"><h4>Lustig 😄</h4><b>meckern</b> = блеять, aber auch: ворчать, жаловаться.<br><i>Mein Opa meckert immer über das Wetter.</i></div>
+  </div>
+  <h3 class="poppins" style="margin:22px 0 0;color:var(--teal);font-size:19px">Russisch – Deutsch: Wie klingt das?</h3>
+  <p class="ru" style="margin:2px 0 0">По-немецки животные «говорят» иначе, чем по-русски.</p>
+  <div class="laute" id="laute"></div>
+</section>
+
+<!-- 3 VERBINDEN -->
+<section id="verbinden">
+  <div class="sec-head"><div class="num">3</div><div>
+    <h2>Verbinde: Tier und Verb</h2>
+    <p class="ru">Нажми на животное, потом на глагол. Правильная пара соединится линией.</p>
+  </div></div>
+  <div class="box">
+    <div class="match" id="match"><svg class="lines" id="lines"></svg><div class="col" id="mL"></div><div class="col" id="mR"></div></div>
+    <div class="feedback" id="mFb"></div>
+    <div class="row"><button class="btn primary" id="mNew">Neue Runde ↻</button></div>
+  </div>
+</section>
+
+<!-- 4 QUIZ -->
+<section id="quiz">
+  <div class="sec-head"><div class="num">4</div><div>
+    <h2>Wer ist das? Was macht es?</h2>
+    <p class="ru">Слушай звук и выбери животное — или выбери, что делает животное.</p>
+  </div></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><b id="qCount">Frage 1 / 10</b><span id="qRight" class="ru"></span></div>
+    <div class="progress"><span id="qBar"></span></div>
+    <div class="quiz-q" id="qQ"></div>
+    <div class="opts" id="qO"></div>
+    <div class="feedback" id="qFb"></div>
+    <div class="row"><button class="btn primary" id="qNext" style="display:none">Weiter →</button><button class="btn" id="qRestart" style="display:none">Noch einmal ↻</button></div>
+  </div>
+</section>
+
+<!-- 5 FORMEN -->
+<section id="formen">
+  <div class="sec-head"><div class="num">5</div><div>
+    <h2>Formen-Puzzle</h2>
+    <p class="ru">Перетащи формы в таблицу (или нажми на форму, потом на клетку).</p>
+  </div></div>
+  <div class="box">
+    <table class="puzzle" id="pz"><thead><tr><th>Infinitiv</th><th>er / sie / es</th><th>Präteritum</th><th>Perfekt</th></tr></thead><tbody></tbody></table>
+    <div class="pool" id="pzPool"></div>
+    <div class="feedback" id="pzFb"></div>
+    <div class="row"><button class="btn primary" id="pzNew">Neue Verben ↻</button></div>
+  </div>
+</section>
+
+<!-- 6 LÜCKEN -->
+<section id="luecken">
+  <div class="sec-head"><div class="num">6</div><div>
+    <h2>Ergänze das Verb in der richtigen Form</h2>
+    <p class="ru">Вставь глагол в нужной форме. Подсказка: инфинитив и время.</p>
+  </div></div>
+  <div class="gaps" id="gaps"></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="gCheck">Prüfen ✓</button><button class="btn" id="gShow">Lösungen zeigen</button><button class="btn" id="gReset">Leeren</button></div>
+  <div class="feedback" id="gFb"></div>
+</section>
+
+<!-- 7 SATZBAU -->
+<section id="satzbau">
+  <div class="sec-head"><div class="num">7</div><div>
+    <h2>Bilde Sätze im Perfekt</h2>
+    <p class="ru">Нажимай на слова по порядку. Нажми на слово в строке, чтобы убрать его.</p>
+  </div></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><b id="sbCount"></b></div>
+    <div class="sb-ru" id="sbRu"></div>
+    <div class="sb-target" id="sbT"></div>
+    <div class="sb-pool" id="sbP"></div>
+    <div class="feedback" id="sbFb"></div>
+    <div class="row"><button class="btn primary" id="sbCheck">Prüfen ✓</button><button class="btn" id="sbNext">Nächster Satz →</button></div>
+  </div>
+</section>
+
+<!-- 8 MEMORY -->
+<section id="memory">
+  <div class="sec-head"><div class="num">8</div><div>
+    <h2>Memory: Tier und Tierkind</h2>
+    <p class="ru">Найди пары: взрослое животное и его детёныш.</p>
+  </div></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="memInfo">Züge: 0</b><button class="btn" id="memNew">Neues Spiel ↻</button></div>
+    <div class="memory" id="mem"></div>
+    <details class="spick"><summary>Spickzettel: Tierfamilien (шпаргалка)</summary>
+      <table class="fam"><tr><th>Vater</th><th>Mutter</th><th>Kind</th><th>Russisch (Kind)</th></tr>
+      <tr><td>der Stier</td><td>die Kuh</td><td>das Kalb</td><td>телёнок</td></tr>
+      <tr><td>der Eber</td><td>die Sau</td><td>das Ferkel</td><td>поросёнок</td></tr>
+      <tr><td>der Schafbock</td><td>das Schaf</td><td>das Lamm</td><td>ягнёнок</td></tr>
+      <tr><td>der Ziegenbock</td><td>die Ziege</td><td>das Zicklein</td><td>козлёнок</td></tr>
+      <tr><td>der Hengst</td><td>die Stute</td><td>das Fohlen</td><td>жеребёнок</td></tr>
+      <tr><td>der Hahn</td><td>die Henne</td><td>das Küken</td><td>цыплёнок</td></tr>
+      <tr><td>der Rüde</td><td>die Hündin</td><td>der Welpe</td><td>щенок</td></tr>
+      <tr><td>der Kater</td><td>die Katze</td><td>das Kätzchen</td><td>котёнок</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+  <section id="raetsel">
+    <div class="sec-head"><div class="num">9</div><div>
+      <h2>Tierrätsel</h2>
+      <p class="ru">Загадки, как в упр. 4 на с. 102. Прочитай и угадай животное. Потом придумай свою загадку!</p>
+    </div></div>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><b id="rCount"></b><span class="ru" id="rRight"></span></div>
+      <div class="textbox" id="rText" style="margin:10px 0 14px;font-size:20px"></div>
+      <div class="opts" id="rOpts"></div>
+      <div class="feedback" id="rFb"></div>
+      <div class="row"><button class="btn primary" id="rNext">Nächstes Rätsel →</button></div>
+      <p class="ru" style="font-size:14px;margin:14px 0 0"><b>Твоя очередь:</b> Mein Tier ist größer / kleiner als … Es hat … Es ist … Es <i>muht / kräht …</i></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= AUF DEM BAUERNHOF ================= -->
+<div class="tabpane" id="tab-hof">
+  <div class="subnav"><a href="#h-schlange">Wortschlange</a><a href="#h-vieh">Vieh oder Geflügel</a><a href="#h-reime">Reime</a><a href="#h-odd">Was passt nicht?</a><a href="#h-gaben">Was geben uns die Tiere?</a><a href="#h-pitty">Pitty Blue</a><a href="#h-praet">Präteritum</a><a href="#h-bio">Biobauernhof</a></div>
+
+  <section id="h-schlange">
+    <div class="sec-head"><div class="num">1</div><div><h2>Wortschlange <span class="partbadge">S. 101, 1a</span></h2>
+      <p class="ru">Найди 9 животных в «змейке»: нажми на первую и на последнюю букву слова.</p></div></div>
+    <div class="box"><div class="snake" id="snake"></div><div class="found" id="snakeFound"></div><div class="feedback" id="snakeFb"></div></div>
+  </section>
+
+  <section id="h-vieh">
+    <div class="sec-head"><div class="num">2</div><div><h2>Vieh oder Geflügel? <span class="partbadge">S. 101, 1b</span></h2>
+      <p class="ru">Скот или птица? Нажми на слово, потом на корзину (или перетащи).</p></div></div>
+    <div class="box" id="sortVieh"></div>
+  </section>
+
+  <section id="h-reime">
+    <div class="sec-head"><div class="num">3</div><div><h2>Ergänze die Reime <span class="partbadge">S. 101, 2a</span></h2>
+      <p class="ru">Дополни стишки: выбери животное, которое рифмуется.</p></div></div>
+    <div id="reime"></div>
+  </section>
+
+  <section id="h-odd">
+    <div class="sec-head"><div class="num">4</div><div><h2>Was passt nicht in die Reihe? <span class="partbadge">S. 101–102, 2b</span></h2>
+      <p class="ru">Нажми на <b>все</b> слова, которые не подходят.</p></div></div>
+    <div class="odd" id="odd"></div>
+  </section>
+
+  <section id="h-gaben">
+    <div class="sec-head"><div class="num">5</div><div><h2>Was geben uns die Tiere? <span class="partbadge">S. 106, 5b</span></h2>
+      <p class="ru">Что нам дают животные? Распредели продукты.</p></div></div>
+    <div class="box" id="sortGaben"></div>
+    <div class="gram" style="margin-top:12px;background:var(--p-green)"><h4>Sag es so!</h4>
+      Ich finde Kühe wichtig, denn sie geben uns Milch. · Aus Milch kann man Käse, Quark und Sahne machen. · Aus Schweinefleisch stellt man Wurst und Schinken her. · Aus Federn macht man Kissen. · Aus Wolle strickt man warme Pullover.</div>
+  </section>
+
+  <section id="h-pitty">
+    <div class="sec-head"><div class="num">6</div><div><h2>Pitty Blue auf dem Bauernhof <span class="partbadge">S. 103–105, 5a</span></h2>
+      <p class="ru">Прочитай текст в учебнике. Richtig oder falsch? Потом заполни таблицу.</p></div></div>
+    <div class="rf" id="rfPitty"></div>
+    <h3 class="poppins" style="color:var(--teal);margin:18px 0 8px">Ergänze das Raster</h3>
+    <div class="lines" id="pittyTable"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-check="pittyTable">Prüfen ✓</button></div>
+    <div class="feedback" id="pittyTableFb"></div>
+  </section>
+
+  <section id="h-praet">
+    <div class="sec-head"><div class="num">7</div><div><h2>Präteritum-Detektiv <span class="partbadge">S. 102, Beachte!</span></h2>
+      <p class="ru">В сказках и рассказах о прошлом используют <b>претерит</b>. Эти формы — из текста о Pitty Blue. Напиши инфинитив.</p></div></div>
+    <div class="gaps" id="praet"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="praetCheck">Prüfen ✓</button><button class="btn" id="praetShow">Lösungen zeigen</button></div>
+    <div class="feedback" id="praetFb"></div>
+  </section>
+
+  <section id="h-bio">
+    <div class="sec-head"><div class="num">8</div><div><h2>Auf einem Biobauernhof <span class="partbadge">S. 106–108, 7a</span></h2>
+      <p class="ru">Кто что делает на экоферме? Выбери занятие для каждого члена семьи.</p></div></div>
+    <div class="lines" id="bio"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-check="bio">Prüfen ✓</button></div>
+    <div class="feedback" id="bioFb"></div>
+    <h3 class="poppins" style="color:var(--teal);margin:18px 0 8px">Richtig oder falsch?</h3>
+    <div class="rf" id="rfBio"></div>
+  </section>
+</div>
+
+<!-- ================= STADT ODER LAND ================= -->
+<div class="tabpane" id="tab-stadtland">
+  <div class="subnav"><a href="#s-wieals">wie oder als</a><a href="#s-komp">Komparativ</a><a href="#s-mehr">Wo gibt es mehr?</a><a href="#s-streit">Streitgespräche</a><a href="#s-text">Text: Vorteile</a><a href="#s-dialog">Dialog</a><a href="#s-pro">Pro und Contra</a><a href="#s-wer">Wer sagt das?</a><a href="#s-red">Redemittel</a><a href="#s-fremd">Die fremde Stadt</a></div>
+
+  <section id="s-wieals">
+    <div class="sec-head"><div class="num">1</div><div><h2>Vergleichen: wie oder als? <span class="partbadge d">S. 110–111, 1a–b</span></h2>
+      <p class="ru">Выбери: wie или als.</p></div></div>
+    <div class="gram"><h4>Merk dir!</h4>
+      <b>so (genauso) groß wie</b> — такой же большой, как: <i>Der Baum ist so hoch wie das Haus.</i><br>
+      <b>nicht so groß wie</b> — не такой большой, как<br>
+      <b>größer als</b> — больше, чем: <i>Die Kuh ist größer als die Ziege.</i><br>
+      <span class="ru">Положительная степень + <b>wie</b>, сравнительная (-er) + <b>als</b>.</span></div>
+    <div class="lines" id="wieals"></div>
+  </section>
+
+  <section id="s-komp">
+    <div class="sec-head"><div class="num">2</div><div><h2>Komparativ oder Positiv? <span class="partbadge d">S. 113–114, 3c</span></h2>
+      <p class="ru">Вставь прилагательное в нужной форме. Подсказка в скобках.</p></div></div>
+    <div class="gram"><h4>Komparativ: -er (+ Umlaut)</h4>
+      <table><tr><th>Positiv</th><th>Komparativ</th><th>Positiv</th><th>Komparativ</th></tr>
+      <tr><td>ruhig</td><td>ruhiger</td><td>groß</td><td>größer</td></tr>
+      <tr><td>schmutzig</td><td>schmutziger</td><td>alt / jung</td><td>älter / jünger</td></tr>
+      <tr><td>gefährlich</td><td>gefährlicher</td><td>teuer</td><td>teurer</td></tr>
+      <tr><td>interessant</td><td>interessanter</td><td><b>gut</b></td><td><b>besser</b></td></tr>
+      <tr><td>laut</td><td>lauter</td><td><b>viel</b></td><td><b>mehr</b></td></tr>
+      <tr><td>schön</td><td>schöner</td><td><b>gern</b></td><td><b>lieber</b></td></tr></table></div>
+    <div class="gaps" id="komp"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="kompCheck">Prüfen ✓</button><button class="btn" id="kompShow">Lösungen zeigen</button></div>
+    <div class="feedback" id="kompFb"></div>
+  </section>
+
+  <section id="s-mehr">
+    <div class="sec-head"><div class="num">3</div><div><h2>Wo gibt es mehr? <span class="partbadge d">S. 111, 2a</span></h2>
+      <p class="ru">Чего больше в городе, а чего в деревне? Потом обсуди: «Ich bin sicher, in der Stadt gibt es mehr …»</p></div></div>
+    <div class="box" id="sortMehr"></div>
+  </section>
+
+  <section id="s-streit">
+    <div class="sec-head"><div class="num">4</div><div><h2>Streitgespräche <span class="partbadge d">S. 112–113, 3a–b</span></h2>
+      <p class="ru">Дополни диалоги выражениями из рамки. Потом разыграйте их в парах.</p></div></div>
+    <h3 class="poppins" style="margin:0 0 8px">„Das Dorf ist schön“</h3>
+    <div class="lines" id="streit1"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-check="streit1">Prüfen ✓</button><button class="btn" data-say-dialog="streit1">🔊 Dialog anhören</button></div>
+    <div class="feedback" id="streit1Fb"></div>
+    <h3 class="poppins" style="margin:20px 0 8px">„Die Stadt ist schön“</h3>
+    <div class="lines" id="streit2"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-check="streit2">Prüfen ✓</button><button class="btn" data-say-dialog="streit2">🔊 Dialog anhören</button></div>
+    <div class="feedback" id="streit2Fb"></div>
+  </section>
+
+  <section id="s-text">
+    <div class="sec-head"><div class="num">5</div><div><h2>Das Leben in der Stadt hat viele Vorteile <span class="partbadge d">S. 115, 5</span></h2>
+      <p class="ru">Richtig oder falsch? По тексту на с. 115.</p></div></div>
+    <div class="rf" id="rfStadt"></div>
+  </section>
+
+  <section id="s-dialog">
+    <div class="sec-head"><div class="num">6</div><div><h2>Ilja und Nika <span class="partbadge d">S. 115–116, 6b</span></h2>
+      <p class="ru">Дополни диалог репликами Ники.</p></div></div>
+    <div class="lines" id="dialog"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-check="dialog">Prüfen ✓</button><button class="btn" data-say-dialog="dialog">🔊 Dialog anhören</button></div>
+    <div class="feedback" id="dialogFb"></div>
+  </section>
+
+  <section id="s-pro">
+    <div class="sec-head"><div class="num">7</div><div><h2>Pro und Contra <span class="partbadge d">S. 118, 8a</span></h2>
+      <p class="ru">Распредели аргументы: плюсы и минусы жизни в городе и в деревне.</p></div></div>
+    <div class="box" id="sortPro"></div>
+  </section>
+
+  <section id="s-wer">
+    <div class="sec-head"><div class="num">8</div><div><h2>Wer sagt das? <span class="partbadge d">S. 118–119, 8a</span></h2>
+      <p class="ru">Кто из ребят так думает? Lena, Max, Andrej, Maria или Wladimir?</p></div></div>
+    <div class="lines" id="wer"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-check="wer">Prüfen ✓</button></div>
+    <div class="feedback" id="werFb"></div>
+  </section>
+
+  <section id="s-red">
+    <div class="sec-head"><div class="num">9</div><div><h2>Redemittel sortieren</h2>
+      <p class="ru">Согласие, возражение, недостатки или желание? Распредели фразы.</p></div></div>
+    <div class="box" id="sortRed"></div>
+  </section>
+
+  <section id="s-fremd">
+    <div class="sec-head"><div class="num">10</div><div><h2>Die fremde Stadt <span class="partbadge d">S. 120, 9a–b</span></h2>
+      <p class="ru">Прочитай начало истории. Мальчик — горожанин или сельский житель?</p></div></div>
+    <div class="textbox"><p><i>Wenn er im Hof nach seiner Mutter ruft, hört sie ihn im 11. Stock nicht. Den Klingelknopf an der Haustür kann er kaum erreichen. Seine Angelrute braucht er nicht mehr: Allein an den Fluss gehen darf er nicht. Nein! Er mag hier nicht sein! Er will wieder zurück nach Haus!</i></p></div>
+    <div class="row" style="margin:12px 0"><button class="btn" data-fremd="stadt">ein Stadtmensch</button><button class="btn" data-fremd="land">ein Landmensch</button></div>
+    <div class="feedback" id="fremdFb"></div>
+    <p><b>Schreib weiter!</b> <span class="ru">Продолжи историю (8–10 предложений). Идеи:</span></p>
+    <ol style="margin-top:0"><li>Der Junge will sich die Stadt ansehen. Er verläuft sich, weint. Ein alter Mann fragt ihn: „Warum weinst du?“ …</li><li>Der Junge will heimlich in sein Dorf. …</li></ol>
+    <textarea class="write" placeholder="Es war einmal … / Der Junge …"></textarea>
+    <p class="ru" style="font-size:13px">Текст не сохраняется — перепиши его в тетрадь. Помни: в рассказах — Präteritum (er ging, er sah, er weinte …).</p>
+  </section>
+</div>
+
+<!-- ================= SPRECHEN ================= -->
+<div class="tabpane" id="tab-sprechen">
+  <section>
+    <div class="sec-head"><div class="num">1</div><div><h2>Diskussion: Stadt oder Land? <span class="partbadge d">S. 119, 8c</span></h2>
+      <p class="ru">Вытяни тезис. Один говорит в 3 шага, второй соглашается или возражает (фраза на карточке).</p></div></div>
+    <div class="disc">
+      <div class="tag" style="background:var(--p-peach);color:var(--orange)">Behauptung · утверждение</div>
+      <div class="these" id="these">Ich glaube, das Leben auf dem Land ist gesünder.</div>
+      <div class="steps3">
+        <div style="background:var(--p-blue)"><b>Schritt 1: Behauptung</b>Ich glaube, … ist besser / schöner / leichter …</div>
+        <div style="background:var(--p-green)"><b>Schritt 2: Begründung</b>…, denn man kann dort …</div>
+        <div style="background:var(--p-lav)"><b>Schritt 3: Beispiel</b>Zum Beispiel können die Menschen …</div>
+      </div>
+      <div style="margin-top:14px;font-size:17px"><b>Partner:</b> <span id="antwort">Ich bin völlig mit dir einverstanden.</span></div>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="newThese">Neue Karte ↻</button><button class="btn" id="sayThese">🔊</button></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="num">2</div><div><h2>Am Wochenende: ins Dorf oder in die Stadt? <span class="partbadge d">S. 114, 3d</span></h2>
+      <p class="ru">Назови минимум три причины.</p></div></div>
+    <div class="speak-grid">
+      <div style="background:var(--p-blue)"><b>Ich möchte …</b><br>Ich möchte ein Wochenende in einem Dorf verbringen, denn …</div>
+      <div style="background:var(--p-peach)"><b>Ich würde gern …</b><br>Ich würde am Wochenende in die Stadt fahren, denn …</div>
+      <div style="background:var(--p-green)"><b>Ich träume von …</b><br>Ich träume von einem Wochenende auf dem Bauernhof, denn …</div>
+      <div style="background:var(--p-lav)"><b>deshalb</b><br>…, deshalb würde ich gerne zwei Tage in einer Stadt verbringen.</div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="num">3</div><div><h2>Welche Tiere sind wichtiger? <span class="partbadge">S. 106, 5b</span></h2>
+      <p class="ru">Обоснуй своё мнение.</p></div></div>
+    <div class="speak-grid">
+      <div style="background:var(--p-green)"><b>Meinung</b><br>Ich finde … wichtig, denn … · … sind meiner Meinung nach wichtiger.</div>
+      <div style="background:var(--p-peach)"><b>Ohne …</b><br>Ohne … kann ich mir das Leben nicht vorstellen, denn …</div>
+      <div style="background:var(--p-blue)"><b>Sie geben uns …</b><br>Von diesen Tieren bekommen wir … · Ich esse / trinke … sehr gern.</div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="num">4</div><div><h2>Sag 6 Sätze <span class="partbadge">Tiere</span></h2>
+      <p class="ru">Используй союзы из главы 2!</p></div></div>
+    <div class="speak-grid">
+      <div style="background:var(--p-blue)"><b>sowohl … als auch</b><br>Auf dem Bauernhof gibt es sowohl … als auch …</div>
+      <div style="background:var(--p-peach)"><b>nicht nur …, sondern auch</b><br>Der Hahn kräht nicht nur am Morgen, sondern auch …</div>
+      <div style="background:var(--p-green)"><b>weder … noch</b><br>In der Stadt hört man weder Kühe muhen noch …</div>
+      <div style="background:var(--p-lav)"><b>Mein Haustier</b><br>Ich habe einen Hund / eine Katze … Er/Sie heißt … und bellt / miaut …</div>
+      <div style="background:var(--p-blue)"><b>Gestern … (Perfekt!)</b><br>Gestern hat … die ganze Nacht … <span class="ru">(gebellt? miaut? gekräht?)</span></div>
+      <div style="background:var(--p-peach)"><b>Spiel zu zweit 🎭</b><br>A macht einen Tierlaut. B sagt: „Das ist ein Esel. Der Esel iaht.“</div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="num">5</div><div><h2>Projekt: Herzlich willkommen! <span class="partbadge">S. 108, 8</span></h2>
+      <p class="ru">Подготовьте в парах презентацию: «Herzlich willkommen auf dem Bauernhof!» или «Herzlich willkommen in der Agrostadt …!»</p></div></div>
+    <div class="speak-grid">
+      <div style="background:var(--p-green)"><b>1. Wo?</b><br>Unser Bauernhof liegt … / Die Agrostadt … liegt im … Gebiet.</div>
+      <div style="background:var(--p-blue)"><b>2. Was gibt es dort?</b><br>Es gibt sowohl … als auch … Die Tiere: …</div>
+      <div style="background:var(--p-peach)"><b>3. Was kann man machen?</b><br>Man kann Traktor fahren, die Tiere füttern, Pilze suchen …</div>
+      <div style="background:var(--p-lav)"><b>4. Warum kommen?</b><br>Hier findet man Ruhe. Die Luft ist frischer als in der Stadt …</div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  Deutsch · Klasse 7 · Kapitel 2 · Teil C + D: Auf dem Bauernhof · In der Stadt oder auf dem Lande?<br>
+  Ohne Anmeldung, alles bleibt im Browser. · Kapitel 2 (Teil A + B): <a href="https://hanna1804.github.io/deutsch-uebungen/klasse-7/kapitel-2/">hanna1804.github.io/deutsch-uebungen/klasse-7/kapitel-2/</a>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- DATEN ---------- */
+const CATS = {
+  hof:  {de:'Auf dem Bauernhof', ru:'на ферме', bg:'#fbe3d3'},
+  vogel:{de:'Geflügel & Vögel', ru:'птицы', bg:'#e3f0f3'},
+  haus: {de:'Haustiere', ru:'домашние питомцы', bg:'#e4e9fb'},
+  extra:{de:'Am Teich & im Garten', ru:'у пруда и в саду', bg:'#e2f1e6'}
+};
+const A = [
+ {id:'kuh',de:'die Kuh',pl:'die Kühe',ru:'корова',cat:'hof',inf:'muhen',er:'muht',laut:'Muh!',lr:'му-у-у',satz:'Die Kuh muht auf der Weide.'},
+ {id:'schwein',de:'das Schwein',pl:'die Schweine',ru:'свинья',cat:'hof',inf:'grunzen',er:'grunzt',laut:'Grunz, grunz!',lr:'хрю-хрю',satz:'Das Schwein grunzt im Stall.'},
+ {id:'schaf',de:'das Schaf',pl:'die Schafe',ru:'овца',cat:'hof',inf:'blöken',er:'blökt',laut:'Mäh!',lr:'бе-е-е',satz:'Das Schaf blökt auf der Wiese.'},
+ {id:'ziege',de:'die Ziege',pl:'die Ziegen',ru:'коза',cat:'hof',inf:'meckern',er:'meckert',laut:'Meck, meck!',lr:'ме-е-е',satz:'Die Ziege meckert am Zaun.'},
+ {id:'pferd',de:'das Pferd',pl:'die Pferde',ru:'лошадь',cat:'hof',inf:'wiehern',er:'wiehert',laut:'Wihihi!',lr:'и-го-го',satz:'Das Pferd wiehert laut.'},
+ {id:'esel',de:'der Esel',pl:'die Esel',ru:'осёл',cat:'hof',inf:'iahen',er:'iaht',laut:'I-ah!',lr:'иа-иа',satz:'Der Esel iaht im Stall.'},
+ {id:'huhn',de:'das Huhn',pl:'die Hühner',ru:'курица',cat:'vogel',inf:'gackern',er:'gackert',laut:'Gack, gack!',lr:'ко-ко-ко',satz:'Das Huhn gackert, es hat ein Ei gelegt.'},
+ {id:'hahn',de:'der Hahn',pl:'die Hähne',ru:'петух',cat:'vogel',inf:'krähen',er:'kräht',laut:'Kikeriki!',lr:'кукареку',satz:'Der Hahn kräht am Morgen.'},
+ {id:'kueken',de:'das Küken',pl:'die Küken',ru:'цыплёнок',cat:'vogel',inf:'piepsen',er:'piepst',laut:'Piep, piep!',lr:'пи-пи-пи',satz:'Das Küken piepst leise.'},
+ {id:'ente',de:'die Ente',pl:'die Enten',ru:'утка',cat:'vogel',inf:'quaken',er:'quakt',laut:'Quak, quak!',lr:'кря-кря',satz:'Die Ente quakt auf dem Teich.'},
+ {id:'gans',de:'die Gans',pl:'die Gänse',ru:'гусь',cat:'vogel',inf:'schnattern',er:'schnattert',laut:'Schnatter, schnatter!',lr:'га-га-га',satz:'Die Gänse schnattern auf dem Hof.'},
+ {id:'taube',de:'die Taube',pl:'die Tauben',ru:'голубь',cat:'vogel',inf:'gurren',er:'gurrt',laut:'Gurr, gurr!',lr:'гули-гули',satz:'Die Taube gurrt auf dem Dach.'},
+ {id:'vogel',de:'der Vogel',pl:'die Vögel',ru:'птица, птичка',cat:'vogel',inf:'zwitschern',er:'zwitschert',laut:'Tschilp, tschilp!',lr:'чик-чирик',satz:'Die Vögel zwitschern im Baum.',extra:'auch: singen – петь'},
+ {id:'kraehe',de:'die Krähe',pl:'die Krähen',ru:'ворона',cat:'vogel',inf:'krächzen',er:'krächzt',laut:'Krah, krah!',lr:'кар-кар',satz:'Die Krähe krächzt im Winter.'},
+ {id:'kuckuck',de:'der Kuckuck',pl:'die Kuckucke',ru:'кукушка',cat:'vogel',inf:'rufen',er:'ruft',laut:'Kuckuck!',lr:'ку-ку',satz:'Der Kuckuck ruft im Wald.'},
+ {id:'hund',de:'der Hund',pl:'die Hunde',ru:'собака',cat:'haus',inf:'bellen',er:'bellt',laut:'Wau, wau!',lr:'гав-гав',satz:'Der Hund bellt am Tor.'},
+ {id:'katze',de:'die Katze',pl:'die Katzen',ru:'кошка',cat:'haus',inf:'miauen',er:'miaut',laut:'Miau!',lr:'мяу',satz:'Die Katze miaut an der Tür.',extra:'auch: schnurren – мурлыкать'},
+ {id:'maus',de:'die Maus',pl:'die Mäuse',ru:'мышь',cat:'haus',inf:'piepsen',er:'piepst',laut:'Piep, piep!',lr:'пи-пи',satz:'Die Maus piepst unter dem Sofa.'},
+ {id:'frosch',de:'der Frosch',pl:'die Frösche',ru:'лягушка',cat:'extra',inf:'quaken',er:'quakt',laut:'Quak, quak!',lr:'ква-ква',satz:'Der Frosch quakt im Teich.'},
+ {id:'biene',de:'die Biene',pl:'die Bienen',ru:'пчела',cat:'extra',inf:'summen',er:'summt',laut:'Summ, summ!',lr:'ж-ж-ж',satz:'Die Biene summt im Garten.'}
+];
+const V = [
+ {inf:'muhen',er:'muht',pr:'muhte',pf:'hat gemuht',ru:'мычать',who:'die Kuh'},
+ {inf:'grunzen',er:'grunzt',pr:'grunzte',pf:'hat gegrunzt',ru:'хрюкать',who:'das Schwein'},
+ {inf:'blöken',er:'blökt',pr:'blökte',pf:'hat geblökt',ru:'блеять (овца)',who:'das Schaf'},
+ {inf:'meckern',er:'meckert',pr:'meckerte',pf:'hat gemeckert',ru:'блеять (коза); ворчать',who:'die Ziege'},
+ {inf:'wiehern',er:'wiehert',pr:'wieherte',pf:'hat gewiehert',ru:'ржать',who:'das Pferd'},
+ {inf:'iahen',er:'iaht',pr:'iahte',pf:'hat iaht',ru:'кричать «иа»',who:'der Esel',t:'noge'},
+ {inf:'gackern',er:'gackert',pr:'gackerte',pf:'hat gegackert',ru:'кудахтать',who:'das Huhn'},
+ {inf:'krähen',er:'kräht',pr:'krähte',pf:'hat gekräht',ru:'кукарекать',who:'der Hahn'},
+ {inf:'piepsen',er:'piepst',pr:'piepste',pf:'hat gepiepst',ru:'пищать',who:'das Küken, die Maus'},
+ {inf:'quaken',er:'quakt',pr:'quakte',pf:'hat gequakt',ru:'крякать; квакать',who:'die Ente, der Frosch'},
+ {inf:'schnattern',er:'schnattert',pr:'schnatterte',pf:'hat geschnattert',ru:'гоготать',who:'die Gans'},
+ {inf:'gurren',er:'gurrt',pr:'gurrte',pf:'hat gegurrt',ru:'ворковать',who:'die Taube'},
+ {inf:'zwitschern',er:'zwitschert',pr:'zwitscherte',pf:'hat gezwitschert',ru:'щебетать',who:'der Vogel'},
+ {inf:'singen',er:'singt',pr:'sang',pf:'hat gesungen',ru:'петь',who:'der Vogel',t:'strong'},
+ {inf:'krächzen',er:'krächzt',pr:'krächzte',pf:'hat gekrächzt',ru:'каркать',who:'die Krähe'},
+ {inf:'rufen',er:'ruft',pr:'rief',pf:'hat gerufen',ru:'звать; куковать',who:'der Kuckuck',t:'strong'},
+ {inf:'bellen',er:'bellt',pr:'bellte',pf:'hat gebellt',ru:'лаять',who:'der Hund'},
+ {inf:'miauen',er:'miaut',pr:'miaute',pf:'hat miaut',ru:'мяукать',who:'die Katze',t:'noge'},
+ {inf:'schnurren',er:'schnurrt',pr:'schnurrte',pf:'hat geschnurrt',ru:'мурлыкать',who:'die Katze'},
+ {inf:'summen',er:'summt',pr:'summte',pf:'hat gesummt',ru:'жужжать',who:'die Biene'}
+];
+const byId = Object.fromEntries(A.map(a=>[a.id,a]));
+const verbOf = inf => V.find(v=>v.inf===inf);
+
+/* ---------- BILDER (SVG) ---------- */
+const ART = {
+kuh:`<path class="o" fill="#f3e3c3" d="M44 38 Q34 24 44 18 Q44 30 52 34Z"/><path class="o" fill="#f3e3c3" d="M76 38 Q86 24 76 18 Q76 30 68 34Z"/>
+<ellipse class="o" cx="29" cy="50" rx="13" ry="7" fill="#fff" transform="rotate(-18 29 50)"/><ellipse class="o" cx="91" cy="50" rx="13" ry="7" fill="#fff" transform="rotate(18 91 50)"/>
+<rect class="o" x="38" y="32" width="44" height="62" rx="21" fill="#fff"/><path d="M63 34 Q78 34 80 48 Q72 56 63 46Z" fill="#1d2433"/>
+<ellipse class="o" cx="60" cy="84" rx="25" ry="15" fill="#f6b8ae"/><ellipse cx="51" cy="84" rx="3" ry="4.5" fill="#1d2433"/><ellipse cx="69" cy="84" rx="3" ry="4.5" fill="#1d2433"/>
+<circle cx="50" cy="58" r="4" fill="#1d2433"/><circle cx="70" cy="58" r="4" fill="#1d2433"/>`,
+schwein:`<path class="o" fill="#f2a7a7" d="M34 46 L30 22 L52 34Z"/><path class="o" fill="#f2a7a7" d="M86 46 L90 22 L68 34Z"/>
+<circle class="o" cx="60" cy="64" r="32" fill="#f7c1c1"/><circle cx="40" cy="72" r="5" fill="#ef9a9a"/><circle cx="80" cy="72" r="5" fill="#ef9a9a"/>
+<ellipse class="o" cx="60" cy="74" rx="15" ry="11" fill="#f29f9f"/><ellipse cx="55" cy="74" rx="2.6" ry="4" fill="#1d2433"/><ellipse cx="65" cy="74" rx="2.6" ry="4" fill="#1d2433"/>
+<circle cx="48" cy="54" r="3.8" fill="#1d2433"/><circle cx="72" cy="54" r="3.8" fill="#1d2433"/>`,
+schaf:`<g fill="#fff" class="o"><circle cx="38" cy="50" r="13"/><circle cx="48" cy="34" r="13"/><circle cx="72" cy="34" r="13"/><circle cx="82" cy="50" r="13"/><circle cx="60" cy="28" r="12"/><circle cx="40" cy="70" r="12"/><circle cx="80" cy="70" r="12"/></g>
+<circle cx="60" cy="52" r="26" fill="#fff"/>
+<ellipse class="o" cx="30" cy="64" rx="11" ry="5" fill="#3b3f4a" transform="rotate(20 30 64)"/><ellipse class="o" cx="90" cy="64" rx="11" ry="5" fill="#3b3f4a" transform="rotate(-20 90 64)"/>
+<ellipse class="o" cx="60" cy="70" rx="17" ry="24" fill="#3b3f4a"/>
+<circle cx="53" cy="66" r="4" fill="#fff"/><circle cx="67" cy="66" r="4" fill="#fff"/><circle cx="53.5" cy="66.5" r="2" fill="#1d2433"/><circle cx="67.5" cy="66.5" r="2" fill="#1d2433"/>
+<path d="M54 84 Q60 89 66 84" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g fill="#fff" class="o"><circle cx="50" cy="48" r="9"/><circle cx="70" cy="48" r="9"/><circle cx="60" cy="45" r="9"/></g><circle cx="60" cy="50" r="7" fill="#fff"/>`,
+ziege:`<path class="o" fill="#c9b79c" d="M48 38 Q38 12 58 16 Q50 24 55 36Z"/><path class="o" fill="#c9b79c" d="M72 38 Q82 12 62 16 Q70 24 65 36Z"/>
+<ellipse class="o" cx="31" cy="50" rx="14" ry="6" fill="#efe6d8" transform="rotate(12 31 50)"/><ellipse class="o" cx="89" cy="50" rx="14" ry="6" fill="#efe6d8" transform="rotate(-12 89 50)"/>
+<path class="o" fill="#efe6d8" d="M54 86 L60 108 L66 86Z"/>
+<path class="o" fill="#efe6d8" d="M42 42 Q60 30 78 42 L72 86 Q60 96 48 86Z"/>
+<ellipse class="o" cx="50" cy="56" rx="6" ry="5" fill="#f5c542"/><ellipse class="o" cx="70" cy="56" rx="6" ry="5" fill="#f5c542"/><rect x="47" y="55" width="6" height="2.4" rx="1" fill="#1d2433"/><rect x="67" y="55" width="6" height="2.4" rx="1" fill="#1d2433"/>
+<ellipse cx="56" cy="80" rx="2" ry="3" fill="#1d2433"/><ellipse cx="64" cy="80" rx="2" ry="3" fill="#1d2433"/>`,
+pferd:`<path class="o" fill="#a0603a" d="M44 38 L41 14 L56 30Z"/><path class="o" fill="#a0603a" d="M76 38 L79 14 L64 30Z"/>
+<path class="o" fill="#a0603a" d="M42 34 Q60 24 78 34 L74 82 Q72 100 60 100 Q48 100 46 82Z"/>
+<path d="M57 46 L63 46 L64 80 L56 80Z" fill="#fff"/>
+<path fill="#4a2c1d" class="o" d="M48 32 Q60 20 72 32 Q68 44 62 38 Q58 46 54 38 Q50 42 48 32Z"/>
+<ellipse class="o" cx="60" cy="88" rx="15" ry="10" fill="#d8a07a"/><ellipse cx="54" cy="88" rx="2.4" ry="3.4" fill="#1d2433"/><ellipse cx="66" cy="88" rx="2.4" ry="3.4" fill="#1d2433"/>
+<circle cx="49" cy="56" r="3.8" fill="#1d2433"/><circle cx="71" cy="56" r="3.8" fill="#1d2433"/>`,
+esel:`<ellipse class="o" cx="42" cy="26" rx="7" ry="20" fill="#9aa0a8" transform="rotate(-18 42 26)"/><ellipse cx="42" cy="27" rx="3" ry="13" fill="#6b7079" transform="rotate(-18 42 27)"/>
+<ellipse class="o" cx="78" cy="26" rx="7" ry="20" fill="#9aa0a8" transform="rotate(18 78 26)"/><ellipse cx="78" cy="27" rx="3" ry="13" fill="#6b7079" transform="rotate(18 78 27)"/>
+<path class="o" fill="#9aa0a8" d="M42 42 Q60 32 78 42 L76 80 Q74 100 60 100 Q46 100 44 80Z"/>
+<path fill="#3b3f4a" d="M52 40 L56 30 L59 39 L62 30 L65 39 L68 33 L68 42Z"/>
+<ellipse class="o" cx="60" cy="86" rx="17" ry="12" fill="#e7e2da"/><ellipse cx="54" cy="86" rx="2.4" ry="3.4" fill="#1d2433"/><ellipse cx="66" cy="86" rx="2.4" ry="3.4" fill="#1d2433"/>
+<circle cx="50" cy="58" r="3.8" fill="#1d2433"/><circle cx="70" cy="58" r="3.8" fill="#1d2433"/>`,
+huhn:`<path class="o" fill="#8e4a22" d="M80 62 Q88 36 100 42 Q98 66 84 76Z"/>
+<path class="o" d="M56 92 V104 M50 104 H58 M68 92 V104 M64 104 H72" fill="none" style="stroke:#e79a1e"/>
+<ellipse class="o" cx="62" cy="72" rx="28" ry="22" fill="#c9773e"/>
+<path class="o" fill="#e0453a" d="M31 36 Q33 26 38 32 Q41 23 44 33 Q49 28 47 38Z"/>
+<circle class="o" cx="38" cy="47" r="13" fill="#c9773e"/><path d="M33 56 Q40 68 54 62 L47 46Z" fill="#c9773e"/>
+<path class="o" fill="#f5b42a" d="M26 45 L17 48 L26 51Z"/><ellipse class="o" cx="30" cy="57" rx="3.5" ry="5" fill="#e0453a"/>
+<circle cx="36" cy="44" r="2.6" fill="#1d2433"/>
+<path class="o" fill="#a85a2a" d="M54 70 Q66 60 82 70 Q70 84 56 80Z"/>`,
+hahn:`<path class="o" fill="#2a7a6f" d="M78 64 Q82 24 104 28 Q96 52 86 72Z"/><path class="o" fill="#1f4f8a" d="M80 68 Q98 40 112 52 Q98 70 86 78Z"/><path class="o" fill="#e0a12a" d="M82 74 Q100 64 108 76 Q96 86 84 84Z"/>
+<path class="o" d="M54 92 V104 M48 104 H56 M66 92 V104 M62 104 H70" fill="none" style="stroke:#e79a1e"/>
+<ellipse class="o" cx="60" cy="74" rx="26" ry="20" fill="#d4552d"/>
+<path class="o" fill="#e0302a" d="M27 38 Q26 22 34 30 Q37 17 43 29 Q49 19 51 33 Q55 30 51 40Z"/>
+<circle class="o" cx="38" cy="47" r="13" fill="#e8a33b"/><path d="M33 56 Q40 70 52 64 L47 46Z" fill="#e8a33b"/>
+<path class="o" fill="#f5c22a" d="M26 45 L16 48 L26 52Z"/><ellipse class="o" cx="30" cy="59" rx="4" ry="7" fill="#e0302a"/>
+<circle cx="36" cy="44" r="2.8" fill="#1d2433"/>
+<path class="o" fill="#a83a20" d="M52 72 Q64 62 78 72 Q68 86 54 82Z"/>`,
+kueken:`<path class="o" d="M58 94 V104 M54 104 H62 M70 94 V104 M66 104 H74" fill="none" style="stroke:#f29a1e"/>
+<circle class="o" cx="64" cy="72" r="25" fill="#ffd84d"/>
+<path class="o" fill="none" d="M50 30 Q46 20 54 21 M53 30 Q56 22 62 25"/>
+<circle class="o" cx="50" cy="47" r="16" fill="#ffd84d"/><circle cx="56" cy="58" r="12" fill="#ffd84d"/>
+<path class="o" fill="#f29a1e" d="M35 46 L25 49 L35 53Z"/><circle cx="45" cy="43" r="3" fill="#1d2433"/><circle cx="43" cy="51" r="3" fill="#f7a8a0"/>
+<path class="o" fill="#f2c12a" d="M64 70 Q78 62 86 72 Q76 84 64 80Z"/>`,
+ente:`<ellipse cx="60" cy="98" rx="46" ry="9" fill="#9fd0e0"/>
+<path class="o" fill="#2f7d4f" d="M36 56 Q33 72 44 78 L58 76 Q52 62 52 54Z"/>
+<path class="o" fill="#d9c3a0" d="M30 80 Q32 98 62 98 Q92 98 98 70 Q86 78 74 74 Q60 66 44 70 Q34 72 30 80Z"/>
+<circle class="o" cx="43" cy="49" r="14" fill="#2f7d4f"/>
+<path d="M37 66 Q45 70 54 66" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path class="o" fill="#f5c22a" d="M31 50 Q18 49 15 54 Q23 59 33 55Z"/><circle cx="41" cy="45" r="2.8" fill="#1d2433"/>
+<path class="o" fill="#7a6a58" d="M56 80 Q72 72 88 80 Q74 92 58 88Z"/><path d="M66 80 Q72 77 78 80" stroke="#3557c9" stroke-width="3" fill="none"/>`,
+gans:`<path class="o" d="M62 98 V106 M58 106 H66 M74 98 V106 M70 106 H78" fill="none" style="stroke:#f29a2e"/>
+<path class="o" fill="#fff" d="M38 80 Q40 100 66 100 Q92 98 102 72 Q88 80 78 76 Q62 68 48 72Z"/>
+<path class="o" fill="#fff" d="M40 84 Q34 60 38 42 Q40 28 50 28 Q60 30 57 42 Q52 58 58 78Z"/>
+<path class="o" fill="#f29a2e" d="M41 34 L22 39 L41 44Z"/><circle cx="47" cy="36" r="2.8" fill="#1d2433"/>
+<path class="o" fill="#eceae4" d="M60 82 Q78 74 96 80 Q80 94 62 90Z"/>`,
+taube:`<path class="o" fill="#7d8591" d="M82 72 L106 78 L102 60Z"/>
+<path class="o" d="M58 88 V100 M54 100 H62 M68 88 V100 M64 100 H72" fill="none" style="stroke:#e07a8a"/>
+<ellipse class="o" cx="64" cy="70" rx="28" ry="20" fill="#aab1bc"/>
+<circle class="o" cx="40" cy="50" r="13" fill="#aab1bc"/><path d="M35 58 Q44 72 58 64 Q52 54 46 50Z" fill="#5aa08f"/>
+<path class="o" fill="#3b3f4a" d="M28 49 L19 52 L28 55Z"/><circle cx="29" cy="48" r="2" fill="#fff"/>
+<circle class="o" cx="38" cy="47" r="3.6" fill="#e8743a"/><circle cx="38" cy="47" r="1.5" fill="#1d2433"/>
+<path class="o" fill="#8b93a0" d="M58 66 Q76 58 92 70 Q78 84 60 78Z"/><path d="M66 70 L80 68 M68 76 L84 74" stroke="#3b3f4a" stroke-width="3" stroke-linecap="round"/>`,
+vogel:`<path d="M12 96 Q60 86 108 98" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="98" cy="88" rx="9" ry="4" fill="#5fae5a" transform="rotate(-25 98 88)"/>
+<path class="o" fill="#2f6fb8" d="M82 70 L104 84 L98 62Z"/>
+<ellipse class="o" cx="62" cy="64" rx="26" ry="22" fill="#4a8fd6"/>
+<path d="M42 70 Q54 88 76 84 Q60 78 50 62Z" fill="#f5d36b"/>
+<path class="o" fill="#f29a2e" d="M38 58 L27 61 L38 65Z"/><circle cx="49" cy="55" r="3.2" fill="#1d2433"/>
+<path class="o" fill="#2f6fb8" d="M60 60 Q76 52 88 66 Q76 78 62 70Z"/>
+<path d="M56 86 V92 M66 86 V92" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+<text x="20" y="34" font-size="20" fill="#1f6b75" font-family="sans-serif">♪</text><text x="34" y="22" font-size="16" fill="#c8552b" font-family="sans-serif">♫</text>`,
+kraehe:`<path d="M12 98 Q60 90 108 100" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="o" fill="#2b2f3a" d="M80 70 L108 86 L102 60Z"/>
+<ellipse class="o" cx="62" cy="68" rx="27" ry="20" fill="#2b2f3a"/>
+<circle class="o" cx="40" cy="48" r="13" fill="#2b2f3a"/>
+<path class="o" fill="#5a6070" d="M30 44 L10 51 L30 56Z"/>
+<circle cx="40" cy="45" r="4" fill="#fff"/><circle cx="39" cy="45" r="2" fill="#1d2433"/>
+<path class="o" fill="#3d4352" d="M56 64 Q74 56 90 68 Q76 82 58 76Z"/><path d="M64 66 Q72 63 80 67" stroke="#6b7284" stroke-width="2" fill="none"/>
+<path d="M56 88 V96 M68 88 V96" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>`,
+kuckuck:`<path d="M12 98 Q60 90 108 100" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="o" fill="#5d6470" d="M78 64 L112 76 L106 56Z"/>
+<ellipse class="o" cx="60" cy="66" rx="28" ry="18" fill="#8a919c"/>
+<path d="M36 70 Q50 86 76 82 Q60 78 46 64Z" fill="#f4f1ea"/><path d="M45 74 L50 71 M52 79 L57 75 M61 81 L66 78 M68 82 L72 79" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+<circle class="o" cx="38" cy="50" r="12" fill="#8a919c"/>
+<path class="o" fill="#e6b84a" d="M27 49 L17 52 L27 55Z"/>
+<circle class="o" cx="36" cy="47" r="3.6" fill="#f5c542"/><circle cx="36" cy="47" r="1.6" fill="#1d2433"/>
+<path class="o" fill="#6b7280" d="M56 62 Q72 54 86 64 Q74 76 58 72Z"/>
+<path d="M54 84 V96 M64 84 V96" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>`,
+hund:`<ellipse class="o" cx="60" cy="58" rx="28" ry="26" fill="#c98a52"/>
+<ellipse cx="71" cy="52" rx="8" ry="7" fill="#a46a3c"/>
+<path class="o" fill="#7a4a2a" d="M36 36 Q18 40 22 70 Q30 78 38 62Z"/><path class="o" fill="#7a4a2a" d="M84 36 Q102 40 98 70 Q90 78 82 62Z"/>
+<ellipse class="o" cx="60" cy="76" rx="17" ry="13" fill="#f3dcc0"/>
+<path class="o" fill="#e8667a" d="M55 81 Q60 96 65 81Z"/>
+<path class="o" fill="none" d="M60 73 V80 M51 79 Q60 86 69 79"/>
+<ellipse cx="60" cy="70" rx="6.5" ry="4.8" fill="#1d2433"/>
+<circle cx="50" cy="52" r="4" fill="#1d2433"/><circle cx="71" cy="52" r="4" fill="#1d2433"/>`,
+katze:`<path class="o" fill="#9aa3ad" d="M34 48 L36 18 L57 36Z"/><path class="o" fill="#9aa3ad" d="M86 48 L84 18 L63 36Z"/>
+<path fill="#f2b8c0" d="M39 41 L40 26 L51 35Z"/><path fill="#f2b8c0" d="M81 41 L80 26 L69 35Z"/>
+<ellipse class="o" cx="60" cy="62" rx="31" ry="27" fill="#9aa3ad"/>
+<path d="M53 37 L55 46 M60 36 V46 M67 37 L65 46" stroke="#5f6873" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="o" cx="48" cy="58" rx="5.5" ry="6.5" fill="#bde06a"/><ellipse class="o" cx="72" cy="58" rx="5.5" ry="6.5" fill="#bde06a"/>
+<ellipse cx="48" cy="58" rx="1.6" ry="4.6" fill="#1d2433"/><ellipse cx="72" cy="58" rx="1.6" ry="4.6" fill="#1d2433"/>
+<path fill="#e8869a" d="M56 68 L64 68 L60 73Z"/><path class="o" fill="none" d="M60 73 Q56 79 51 76 M60 73 Q64 79 69 76"/>
+<path stroke="#1d2433" stroke-width="1.6" d="M44 70 L22 66 M44 74 L22 77 M76 70 L98 66 M76 74 L98 77"/>`,
+maus:`<circle class="o" cx="36" cy="42" r="17" fill="#b9bec6"/><circle cx="36" cy="42" r="10" fill="#f2b8c0"/>
+<circle class="o" cx="84" cy="42" r="17" fill="#b9bec6"/><circle cx="84" cy="42" r="10" fill="#f2b8c0"/>
+<path class="o" fill="#b9bec6" d="M36 62 Q36 44 60 44 Q84 44 84 62 Q84 84 60 96 Q36 84 36 62Z"/>
+<circle class="o" cx="60" cy="94" r="4.5" fill="#e8869a"/>
+<circle cx="50" cy="64" r="3.8" fill="#1d2433"/><circle cx="70" cy="64" r="3.8" fill="#1d2433"/>
+<path stroke="#1d2433" stroke-width="1.6" d="M52 86 L32 82 M52 89 L33 92 M68 86 L88 82 M68 89 L87 92"/>`,
+frosch:`<ellipse cx="60" cy="100" rx="44" ry="9" fill="#3f8f4a"/>
+<ellipse class="o" cx="60" cy="76" rx="35" ry="24" fill="#6cbf5a"/>
+<circle class="o" cx="42" cy="48" r="13" fill="#6cbf5a"/><circle class="o" cx="78" cy="48" r="13" fill="#6cbf5a"/>
+<circle cx="42" cy="48" r="8" fill="#fff"/><circle cx="78" cy="48" r="8" fill="#fff"/><circle cx="43" cy="49" r="4" fill="#1d2433"/><circle cx="77" cy="49" r="4" fill="#1d2433"/>
+<path class="o" fill="none" d="M36 76 Q60 94 84 76"/><circle cx="34" cy="70" r="5" fill="#f2a7a7"/><circle cx="86" cy="70" r="5" fill="#f2a7a7"/>
+<circle cx="56" cy="66" r="1.8" fill="#1d2433"/><circle cx="64" cy="66" r="1.8" fill="#1d2433"/>`,
+biene:`<path d="M96 36 q8 -8 16 0" stroke="#1f6b75" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+<ellipse class="o" cx="52" cy="42" rx="13" ry="19" fill="#e3f4fb" transform="rotate(-22 52 42)"/><ellipse class="o" cx="72" cy="40" rx="13" ry="19" fill="#e3f4fb" transform="rotate(22 72 40)"/>
+<path class="o" fill="#1d2433" d="M88 66 L102 69 L88 73Z"/>
+<ellipse class="o" cx="62" cy="68" rx="29" ry="21" fill="#ffd23f"/>
+<path d="M56 49 V87 M72 50 V86" stroke="#1d2433" stroke-width="7"/>
+<circle class="o" cx="33" cy="66" r="14" fill="#1d2433"/>
+<path d="M28 54 Q22 42 18 40 M36 53 Q38 42 42 38" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="40" r="2.5" fill="#1d2433"/><circle cx="42" cy="38" r="2.5" fill="#1d2433"/>
+<circle cx="28" cy="63" r="3.2" fill="#fff"/><path d="M24 71 Q29 75 34 71" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`
+};
+function pic(id){
+  const a=byId[id];
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><style>.o{stroke:#1d2433;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style><circle cx="60" cy="60" r="57" fill="${CATS[a.cat].bg}"/>${ART[id]}</svg>`;
+}
+
+/* ---------- HILFEN ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let germanVoice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();germanVoice=vs.find(v=>v.lang==='de-DE')||vs.find(v=>v.lang&&v.lang.startsWith('de'))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(germanVoice)u.voice=germanVoice;u.rate=.9;speechSynthesis.speak(u);
+}
+let score=0;
+function addScore(n=1){score+=n;const s=$('#score');s.textContent='⭐ '+score;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function confetti(){
+  const em=['⭐','🐣','🐄','🌼','🐑','✨','🐓','🐷'];
+  for(let i=0;i<26;i++){const c=document.createElement('div');c.className='confetti';c.textContent=em[i%em.length];
+    c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.4+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}
+}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+/* ---------- 1 WORTSCHATZ ---------- */
+(function(){
+  const f=$('#filters');
+  const opts=[['alle','Alle'],...Object.entries(CATS).map(([k,c])=>[k,c.de])];
+  f.innerHTML=opts.map(([k,l],i)=>`<button data-k="${k}" class="${i?'':'on'}">${l}</button>`).join('');
+  const box=$('#cards');
+  box.innerHTML=A.map(a=>{const v=verbOf(a.inf);return `
+  <div class="card" data-cat="${a.cat}" data-id="${a.id}"><div class="inner">
+    <div class="face front">
+      <button class="speak" data-say="${a.de}" title="Anhören">🔊</button>
+      ${pic(a.id)}
+      <h3>${a.de}</h3><div class="pl">Pl. ${a.pl}</div><div class="r">${a.ru}</div>
+      <div class="hint">Wie macht ${a.de}? ↻</div>
+    </div>
+    <div class="face back">
+      <div class="bubble">${a.laut}</div>
+      <div class="rulaut">по-русски: «${a.lr}»</div>
+      <div class="verb">${a.inf}</div>
+      <div class="forms">${v.ru}<br>er <b>${v.er}</b> · <b>${v.pr}</b> · <b>${v.pf}</b></div>
+      ${a.extra?`<div class="extra">${a.extra}</div>`:''}
+      <div class="satz row" style="justify-content:center;flex-wrap:nowrap"><span>${a.satz}</span><button class="speak" data-say="${a.satz}" title="Anhören">🔊</button></div>
+    </div>
+  </div></div>`}).join('');
+  box.addEventListener('click',e=>{
+    const sp=e.target.closest('.speak');
+    if(sp){e.stopPropagation();say(sp.dataset.say);const c=sp.closest('.card');c.classList.remove('wiggle');void c.offsetWidth;c.classList.add('wiggle');return}
+    const c=e.target.closest('.card');if(!c)return;
+    c.classList.toggle('flip');
+    if(c.classList.contains('flip')){const a=byId[c.dataset.id];say(a.laut+' '+a.satz)}
+  });
+  f.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    box.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.k==='alle'||c.dataset.cat===b.dataset.k)?'':'none');
+  });
+})();
+
+/* ---------- 2 VERBTABELLE ---------- */
+(function(){
+  $('#verbtable tbody').innerHTML=V.map(v=>`<tr class="${v.t||''}"><td class="inf">${v.inf}</td><td>er ${v.er}</td><td>${v.pr}</td><td>${v.pf}</td><td class="who">${v.who}</td><td>${v.ru}</td>
+  <td><button class="speak" data-say="${v.inf}, ${v.er}, ${v.pr}, ${v.pf}">🔊</button></td></tr>`).join('');
+  $('#verbtable').addEventListener('click',e=>{const s=e.target.closest('.speak');if(s)say(s.dataset.say)});
+  $('#laute').innerHTML=A.map(a=>`<div><b>${a.laut}</b>${a.de} · <span class="ru">${a.lr}</span></div>`).join('');
+})();
+
+/* ---------- 3 VERBINDEN ---------- */
+(function(){
+  const L=$('#mL'),R=$('#mR'),svgL=$('#lines'),fb=$('#mFb'),wrap=$('#match');
+  let sel=null,pairs=[],done=0,total=0,mistakes=0;
+  function round(){
+    const used=new Set();const pick=[];
+    for(const a of shuffle(A)){if(used.has(a.inf))continue;used.add(a.inf);pick.push(a);if(pick.length===6)break}
+    total=pick.length;done=0;pairs=[];sel=null;mistakes=0;fb.textContent='';fb.className='feedback';
+    L.innerHTML=pick.map(a=>`<div class="mi left" data-v="${a.inf}" data-id="${a.id}">${pic(a.id)}<span>${a.de}</span></div>`).join('');
+    R.innerHTML=shuffle(pick).map(a=>`<div class="mi right" data-v="${a.inf}">${a.inf}</div>`).join('');
+    draw();
+  }
+  function draw(){
+    const W=wrap.getBoundingClientRect();
+    svgL.innerHTML=pairs.map(([l,r])=>{const a=l.getBoundingClientRect(),b=r.getBoundingClientRect();
+      const x1=a.right-W.left,y1=a.top+a.height/2-W.top,x2=b.left-W.left,y2=b.top+b.height/2-W.top,mx=(x1+x2)/2;
+      return `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" stroke="#2e8b57" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="6" fill="#2e8b57"/><circle cx="${x2}" cy="${y2}" r="6" fill="#2e8b57"/>`}).join('');
+  }
+  window.addEventListener('resize',draw);
+  wrap.addEventListener('click',e=>{
+    const it=e.target.closest('.mi');if(!it||it.classList.contains('done'))return;
+    if(!sel||sel.parentElement===it.parentElement){
+      wrap.querySelectorAll('.mi.sel').forEach(x=>x.classList.remove('sel'));
+      sel=it;it.classList.add('sel');
+      if(it.classList.contains('left'))say(byId[it.dataset.id].de);else say(it.textContent);
+      return;
+    }
+    const l=sel.classList.contains('left')?sel:it, r=sel.classList.contains('left')?it:sel;
+    sel.classList.remove('sel');sel=null;
+    if(l.dataset.v===r.dataset.v){
+      l.classList.add('done');r.classList.add('done');pairs.push([l,r]);draw();done++;addScore();
+      const a=byId[l.dataset.id];fb.className='feedback ok';fb.textContent='✓ '+a.satz;say(a.satz);
+      if(done===total){fb.textContent=mistakes?`Fertig! Fehler: ${mistakes}. Noch eine Runde?`:'Super! Alles ohne Fehler! 🎉';if(!mistakes)confetti()}
+    }else{
+      mistakes++;[l,r].forEach(x=>{x.classList.add('wrong');shake(x);setTimeout(()=>x.classList.remove('wrong'),600)});
+      fb.className='feedback bad';fb.textContent='✗ Nein, '+byId[l.dataset.id].de+' '+verbOf(r.dataset.v).er+' nicht. Versuch es noch einmal!';
+    }
+  });
+  $('#mNew').onclick=round;
+  round();
+})();
+
+/* ---------- 4 QUIZ ---------- */
+(function(){
+  const N=10;let qs=[],i=0,right=0,first=true,answered=false;
+  const Q=$('#qQ'),O=$('#qO'),fb=$('#qFb'),next=$('#qNext'),again=$('#qRestart');
+  function start(){
+    qs=shuffle(A).slice(0,N).map((a,k)=>({a,type:k%2?'verb':'laut'}));i=0;right=0;again.style.display='none';show();
+  }
+  function show(){
+    const {a,type}=qs[i];first=true;answered=false;fb.textContent='';next.style.display='none';
+    $('#qCount').textContent=`Frage ${i+1} / ${N}`;$('#qBar').style.width=(i/N*100)+'%';$('#qRight').textContent=`richtig: ${right}`;
+    if(type==='laut'){
+      Q.innerHTML=`<div class="bubble">${a.laut}</div><button class="speak" id="qSay">🔊</button><div class="qtext" style="width:100%;text-align:center;font-size:19px">Wer macht so?</div>`;
+      const others=shuffle(A.filter(x=>x.laut!==a.laut)).slice(0,3);
+      O.innerHTML=shuffle([a,...others]).map(x=>`<div class="opt" data-ok="${x.id===a.id}">${pic(x.id)}${x.de}</div>`).join('');
+      $('#qSay').onclick=()=>say(a.laut);say(a.laut);
+    }else{
+      Q.innerHTML=`${pic(a.id)}<div class="qtext">${a.de.charAt(0).toUpperCase()+a.de.slice(1)} …</div>`;
+      const others=shuffle(V.filter(v=>v.er!==a.er && v.inf!=='singen' && v.inf!=='schnurren')).slice(0,3).map(v=>v.er);
+      O.innerHTML=shuffle([a.er,...others]).map(t=>`<div class="opt txt" data-ok="${t===a.er}">${t}</div>`).join('');
+    }
+  }
+  O.addEventListener('click',e=>{
+    const o=e.target.closest('.opt');if(!o||answered)return;
+    const {a}=qs[i];
+    if(o.dataset.ok==='true'){
+      o.classList.add('ok');answered=true;if(first){right++;addScore()}
+      fb.className='feedback ok';fb.textContent='✓ Richtig! '+a.satz;say(a.satz);
+      if(i<N-1)next.style.display='';else finish();
+    }else{o.classList.add('bad');shake(o);first=false;fb.className='feedback bad';fb.textContent='✗ Leider nicht. Noch einmal!'}
+  });
+  function finish(){$('#qBar').style.width='100%';$('#qRight').textContent=`richtig: ${right}`;
+    fb.textContent+=`  —  Ergebnis: ${right} von ${N}.`;again.style.display='';if(right>=8){confetti();toast(`Toll! ${right} von ${N} richtig!`)}}
+  next.onclick=()=>{i++;show()};again.onclick=start;
+  start();
+})();
+
+/* ---------- 5 FORMEN-PUZZLE ---------- */
+(function(){
+  const body=$('#pz tbody'),pool=$('#pzPool'),fb=$('#pzFb');let sel=null,left=0,errs=0;
+  const labels={er:'er/sie/es',pr:'Präteritum',pf:'Perfekt'};
+  function round(){
+    const vs=shuffle(V).slice(0,5);sel=null;errs=0;fb.textContent='';
+    body.innerHTML=vs.map(v=>`<tr><td class="inf">${v.inf}</td>${['er','pr','pf'].map(k=>`<td><div class="drop" data-a="${v[k]}" data-label="${labels[k]}"></div></td>`).join('')}</tr>`).join('');
+    const chips=vs.flatMap(v=>[v.er,v.pr,v.pf]);left=chips.length;
+    pool.innerHTML=shuffle(chips).map(c=>`<div class="chip" draggable="true">${c}</div>`).join('');
+  }
+  function place(chip,drop){
+    if(drop.classList.contains('filled'))return;
+    if(chip.textContent===drop.dataset.a){
+      drop.textContent=chip.textContent;drop.classList.add('filled');chip.remove();sel=null;left--;addScore();say(drop.textContent);
+      fb.className='feedback ok';fb.textContent='✓ Richtig!';
+      if(!left){fb.textContent=errs?`Fertig! Fehler: ${errs}.`:'Perfekt! Alle Formen ohne Fehler! 🎉';if(!errs)confetti()}
+    }else{errs++;shake(drop);fb.className='feedback bad';fb.textContent=`✗ „${chip.textContent}“ passt hier nicht.`;}
+  }
+  pool.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pool.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c&&!x.classList.contains('sel')));sel=c.classList.contains('sel')?c:null});
+  body.addEventListener('click',e=>{const d=e.target.closest('.drop');if(d&&sel)place(sel,d)});
+  let dragged=null;
+  pool.addEventListener('dragstart',e=>{dragged=e.target.closest('.chip');e.dataTransfer.setData('text/plain','x')});
+  body.addEventListener('dragover',e=>{const d=e.target.closest('.drop');if(d&&!d.classList.contains('filled')){e.preventDefault();d.classList.add('hover')}});
+  body.addEventListener('dragleave',e=>{const d=e.target.closest('.drop');if(d)d.classList.remove('hover')});
+  body.addEventListener('drop',e=>{const d=e.target.closest('.drop');if(!d)return;e.preventDefault();d.classList.remove('hover');if(dragged)place(dragged,d);dragged=null});
+  $('#pzNew').onclick=round;round();
+})();
+
+/* ---------- 6 LÜCKENTEXT ---------- */
+(function(){
+  const G=[
+    ['Der Hahn','jeden Morgen um fünf Uhr.','kräht','krähen, Präsens'],
+    ['Hörst du? Die Katze','an der Tür.','miaut','miauen, Präsens'],
+    ['Gestern hat der Hund die ganze Nacht','.','gebellt','bellen, Perfekt'],
+    ['Auf der Weide','die Kühe.','muhen','muhen, Präsens'],
+    ['Als wir in den Stall kamen,','die Schweine laut.','grunzten','grunzen, Präteritum'],
+    ['Die Enten haben den ganzen Tag im Teich','.','gequakt','quaken, Perfekt'],
+    ['Der alte Esel','laut: „I-ah!“','iahte','iahen, Präteritum'],
+    ['Die Katze liegt auf dem Sofa und','.','schnurrt','schnurren, Präsens'],
+    ['Heute Morgen haben die Vögel im Garten','.','gezwitschert','zwitschern, Perfekt'],
+    ['Das Pferd hat laut',', als es den Bauern sah.','gewiehert','wiehern, Perfekt'],
+    ['Gestern Abend','die Gänse auf dem Hof.','schnatterten','schnattern, Präteritum'],
+    ['Hast du gehört? Der Kuckuck hat dreimal','.','gerufen','rufen, Perfekt'],
+    ['Die Ziege hat den ganzen Tag','.','gemeckert','meckern, Perfekt'],
+    ['Die Hühner',', denn sie haben Eier gelegt.','gackern','gackern, Präsens'],
+    ['Im Frühling','die Bienen im Garten.','summen','summen, Präsens'],
+    ['Der Vogel','ein schönes Lied.','sang','singen, Präteritum'],
+    ['Die Katze hat die ganze Nacht','. Ich konnte nicht schlafen!','miaut','miauen, Perfekt ⚠️']
+  ];
+  const box=$('#gaps');
+  box.innerHTML=G.map((g,k)=>`<div class="gap"><span>${g[0]} <input data-k="${k}" autocomplete="off" spellcheck="false" aria-label="Lücke ${k+1}"> ${g[1]}</span><span class="h">(${g[3]})</span><span class="sol"></span></div>`).join('');
+  const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+  const counted=new Set();
+  function check(){
+    let ok=0;
+    box.querySelectorAll('input').forEach(inp=>{const k=+inp.dataset.k,v=norm(inp.value);inp.classList.remove('ok','bad');
+      if(!v)return;
+      if(v===G[k][2]){inp.classList.add('ok');ok++;if(!counted.has(k)){counted.add(k);addScore()}}else inp.classList.add('bad')});
+    const fb=$('#gFb');fb.className='feedback '+(ok===G.length?'ok':'');fb.textContent=`Richtig: ${ok} von ${G.length}`+(ok===G.length?' 🎉 Ausgezeichnet!':'');
+    if(ok===G.length)confetti();
+  }
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){check();const n=box.querySelector(`input[data-k="${+e.target.dataset.k+1}"]`);if(n)n.focus()}});
+  $('#gCheck').onclick=check;
+  $('#gShow').onclick=()=>box.querySelectorAll('.gap').forEach((g,k)=>g.querySelector('.sol').textContent='→ '+G[k][2]);
+  $('#gReset').onclick=()=>{box.querySelectorAll('input').forEach(i=>{i.value='';i.classList.remove('ok','bad')});box.querySelectorAll('.sol').forEach(s=>s.textContent='');$('#gFb').textContent=''};
+})();
+
+/* ---------- 7 SATZBAU ---------- */
+(function(){
+  const S=[
+    {w:['Gestern','hat','der Hund','die ganze Nacht','gebellt','.'],ru:'Вчера собака лаяла всю ночь.'},
+    {w:['Die Katze','hat','heute Morgen','laut','miaut','.'],ru:'Кошка сегодня утром громко мяукала.'},
+    {w:['Um fünf Uhr','hat','der Hahn','gekräht','.'],ru:'В пять часов петух прокукарекал.'},
+    {w:['Im Stall','haben','die Kühe','gemuht','.'],ru:'В хлеву мычали коровы.'},
+    {w:['Die Vögel','haben','im Garten','gezwitschert','.'],ru:'Птицы щебетали в саду.'},
+    {w:['Der Kuckuck','hat','im Wald','dreimal','gerufen','.'],ru:'Кукушка в лесу прокуковала три раза.',alt:[['Der Kuckuck','hat','dreimal','im Wald','gerufen','.']]},
+    {w:['Warum','hat','der Esel','so laut','iaht','?'],ru:'Почему осёл так громко кричал «иа»?'},
+    {w:['Ich bin aufgewacht,','weil','der Hahn','gekräht','hat','.'],ru:'Я проснулся, потому что прокукарекал петух.'},
+    {w:['Die Gänse','haben','auf dem Hof','geschnattert','.'],ru:'Гуси гоготали во дворе.'}
+  ];
+  let order=shuffle(S.map((_,k)=>k)),pos=0,tried=false;
+  const T=$('#sbT'),Pl=$('#sbP'),fb=$('#sbFb');
+  function show(){
+    const s=S[order[pos]];tried=false;fb.textContent='';
+    $('#sbCount').textContent=`Satz ${pos+1} / ${S.length}`;$('#sbRu').textContent='🇷🇺 '+s.ru;
+    T.innerHTML='';
+    const words=s.w.filter(x=>x!=='.'&&x!=='?');
+    let sh;do{sh=shuffle(words)}while(sh.join()===words.join()&&words.length>2);
+    Pl.innerHTML=sh.map(x=>`<div class="tile">${x}</div>`).join('');
+  }
+  Pl.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)T.appendChild(t)});
+  T.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)Pl.appendChild(t)});
+  $('#sbCheck').onclick=()=>{
+    const s=S[order[pos]];const got=[...T.children].map(t=>t.textContent);
+    const end=s.w[s.w.length-1];const sols=[s.w,...(s.alt||[])].map(w=>w.filter(x=>x!=='.'&&x!=='?').join(' '));
+    if(Pl.children.length){fb.className='feedback bad';fb.textContent='Nimm alle Wörter!';return}
+    if(sols.includes(got.join(' '))){fb.className='feedback ok';const full=got.join(' ').replace(/ ,/g,',')+end;fb.textContent='✓ '+full;say(full);if(!tried)addScore();}
+    else{tried=true;fb.className='feedback bad';fb.textContent='✗ Noch nicht. Tipp: Das Verb steht an Position 2, das Partizip am Ende.';shake(T)}
+  };
+  $('#sbNext').onclick=()=>{pos++;if(pos>=S.length){pos=0;order=shuffle(order);toast('Alle Sätze geschafft! Von vorne …')}show()};
+  show();
+})();
+
+/* ---------- 8 MEMORY ---------- */
+(function(){
+  const PAIRS=[['kuh','das Kalb','телёнок'],['schwein','das Ferkel','поросёнок'],['schaf','das Lamm','ягнёнок'],['ziege','das Zicklein','козлёнок'],
+               ['pferd','das Fohlen','жеребёнок'],['huhn','das Küken','цыплёнок'],['hund','der Welpe','щенок'],['katze','das Kätzchen','котёнок']];
+  const M=$('#mem');let open=[],moves=0,found=0,lock=false;
+  function game(){
+    moves=0;found=0;open=[];lock=false;$('#memInfo').textContent='Züge: 0';
+    const cards=shuffle(PAIRS.flatMap(([id,baby,ru])=>[{k:id,html:`${pic(id)}<span>${byId[id].de}</span>`,say:byId[id].de},{k:id,html:`<span class="baby">🍼</span><span>${baby}</span><small>${ru}</small>`,say:baby}]));
+    M.innerHTML=cards.map(c=>`<div class="mem" data-k="${c.k}" data-say="${c.say}"><div class="inner"><div class="f">?</div><div class="b">${c.html}</div></div></div>`).join('');
+  }
+  M.addEventListener('click',e=>{
+    const c=e.target.closest('.mem');if(!c||lock||c.classList.contains('open')||c.classList.contains('done'))return;
+    c.classList.add('open');say(c.dataset.say);open.push(c);
+    if(open.length===2){
+      moves++;$('#memInfo').textContent='Züge: '+moves;
+      const [a,b]=open;
+      if(a.dataset.k===b.dataset.k){a.classList.add('done');b.classList.add('done');open=[];found++;addScore();
+        if(found===PAIRS.length){confetti();toast(`Geschafft in ${moves} Zügen! 🎉`)}}
+      else{lock=true;setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');open=[];lock=false},1000)}
+    }
+  });
+  $('#memNew').onclick=game;game();
+})();
+/* ---------- WORTSCHATZ TEIL C + D ---------- */
+/* lw:1 = aus dem Lernwortschatz des Lehrbuchs (S. 109–110, 120–121) */
+const GROUPS = {
+  hof:   {de:'Auf dem Bauernhof', ru:'на ферме: места и люди', part:'C', color:'#c8552b', bg:'#fbe3d3'},
+  tiere: {de:'Vieh und Geflügel', ru:'скот и птица', part:'C', color:'#a0603a', bg:'#fbe9dc'},
+  gaben: {de:'Was geben uns die Tiere?', ru:'что дают нам животные', part:'C', color:'#2e8b57', bg:'#e2f1e6'},
+  stadt: {de:'Stadt und Land', ru:'город и деревня', part:'D', color:'#1f6b75', bg:'#e3f0f3'},
+  natur: {de:'Freizeit auf dem Land', ru:'досуг за городом', part:'D', color:'#3557c9', bg:'#e4e9fb'}
+};
+const W = [
+ // hof
+ {g:'hof',de:'der Bauernhof',pl:'die Bauernhöfe',ru:'ферма, крестьянский двор',ex:'Konstantin wohnt auf einem Bauernhof.',lw:1},
+ {g:'hof',de:'der Biobauernhof',pl:'die Biobauernhöfe',ru:'экоферма',ex:'Unser Biohof liegt nördlich von Neswish.'},
+ {g:'hof',de:'das Bauernhaus',pl:'die Bauernhäuser',ru:'деревенский дом',ex:'Die Familie wohnt in einem Bauernhaus.',lw:1},
+ {g:'hof',de:'der Bauer',pl:'die Bauern',ru:'фермер, крестьянин',ex:'Der Bauer braucht die Kuh auf dem Hof.'},
+ {g:'hof',de:'der Stall',pl:'die Ställe',ru:'хлев, конюшня, сарай для скота',ex:'Die Schweine schlafen im Stall.',lw:1},
+ {g:'hof',de:'die Wiese',pl:'die Wiesen',ru:'луг',ex:'Morgens treibt man die Kühe auf die Wiese.',lw:1},
+ {g:'hof',de:'das Feld',pl:'die Felder',ru:'поле',ex:'Wir sind auf dem Feld Traktor gefahren.'},
+ {g:'hof',de:'der Gemüsegarten',pl:'die Gemüsegärten',ru:'огород',ex:'Mama ist stolz auf ihren Gemüsegarten.',lw:1},
+ {g:'hof',de:'die Landwirtschaft',pl:'—',ru:'сельское хозяйство',ex:'Die meisten Einwohner arbeiten in der Landwirtschaft.',lw:1},
+ {g:'hof',de:'die Agrostadt',pl:'die Agrostädte',ru:'агрогородок',ex:'In Belarus gibt es viele Agrostädte.',lw:1},
+ {g:'hof',de:'der Landmensch',pl:'die Landmenschen',ru:'сельский житель',ex:'Ist der Junge ein Stadtmensch oder ein Landmensch?',lw:1},
+ {g:'hof',de:'der Traktor',pl:'die Traktoren',ru:'трактор',ex:'Ich fahre gern mit dem Traktor.',lw:1},
+ {g:'hof',de:'die Käserei',pl:'die Käsereien',ru:'сыроварня',ex:'Papa ist schon in der Käserei.'},
+ {g:'hof',de:'der Wochenmarkt',pl:'die Wochenmärkte',ru:'еженедельный рынок',ex:'Oma verkauft das Gemüse auf dem Wochenmarkt.'},
+ {g:'hof',de:'das Gemüse',pl:'—',ru:'овощи',ex:'Mama baut das Gemüse an.'},
+ // tiere
+ {g:'tiere',de:'das Vieh',pl:'—',ru:'скот',ex:'Kühe, Schweine und Schafe sind Vieh.',lw:1,pic:'kuh'},
+ {g:'tiere',de:'das Geflügel',pl:'—',ru:'домашняя птица',ex:'Hühner, Enten und Gänse sind Geflügel.',lw:1,pic:'huhn'},
+ {g:'tiere',de:'die Kuh',pl:'die Kühe',ru:'корова',ex:'Erna ist unsere Milchkuh.',lw:1,pic:'kuh'},
+ {g:'tiere',de:'das Kalb',pl:'die Kälber',ru:'телёнок',ex:'Das Kalb trinkt Milch.'},
+ {g:'tiere',de:'das Schwein',pl:'die Schweine',ru:'свинья',ex:'Schweine sind Allesfresser.',lw:1,pic:'schwein'},
+ {g:'tiere',de:'das Ferkel',pl:'die Ferkel',ru:'поросёнок',ex:'Die Ferkel liegen im Stroh und schlafen.'},
+ {g:'tiere',de:'das Schaf',pl:'die Schafe',ru:'овца',ex:'Das Schaf gibt uns Wolle.',lw:1,pic:'schaf'},
+ {g:'tiere',de:'das Lamm',pl:'die Lämmer',ru:'ягнёнок',ex:'Das Lamm ist weiß und klein.',lw:1},
+ {g:'tiere',de:'die Ziege',pl:'die Ziegen',ru:'коза',ex:'Nadja kümmert sich um die Ziegen.',lw:1,pic:'ziege'},
+ {g:'tiere',de:'das Zicklein',pl:'die Zicklein',ru:'козлёнок',ex:'Wir haben Ziegen und Zicklein.',lw:1},
+ {g:'tiere',de:'das Pferd',pl:'die Pferde',ru:'лошадь',ex:'Im nächsten Jahr kaufen wir Pferde.',lw:1,pic:'pferd'},
+ {g:'tiere',de:'das Fohlen',pl:'die Fohlen',ru:'жеребёнок',ex:'Oskar ist ein kleines Fohlen.',lw:1},
+ {g:'tiere',de:'das Huhn',pl:'die Hühner',ru:'курица',ex:'Die Hühner legen Eier.',lw:1,pic:'huhn'},
+ {g:'tiere',de:'der Hahn',pl:'die Hähne',ru:'петух',ex:'Morgens kräht unser Hahn.',lw:1,pic:'hahn'},
+ {g:'tiere',de:'das Küken',pl:'die Küken',ru:'цыплёнок',ex:'Das Küken ist gelb.',pic:'kueken'},
+ {g:'tiere',de:'die Ente',pl:'die Enten',ru:'утка',ex:'Die Enten schwimmen im Teich.',lw:1,pic:'ente'},
+ {g:'tiere',de:'die Gans',pl:'die Gänse',ru:'гусь',ex:'Martha und Heinrich sind Gänse.',lw:1,pic:'gans'},
+ // gaben
+ {g:'gaben',de:'die Milch',pl:'—',ru:'молоко',ex:'Die Milch schmeckte wunderbar.'},
+ {g:'gaben',de:'das Ei',pl:'die Eier',ru:'яйцо',ex:'Die Hühner legen jeden Tag Eier.'},
+ {g:'gaben',de:'das Fleisch',pl:'—',ru:'мясо',ex:'Meistens gibt es Gemüse und Fleisch.'},
+ {g:'gaben',de:'die Wolle',pl:'—',ru:'шерсть',ex:'Aus Wolle strickt man warme Pullover.',lw:1},
+ {g:'gaben',de:'die Feder',pl:'die Federn',ru:'перо',ex:'Aus Federn macht man Kissen.',lw:1},
+ {g:'gaben',de:'das Fell',pl:'die Felle',ru:'шкура, мех',ex:'Das Schaf hat ein dickes Fell.',lw:1},
+ {g:'gaben',de:'das Leder',pl:'—',ru:'кожа (материал)',ex:'Die Schuhe sind aus Leder.',lw:1},
+ {g:'gaben',de:'der Käse',pl:'—',ru:'сыр',ex:'Aus Milch macht man Käse.'},
+ {g:'gaben',de:'der Quark',pl:'—',ru:'творог',ex:'Zum Frühstück esse ich Quark.'},
+ {g:'gaben',de:'die Sahne',pl:'—',ru:'сливки',ex:'Aus Milch kann man Sahne machen.'},
+ {g:'gaben',de:'die Wurst',pl:'die Würste',ru:'колбаса',ex:'Aus Schweinefleisch stellt man Wurst her.'},
+ {g:'gaben',de:'der Schinken',pl:'die Schinken',ru:'ветчина',ex:'Ich esse gern Schinken.'},
+ {g:'gaben',de:'das Futter',pl:'—',ru:'корм',ex:'Die Schweine boten Pitty ihr Futter an.'},
+ // stadt
+ {g:'stadt',de:'der Vorteil',pl:'die Vorteile',ru:'преимущество',ex:'Das Leben in der Stadt hat viele Vorteile.',lw:1},
+ {g:'stadt',de:'der Nachteil',pl:'die Nachteile',ru:'недостаток',ex:'Darin sehe ich einen Nachteil.',lw:1},
+ {g:'stadt',de:'das Angebot',pl:'die Angebote',ru:'предложение, выбор',ex:'In der Stadt ist das Angebot größer.',lw:1},
+ {g:'stadt',de:'der Freiraum',pl:'die Freiräume',ru:'свободное пространство',ex:'Auf dem Bauernhof haben wir viel Freiraum.',lw:1},
+ {g:'stadt',de:'der Stress',pl:'—',ru:'стресс',ex:'Die Menschen in der Stadt haben mehr Stress.',lw:1},
+ {g:'stadt',de:'die Ruhe',pl:'—',ru:'покой, тишина',ex:'Im Dorf kann man Ruhe finden.',lw:1},
+ {g:'stadt',de:'die Aggressivität',pl:'—',ru:'агрессивность',ex:'In der Stadt herrscht viel Aggressivität.',lw:1},
+ {g:'stadt',de:'der Verkehr',pl:'—',ru:'транспорт, движение',ex:'In der Stadt gibt es mehr Verkehr.'},
+ {g:'stadt',de:'die Luft',pl:'—',ru:'воздух',ex:'Auf dem Land ist die Luft frisch.',lw:1},
+ {g:'stadt',de:'die Natur',pl:'—',ru:'природа',ex:'Die Natur ist hier sehr schön.',lw:1},
+ {g:'stadt',de:'der Stadtmensch',pl:'die Stadtmenschen',ru:'горожанин',ex:'Die Stadtmenschen brauchen nicht immer ein Auto.'},
+ {g:'stadt',de:'die Einkaufsmöglichkeit',pl:'die Einkaufsmöglichkeiten',ru:'возможность сделать покупки',ex:'Im Dorf gibt es wenige Einkaufsmöglichkeiten.'},
+ {g:'stadt',de:'der Schulweg',pl:'die Schulwege',ru:'дорога в школу',ex:'Auf dem Land ist der Schulweg oft weiter.'},
+ // natur
+ {g:'natur',de:'der Wald',pl:'die Wälder',ru:'лес',ex:'Wir suchen Pilze im Wald.'},
+ {g:'natur',de:'der Pilz',pl:'die Pilze',ru:'гриб',ex:'Im Herbst suchen wir Pilze.'},
+ {g:'natur',de:'der Fluss',pl:'die Flüsse',ru:'река',ex:'Wir baden im Fluss.'},
+ {g:'natur',de:'das Ufer',pl:'die Ufer',ru:'берег',ex:'Am Ufer spielen wir Fußball.'},
+ {g:'natur',de:'der Drachen',pl:'die Drachen',ru:'воздушный змей',ex:'Es war windig und wir haben Drachen steigen lassen.'},
+ {g:'natur',de:'der Garten',pl:'die Gärten',ru:'сад',ex:'Oma hat ein großes Haus mit Garten.'},
+ {g:'natur',de:'die Angelrute',pl:'die Angelruten',ru:'удочка',ex:'Seine Angelrute braucht er nicht mehr.'}
+];
+/* Adjektive */
+const ADJ = [
+ {de:'frei',ru:'свободный',ex:'Auf dem Land fühle ich mich frei.',lw:1,p:'C'},
+ {de:'neugierig',ru:'любопытный',ex:'Pitty Blue fragte neugierig.',lw:1,p:'C'},
+ {de:'günstig',ru:'выгодный, недорогой',ex:'Das Gemüse vom Markt ist günstig.',lw:1,p:'C'},
+ {de:'still',ru:'тихий',ex:'Im Dorf ist es abends still.',lw:1,p:'C'},
+ {de:'frisch',ru:'свежий',ex:'Die Milch ist ganz frisch.',p:'C'},
+ {de:'eng',ru:'тесный, узкий',ex:'In der Stadt ist alles so eng.',lw:1,p:'D'},
+ {de:'hilfsbereit',ru:'отзывчивый, готовый помочь',ex:'Die Leute im Dorf sind hilfsbereit.',lw:1,p:'D'},
+ {de:'regelmäßig',ru:'регулярно, регулярный',ex:'In der Stadt fährt der Bus regelmäßig.',lw:1,p:'D'},
+ {de:'unregelmäßig',ru:'нерегулярно',ex:'Im Dorf verkehrt der Bus unregelmäßig.',lw:1,p:'D'},
+ {de:'stolz (auf + Akk.)',ru:'гордый (чем-то)',ex:'Mama ist stolz auf ihren Garten.',lw:1,p:'D'},
+ {de:'hektisch',ru:'суетливый',ex:'Die Großstadt ist laut und hektisch.',p:'D'},
+ {de:'laut',ru:'громкий, шумный',ex:'In der Stadt ist es laut.',p:'D'},
+ {de:'ruhig',ru:'спокойный, тихий',ex:'Im Dorf ist es ruhiger als in der Stadt.',p:'D'},
+ {de:'schmutzig',ru:'грязный',ex:'Die Luft in der Stadt ist schmutziger.',p:'D'},
+ {de:'sauber',ru:'чистый',ex:'Mein Dorf ist sauber und schön.',p:'D'},
+ {de:'gefährlich',ru:'опасный',ex:'Abends ist es in der Stadt gefährlich.',p:'D'},
+ {de:'langweilig',ru:'скучный',ex:'Im Dorf ist es langweilig, sagt Dima.',p:'D'},
+ {de:'teuer',ru:'дорогой',ex:'In der Stadt ist die Wohnung teuer.',p:'D'},
+ {de:'selbstständig',ru:'самостоятельно',ex:'Kinder können früher selbstständig zur Schule gehen.',p:'D'}
+];
+/* Verben */
+const VB = [
+ {inf:'fressen',er:'frisst',pr:'fraß',pf:'hat gefressen',ru:'есть (о животных)',ex:'Die Kühe fressen Gras.',lw:1,t:'strong',p:'C'},
+ {inf:'füttern',er:'füttert',pr:'fütterte',pf:'hat gefüttert',ru:'кормить',ex:'Nadja füttert die Hühner.',lw:1,p:'C'},
+ {inf:'sich kümmern um',er:'kümmert sich',pr:'kümmerte sich',pf:'hat sich gekümmert',ru:'заботиться о',ex:'Ich möchte mich um ein Fohlen kümmern.',p:'C'},
+ {inf:'fahren',er:'fährt',pr:'fuhr',pf:'ist gefahren',ru:'ехать; Traktor fahren — водить трактор',ex:'Ich fahre gern Traktor.',lw:1,t:'strong',p:'C'},
+ {inf:'anbauen',er:'baut an',pr:'baute an',pf:'hat angebaut',ru:'выращивать',ex:'Mama baut Gemüse an.',p:'C'},
+ {inf:'legen',er:'legt',pr:'legte',pf:'hat gelegt',ru:'класть; Eier legen — нести яйца',ex:'Die Hühner legen Eier.',p:'C'},
+ {inf:'herstellen',er:'stellt her',pr:'stellte her',pf:'hat hergestellt',ru:'производить',ex:'Aus Milch stellt man Käse her.',p:'C'},
+ {inf:'muhen',er:'muht',pr:'muhte',pf:'hat gemuht',ru:'мычать',ex:'Die Kuh muht.',lw:1,p:'C'},
+ {inf:'grunzen',er:'grunzt',pr:'grunzte',pf:'hat gegrunzt',ru:'хрюкать',ex:'Das Schwein grunzt.',lw:1,p:'C'},
+ {inf:'blöken',er:'blökt',pr:'blökte',pf:'hat geblökt',ru:'блеять (овца)',ex:'Das Schaf blökt.',lw:1,p:'C'},
+ {inf:'meckern',er:'meckert',pr:'meckerte',pf:'hat gemeckert',ru:'блеять (коза); ворчать',ex:'Die Ziege meckert.',lw:1,p:'C'},
+ {inf:'gackern',er:'gackert',pr:'gackerte',pf:'hat gegackert',ru:'кудахтать',ex:'Das Huhn gackert.',lw:1,p:'C'},
+ {inf:'krähen',er:'kräht',pr:'krähte',pf:'hat gekräht',ru:'кукарекать',ex:'Der Hahn kräht.',lw:1,p:'C'},
+ {inf:'schnattern',er:'schnattert',pr:'schnatterte',pf:'hat geschnattert',ru:'гоготать; крякать',ex:'Die Gans schnattert.',lw:1,p:'C'},
+ {inf:'wiehern',er:'wiehert',pr:'wieherte',pf:'hat gewiehert',ru:'ржать',ex:'Das Pferd wiehert.',p:'C'},
+ {inf:'bellen',er:'bellt',pr:'bellte',pf:'hat gebellt',ru:'лаять',ex:'Auf dem Bauernhof bellen die Hunde.',p:'C'},
+ {inf:'aufwachsen',er:'wächst auf',pr:'wuchs auf',pf:'ist aufgewachsen',ru:'вырасти',ex:'Ich bin in einem kleinen Dorf aufgewachsen.',lw:1,t:'strong',p:'D'},
+ {inf:'umziehen',er:'zieht um',pr:'zog um',pf:'ist umgezogen',ru:'переезжать',ex:'Zum Studieren bin ich in eine Großstadt umgezogen.',lw:1,t:'strong',p:'D'},
+ {inf:'vergleichen',er:'vergleicht',pr:'verglich',pf:'hat verglichen',ru:'сравнивать',ex:'Vergleiche das Leben in der Stadt und auf dem Land.',lw:1,t:'strong',p:'D'},
+ {inf:'verkehren',er:'verkehrt',pr:'verkehrte',pf:'hat verkehrt',ru:'курсировать (о транспорте)',ex:'Der Bus verkehrt unregelmäßig.',lw:1,p:'D'},
+ {inf:'jäten',er:'jätet',pr:'jätete',pf:'hat gejätet',ru:'полоть',ex:'Im Gemüsegarten jäten wir Unkraut.',lw:1,p:'D'},
+ {inf:'sich erholen',er:'erholt sich',pr:'erholte sich',pf:'hat sich erholt',ru:'отдыхать',ex:'Im Dorf kann man sich gut erholen.',p:'D'},
+ {inf:'erleben',er:'erlebt',pr:'erlebte',pf:'hat erlebt',ru:'переживать, испытывать',ex:'Hier kann man viel Schönes erleben.',p:'D'},
+ {inf:'baden',er:'badet',pr:'badete',pf:'hat gebadet',ru:'купаться',ex:'Wir haben im Fluss gebadet.',p:'D'},
+ {inf:'erreichen',er:'erreicht',pr:'erreichte',pf:'hat erreicht',ru:'добираться до',ex:'In der Stadt erreicht man die Schule schnell.',p:'D'}
+];
+/* Ausdrücke */
+const AUS = [
+ {de:'am Wochenende',ru:'в выходные',ex:'Am Wochenende war ich bei meinem Onkel.',lw:1,p:'C'},
+ {de:'sich um die Tiere kümmern',ru:'ухаживать за животными',ex:'Nadja kümmert sich um die Tiere.',lw:1,p:'C'},
+ {de:'Eier legen',ru:'нести яйца',ex:'Wir legen den ganzen Tag Eier.',p:'C'},
+ {de:'Gemüse anbauen',ru:'выращивать овощи',ex:'Mama baut im Garten Gemüse an.',p:'C'},
+ {de:'auf dem Feld Traktor fahren',ru:'ездить на тракторе по полю',ex:'Ich bin mit meinem Onkel auf dem Feld Traktor gefahren.',lw:1,p:'D'},
+ {de:'auf dem Land wohnen',ru:'жить в деревне',ex:'Ich würde gern mal auf dem Land wohnen.',lw:1,p:'D'},
+ {de:'Drachen steigen lassen',ru:'запускать воздушного змея',ex:'Es war windig und wir haben Drachen steigen lassen.',lw:1,p:'D'},
+ {de:'im Gegenteil',ru:'наоборот',ex:'Im Gegenteil, es gibt da viel Action!',lw:1,p:'D'},
+ {de:'Ruhe finden',ru:'обрести покой',ex:'Auf dem Land kann man Ruhe finden.',lw:1,p:'D'},
+ {de:'viel Schönes erleben',ru:'пережить много хорошего',ex:'In der Stadt kann man viel Schönes erleben.',lw:1,p:'D'},
+ {de:'Pilze im Wald suchen',ru:'собирать грибы в лесу',ex:'Im Dorf kann man Pilze im Wald suchen.',p:'D'},
+ {de:'Es ist immer etwas los.',ru:'Всегда что-то происходит.',ex:'In der Stadt ist immer etwas los.',p:'D'}
+];
+/* Redemittel */
+const RED = {
+ vergleich:{de:'Vergleichen',ru:'сравнивать',items:[
+   ['so (genauso) … wie','такой же …, как','Der Baum ist so hoch wie das Haus.'],
+   ['nicht so … wie','не такой …, как','Im Dorf ist das Angebot nicht so groß wie in der Stadt.'],
+   ['… -er als','…-ее, чем','Die Kuh ist größer als die Ziege.']]},
+ meinung:{de:'Meinung sagen',ru:'высказать мнение',items:[
+   ['Ich finde … wichtig, denn …','Я считаю … важным, потому что …','Ich finde Kühe wichtig, denn sie geben uns Milch.'],
+   ['Meiner Meinung nach …','По-моему …','Meiner Meinung nach sind Hühner wichtiger.'],
+   ['Ohne … kann ich mir das Leben nicht vorstellen.','Без … не могу представить жизнь.','Ohne Milch kann ich mir das Leben nicht vorstellen.']]},
+ zustimmung:{de:'Zustimmung',ru:'согласие',items:[
+   ['Ich bin völlig mit … einverstanden.','Я полностью согласен с …','Ich bin völlig mit Julia einverstanden.'],
+   ['Ich teile die Meinung von …','Я разделяю мнение …','Ich teile die Meinung von Anton.'],
+   ['Ich finde, … hat recht.','Я считаю, … прав.','Ich finde, Daniel hat recht.'],
+   ['Ich bin der gleichen Meinung wie …','Я того же мнения, что и …','Ich bin der gleichen Meinung wie Anna.']]},
+ widerspruch:{de:'Widerspruch',ru:'возражение',items:[
+   ['Ich bin nicht einverstanden, dass …','Я не согласен, что …','Ich bin nicht einverstanden, dass das Dorf langweilig ist.'],
+   ['Ich stimme dem Argument nicht zu, dass …','Я не согласен с аргументом, что …','Ich stimme dem Argument nicht zu, dass die Stadt gefährlich ist.'],
+   ['Ich halte es für übertrieben, dass …','Я считаю преувеличением, что …','Ich halte es für übertrieben, dass man im Dorf nichts machen kann.'],
+   ['Es ist ganz sicher nicht so, dass …','Совершенно точно не так, что …','Es ist ganz sicher nicht so, dass alle Stadtmenschen Stress haben.']]},
+ nachteile:{de:'Über Nachteile sprechen',ru:'говорить о недостатках',items:[
+   ['Ein großer Nachteil ist, dass …','Большой недостаток в том, что …','Ein großer Nachteil ist, dass die Busse selten fahren.'],
+   ['Ich finde schlecht, dass …','Мне не нравится, что …','Ich finde schlecht, dass es in der Stadt so laut ist.'],
+   ['Negativ am Stadtleben ist, dass …','Минус городской жизни в том, что …','Negativ am Stadtleben ist, dass die Wohnungen teuer sind.'],
+   ['Darin sehe ich einen Nachteil.','В этом я вижу недостаток.','Im Dorf gibt es kein Kino. Darin sehe ich einen Nachteil.']]},
+ wunsch:{de:'Wunsch höflich äußern',ru:'вежливо выразить желание',items:[
+   ['Ich möchte …','Я хотел(а) бы …','Ich möchte ins Dorf fahren.'],
+   ['Ich würde gern …','Я бы с удовольствием …','Ich würde gern ein Wochenende in der Stadt verbringen.'],
+   ['Ich träume von …','Я мечтаю о …','Ich träume von einem Wochenende auf dem Bauernhof.']]}
+};
+
+/* ================= NEU: TEIL C + D ================= */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
+function artHtml(de){const m=de.match(/^(der|die|das) (.*)$/);return m?`<span class="art-${m[1]}">${m[1]}</span> ${m[2]}`:de}
+const LW='<span class="lw" title="Lernwortschatz">★</span>';
+
+/* ---------- Stimme wählen ---------- */
+(function(){
+  const sel=$('#voiceSel');if(!('speechSynthesis' in window)){sel.disabled=true;return}
+  function fill(){const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('de'));
+    const cur=sel.value;sel.innerHTML='<option value="">Standard (Deutsch)</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('');sel.value=cur}
+  fill();speechSynthesis.addEventListener('voiceschanged',fill);
+  sel.onchange=()=>{const v=speechSynthesis.getVoices().find(x=>x.name===sel.value);if(v)germanVoice=v;else pickVoice();say('Hallo! Willkommen auf dem Bauernhof.')};
+})();
+
+/* ---------- Tabs ---------- */
+function openTab(name,scrollTo){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('on',p.id==='tab-'+name));
+  window.dispatchEvent(new Event('resize'));
+  if(scrollTo){const el=document.getElementById(scrollTo);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30)}
+  else window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{openTab(b.dataset.tab);history.replaceState(null,'','#'+b.dataset.tab)});
+function fromHash(){const h=location.hash.slice(1);if(!h)return;
+  if(document.getElementById('tab-'+h)){openTab(h);return}
+  const el=document.getElementById(h);if(el){const p=el.closest('.tabpane');if(p)openTab(p.id.slice(4),h)}}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- Wörterbuch ---------- */
+(function(){
+  const spk=(w,ex)=>`<button class="speak" data-say="${esc(w+(ex?'. '+ex:''))}" title="Anhören">🔊</button>`;
+  const picOf=w=>w.pic?pic(w.pic):'';
+  $('#dNouns').innerHTML=Object.entries(GROUPS).map(([k,g])=>`<div class="dgroup" data-sec="n-${k}"><h3><span class="dot" style="background:${g.color}"></span>${g.de} <span class="partbadge ${g.part==='D'?'d':''}">Teil ${g.part}</span> <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· ${g.ru}</span></h3>
+  <div class="dgrid">${W.filter(w=>w.g===k).map(w=>`<div class="drow" data-p="${g.part}" data-lw="${w.lw?1:0}" data-s="${esc((w.de+' '+w.pl+' '+w.ru+' '+w.ex).toLowerCase())}">${picOf(w)}<div class="t"><div class="de">${artHtml(w.de)} ${w.lw?LW:''}</div><div class="sm">${w.pl!=='—'?'Pl. '+w.pl+' · ':''}${w.ru}</div><div class="ex">${w.ex}</div></div>${spk(w.de,w.ex)}</div>`).join('')}</div></div>`).join('');
+  $('#dVerbs tbody').innerHTML=VB.map(v=>`<tr class="drow-t ${v.t||''}" data-p="${v.p}" data-lw="${v.lw?1:0}" data-s="${esc((v.inf+' '+v.er+' '+v.pr+' '+v.pf+' '+v.ru).toLowerCase())}"><td>${v.lw?LW:''}</td><td><b>${v.inf}</b></td><td>${v.er}</td><td>${v.pr}</td><td>${v.pf}</td><td>${v.ru}</td><td>${spk(v.inf+', '+v.er+', '+v.pr+', '+v.pf,v.ex)}</td></tr>`).join('');
+  const simple=list=>list.map(a=>`<div class="drow" data-p="${a.p}" data-lw="${a.lw?1:0}" data-s="${esc((a.de+' '+a.ru+' '+a.ex).toLowerCase())}"><div class="t"><div class="de">${a.de} ${a.lw?LW:''}</div><div class="sm">${a.ru}</div><div class="ex">${a.ex}</div></div>${spk(a.de,a.ex)}</div>`).join('');
+  $('#dAdj').innerHTML=simple(ADJ);$('#dAus').innerHTML=simple(AUS);
+  $('#dRed').innerHTML=Object.values(RED).map(r=>`<div class="redbox"><h4>${r.de} <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:13px">· ${r.ru}</span></h4><ul>${r.items.map(i=>`<li data-s="${esc((i[0]+' '+i[1]).toLowerCase())}"><b>${i[0]}</b> <span class="ru">— ${i[1]}</span> <button class="speak" style="width:28px;height:28px;font-size:13px" data-say="${esc(i[2])}">🔊</button></li>`).join('')}</ul></div>`).join('');
+  const pane=$('#tab-woerterbuch');
+  pane.addEventListener('click',e=>{const s=e.target.closest('.speak');if(s)say(s.dataset.say)});
+  let f='alle';
+  function apply(){
+    const q=$('#dSearch').value.trim().toLowerCase();
+    pane.querySelectorAll('[data-s]').forEach(el=>{
+      let ok=!q||el.dataset.s.includes(q);
+      if(el.dataset.p){if(f==='C'||f==='D')ok=ok&&el.dataset.p===f;if(f==='lw')ok=ok&&el.dataset.lw==='1'}
+      else ok=ok&&(f==='alle'||f==='D');
+      el.classList.toggle('hidden',!ok)});
+    pane.querySelectorAll('.dgroup').forEach(g=>{const any=[...g.querySelectorAll('[data-s]')].some(x=>!x.classList.contains('hidden'));g.classList.toggle('hidden',!any)});
+  }
+  $('#dSearch').addEventListener('input',apply);
+  $('#dFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;$('#dFilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));apply()});
+})();
+
+/* ---------- Karten ---------- */
+(function(){
+  const nounCards=W.map(w=>({k:'n',de:w.de,ru:w.ru,extra:w.pl!=='—'?'Pl. '+w.pl:'',ex:w.ex,part:GROUPS[w.g].part,lw:w.lw,pic:w.pic}));
+  const verbCards=VB.map(v=>({k:'v',de:v.inf,ru:v.ru,extra:`${v.er} · ${v.pr} · ${v.pf}`,ex:v.ex,part:v.p,lw:v.lw}));
+  const adjCards=ADJ.map(a=>({k:'a',de:a.de,ru:a.ru,extra:'',ex:a.ex,part:a.p,lw:a.lw}));
+  const ausCards=AUS.map(a=>({k:'x',de:a.de,ru:a.ru,extra:'',ex:a.ex,part:a.p,lw:a.lw}));
+  const lautCards=A.map(a=>{const v=verbOf(a.inf);return {k:'l',de:a.de,ru:a.ru,laut:a.laut,pic:a.id,extra:`${v.inf}: ${v.er} · ${v.pr} · ${v.pf}`,ex:a.satz,ans:a.satz,part:'C'}});
+  const redCards=Object.values(RED).flatMap(r=>r.items.map(i=>({k:'r',de:i[0],ru:i[1],extra:r.de,ex:i[2],part:'D'})));
+  const all=[...nounCards,...verbCards,...adjCards,...ausCards];
+  const DECKS={
+    c:{n:'Teil C: Auf dem Bauernhof',c:all.filter(x=>x.part==='C')},
+    d:{n:'Teil D: Stadt und Land',c:all.filter(x=>x.part==='D')},
+    lw:{n:'★ Lernwortschatz (Lehrbuch)',c:all.filter(x=>x.lw)},
+    verb:{n:'Verben: 3 Formen',c:verbCards},
+    laut:{n:'Tierlaute: Wer macht was?',c:lautCards},
+    red:{n:'Redemittel',c:redCards},
+    alle:{n:'Alle Wörter',c:all}
+  };
+  const sel=$('#fcDeck');sel.innerHTML=Object.entries(DECKS).map(([k,d])=>`<option value="${k}">${d.n} (${d.c.length})</option>`).join('');
+  let deck='c',mode='karten',dir='de',queue=[],known=0,total=0,cur=null,flipped=false,artRight=0,artDone=0;
+  const area=$('#fcArea');
+  function start(){
+    let cards=DECKS[deck].c;
+    if(mode==='artikel')cards=cards.filter(c=>c.k==='n'&&/^(der|die|das) /.test(c.de));
+    queue=shuffle(cards);total=queue.length;known=0;artRight=0;artDone=0;next();
+  }
+  function meta(){
+    if(mode==='artikel'){$('#fcInfo').textContent=`Karte ${Math.min(artDone+1,total)} / ${total}`;$('#fcKnown').textContent=`richtig: ${artRight}`;$('#fcBar').style.width=(artDone/total*100)+'%'}
+    else{$('#fcInfo').textContent=`Noch ${queue.length} Karten`;$('#fcKnown').textContent=`Gewusst: ${known} / ${total}`;$('#fcBar').style.width=(known/total*100)+'%'}
+  }
+  function done(){
+    if(!total){area.innerHTML='<div class="fc-done"><p>В этой колоде нет существительных. Выбери другую колоду для «Artikel erraten».</p></div>';$('#fcInfo').textContent='';$('#fcKnown').textContent='';$('#fcBar').style.width='0';return}
+    meta();
+    area.innerHTML=`<div class="fc-done"><div class="big">🎉 Super!</div><p>${mode==='artikel'?`Richtig: ${artRight} von ${total}`:`Du kennst alle ${total} Karten!`}</p><button class="btn primary" id="fcAgain">Alles noch einmal ↻</button></div>`;
+    $('#fcAgain').onclick=start;confetti();
+  }
+  function face(c,side){
+    const showDe=(dir==='de')===(side==='front');
+    const marks=`${c.lw?'<span class="lwmark lw">★ Lernwortschatz</span>':''}<span class="partmark partbadge ${c.part==='D'?'d':''}">Teil ${c.part}</span>`;
+    if(c.k==='l'){
+      return side==='front'?`${marks}${pic(c.pic)}<div class="big">${artHtml(c.de)}</div><div class="small">Wie macht ${c.de}?</div><div class="tap">antippen ↻</div>`
+        :`${marks}<div class="bubble">${c.laut}</div><div class="big" style="font-size:26px">${c.ans}</div><div class="small">${c.extra}</div>`;
+    }
+    const tap='<div class="tap">antippen ↻</div>';
+    const deBig=`${c.pic?pic(c.pic):''}<div class="big">${artHtml(c.de)}</div>${c.extra?`<div class="small">${c.extra}</div>`:''}`;
+    const ruBig=`<div class="big" style="font-family:Lato,system-ui,sans-serif;font-weight:900">${c.ru}</div>`;
+    if(side==='front')return marks+(dir==='de'?deBig:ruBig)+tap;
+    if(dir==='de')return `${marks}${ruBig}<div class="small">${artHtml(c.de)}${c.extra?' · '+c.extra:''}</div><div class="exs">${c.ex}</div>`;
+    return `${marks}${deBig}<div class="mid ru">${c.ru}</div><div class="exs">${c.ex}</div>`;
+  }
+  function next(){
+    if(!queue.length){done();return}
+    cur=queue[0];flipped=false;meta();
+    if(mode==='artikel'){
+      const word=cur.de.replace(/^(der|die|das) /,'');
+      area.innerHTML=`<div class="fc"><div class="inner"><div class="side front">${cur.pic?pic(cur.pic):''}<div class="big">___ ${word}</div><div class="small">${cur.ru}</div></div></div></div>
+      <div class="art-btns"><button class="b-der" data-a="der">der</button><button class="b-die" data-a="die">die</button><button class="b-das" data-a="das">das</button></div><div class="feedback" id="artFb"></div>`;
+      area.querySelectorAll('.art-btns button').forEach(b=>b.onclick=()=>{
+        if(area.dataset.lock==='1')return;
+        const right=cur.de.split(' ')[0];
+        if(b.dataset.a===right){b.classList.add('ok');if(!cur._miss){artRight++;addScore()}area.dataset.lock='1';$('#artFb').className='feedback ok';$('#artFb').innerHTML='✓ '+artHtml(cur.de)+(cur.extra?' · '+cur.extra:'');say(cur.de);
+          setTimeout(()=>{area.dataset.lock='0';queue.shift();artDone++;next()},1100)}
+        else{b.classList.add('bad');shake(b);cur._miss=true;$('#artFb').className='feedback bad';$('#artFb').textContent='✗ Nein, nicht „'+b.dataset.a+'“.'}
+      });
+      return;
+    }
+    area.innerHTML=`<div class="fc" id="fcCard"><div class="inner"><div class="side front">${face(cur,'front')}</div><div class="side back">${face(cur,'back')}</div></div></div>
+    <div class="fc-btns"><button class="btn again" id="fcNo">↺ Nochmal</button><button class="btn known" id="fcYes">✓ Gewusst</button></div>
+    <div class="fc-audio"><button class="btn" id="fcSayW">🔊 Wort anhören</button><button class="btn" id="fcSayS">🔊 Satz anhören</button></div>`;
+    $('#fcCard').onclick=flip;
+    $('#fcNo').onclick=again;$('#fcYes').onclick=yes;
+    $('#fcSayW').onclick=()=>say(cur.k==='l'?cur.de:cur.de.replace(' (+ Akk.)',''));
+    $('#fcSayS').onclick=()=>say(cur.ex);
+    if(dir==='de')say(cur.k==='l'?cur.de:cur.de);
+  }
+  function flip(){const c=$('#fcCard');if(!c)return;flipped=!flipped;c.classList.toggle('flip',flipped);if(flipped&&dir==='ru')say(cur.de)}
+  function again(){const c=queue.shift();const pos=Math.min(queue.length,3+Math.floor(Math.random()*3));queue.splice(pos,0,c);next()}
+  function yes(){queue.shift();known++;addScore();next()}
+  document.addEventListener('keydown',e=>{
+    if(!$('#tab-karten').classList.contains('on')||mode!=='karten'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if(e.code==='Space'){e.preventDefault();flip()}else if(e.key==='ArrowLeft')$('#fcNo')&&again();else if(e.key==='ArrowRight')$('#fcYes')&&yes();
+  });
+  sel.onchange=()=>{deck=sel.value;start()};
+  $('#fcMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('#fcMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#fcDir').style.display=mode==='artikel'?'none':'';start()};
+  $('#fcDir').onclick=e=>{const b=e.target.closest('button');if(!b)return;dir=b.dataset.d;$('#fcDir').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));start()};
+  $('#fcShuffle').onclick=start;
+  start();
+})();
+
+/* ---------- Bausteine ---------- */
+const CHECKS={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-check]');if(b&&CHECKS[b.dataset.check])CHECKS[b.dataset.check]()});
+
+/* Sortieren in Körbe */
+function sortGame(el,baskets,items,cols){
+  let sel=null,left=items.length,errs=0,dragged=null;
+  el.innerHTML=`<p class="ex-intro">Нажми на карточку, потом на корзину. Можно и перетаскивать.</p><div class="pool"></div>
+  <div class="baskets" style="grid-template-columns:repeat(${cols||baskets.length},1fr)">${baskets.map(b=>`<div class="basket" data-k="${b.k}" style="background:${b.bg||'#fff'}"><h4>${b.t}</h4><div class="in"></div></div>`).join('')}</div>
+  <div class="feedback"></div><div class="row"><button class="btn">Neu starten ↻</button></div>`;
+  const pool=el.querySelector('.pool'),fb=el.querySelector('.feedback');
+  function render(){sel=null;left=items.length;errs=0;fb.textContent='';el.querySelectorAll('.basket .in').forEach(x=>x.innerHTML='');
+    pool.innerHTML=shuffle(items).map(it=>`<div class="chip" draggable="true" data-ok="${it.ok.join(',')}">${it.t}</div>`).join('')}
+  function place(chip,basket){
+    const ok=chip.dataset.ok.split(',');
+    if(ok.includes(basket.dataset.k)){basket.querySelector('.in').appendChild(chip);chip.classList.remove('sel');chip.draggable=false;sel=null;left--;addScore();
+      fb.className='feedback ok';fb.textContent='✓ Richtig!';
+      if(!left){fb.textContent=errs?`Fertig! Fehler: ${errs}.`:'Perfekt! Alles ohne Fehler! 🎉';if(!errs)confetti()}}
+    else{errs++;shake(basket);fb.className='feedback bad';fb.textContent=`✗ „${chip.textContent}“ passt hier nicht.`}
+  }
+  pool.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const was=c.classList.contains('sel');pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));if(!was){c.classList.add('sel');sel=c;say(c.textContent)}else sel=null});
+  el.querySelectorAll('.basket').forEach(b=>{
+    b.addEventListener('click',()=>{if(sel)place(sel,b)});
+    b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('hover')});
+    b.addEventListener('dragleave',()=>b.classList.remove('hover'));
+    b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('hover');if(dragged)place(dragged,b);dragged=null});
+  });
+  pool.addEventListener('dragstart',e=>{dragged=e.target.closest('.chip');e.dataTransfer.setData('text/plain','x')});
+  el.querySelector('.row .btn').onclick=render;render();
+}
+
+/* Auswahl-Lücken (select) in Zeilen. parts: Text oder {a:[…], grp} */
+function selLines(id,lines,opts,sayText){
+  const el=$('#'+id);
+  el.innerHTML=lines.map(l=>`<div class="line-item">${l.who?`<span class="who">${l.who}:</span>`:''}${l.parts.map(p=>typeof p==='string'?p:`<select class="sel-gap" data-a="${esc(p.a.join('|'))}" ${p.grp?`data-grp="${p.grp}"`:''}><option value="">— …? —</option>${(p.opts||opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`).join('')}</div>`).join('');
+  const counted=new Set();
+  CHECKS[id]=()=>{
+    let ok=0,n=0;const used={};
+    el.querySelectorAll('select').forEach((s,i)=>{n++;s.classList.remove('ok','bad');if(!s.value)return;
+      const acc=s.dataset.a.split('|');let good=acc.includes(s.value);
+      if(good&&s.dataset.grp){const g=used[s.dataset.grp]=used[s.dataset.grp]||new Set();if(g.has(s.value))good=false;else g.add(s.value)}
+      s.classList.add(good?'ok':'bad');if(good){ok++;if(!counted.has(i)){counted.add(i);addScore()}}});
+    const fb=$('#'+id+'Fb');fb.className='feedback '+(ok===n?'ok':'');fb.textContent=`Richtig: ${ok} von ${n}`+(ok===n?' 🎉':'');if(ok===n)confetti();
+  };
+  if(sayText)document.querySelector(`[data-say-dialog="${id}"]`).onclick=()=>say(sayText);
+}
+
+/* Richtig / Falsch */
+function rfQuiz(id,items){
+  const el=$('#'+id);
+  el.innerHTML=items.map((it,i)=>`<div class="rf-item" data-i="${i}"><span class="s">${it.s}</span><button data-v="1">richtig</button><button data-v="0">falsch</button><span class="fix"></span></div>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.rf-item');if(row.dataset.done)return;
+    const it=items[+row.dataset.i];const right=(b.dataset.v==='1')===it.a;
+    if(right){b.classList.add('ok');row.dataset.done=1;if(!row.dataset.miss)addScore();if(it.fix)row.querySelector('.fix').textContent='→ '+it.fix}
+    else{b.classList.add('bad');shake(b);row.dataset.miss=1}});
+}
+
+/* Lücken zum Tippen */
+function typeGaps(id,items,checkId,showId){
+  const box=$('#'+id);const counted=new Set();
+  box.innerHTML=items.map((g,k)=>`<div class="gap"><span>${g[0]} <input data-k="${k}" autocomplete="off" spellcheck="false" aria-label="Lücke ${k+1}"> ${g[1]}</span>${g[3]?`<span class="h">(${g[3]})</span>`:''}<span class="sol"></span></div>`).join('');
+  const acc=k=>[].concat(items[k][2]).map(norm);
+  function check(){let ok=0;
+    box.querySelectorAll('input').forEach(inp=>{const k=+inp.dataset.k,v=norm(inp.value);inp.classList.remove('ok','bad');if(!v)return;
+      if(acc(k).includes(v)){inp.classList.add('ok');ok++;if(!counted.has(k)){counted.add(k);addScore()}}else inp.classList.add('bad')});
+    const fb=$('#'+id+'Fb');fb.className='feedback '+(ok===items.length?'ok':'');fb.textContent=`Richtig: ${ok} von ${items.length}`+(ok===items.length?' 🎉 Ausgezeichnet!':'');if(ok===items.length)confetti()}
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){check();const n=box.querySelector(`input[data-k="${+e.target.dataset.k+1}"]`);if(n)n.focus()}});
+  $('#'+checkId).onclick=check;
+  $('#'+showId).onclick=()=>box.querySelectorAll('.gap').forEach((g,k)=>g.querySelector('.sol').textContent='→ '+[].concat(items[k][2])[0]);
+}
+
+/* ================= TIERE: Rätsel ================= */
+(function(){
+  const R=[
+    ['Mein Tier ist größer als der Hund. Es ist schwarz und weiß. Es muht.','kuh'],
+    ['Mein Tier ist kleiner als die Katze. Es ist gelb und flauschig. Es piepst.','kueken'],
+    ['Mein Tier ist schneller als die Kuh. Es hat eine lange Mähne. Es wiehert.','pferd'],
+    ['Mein Tier ist rosa und dick. Es frisst alles. Es grunzt.','schwein'],
+    ['Mein Tier hat ein dickes weißes Fell. Es gibt uns Wolle. Es blökt.','schaf'],
+    ['Mein Tier ist größer als ein Huhn. Es ist weiß und schwimmt gern. Es schnattert.','gans'],
+    ['Mein Tier hat einen roten Kamm. Es weckt morgens alle auf dem Hof.','hahn'],
+    ['Mein Tier hat Hörner und einen Bart. Es meckert.','ziege'],
+    ['Mein Tier legt jeden Tag Eier. Es gackert.','huhn'],
+    ['Mein Tier hat lange Ohren und ist grau. Es ist kleiner als ein Pferd. Es iaht.','esel'],
+    ['Mein Tier ist kleiner als eine Gans. Es schwimmt im Teich. Es quakt.','ente'],
+    ['Mein Tier ist das beste Haustier für Mäusejäger. Es miaut und schnurrt.','katze']];
+  let order=shuffle(R),i=0,right=0,first=true;
+  function show(){const [t,id]=order[i];first=true;$('#rFb').textContent='';
+    $('#rCount').textContent=`Rätsel ${i+1} / ${order.length}`;$('#rRight').textContent=`richtig: ${right}`;
+    $('#rText').innerHTML='🔎 '+t;
+    const others=shuffle(A.filter(a=>a.id!==id&&a.cat!=='extra')).slice(0,3).map(a=>a.id);
+    $('#rOpts').innerHTML=shuffle([id,...others]).map(x=>`<div class="opt" data-ok="${x===id}">${pic(x)}${byId[x].de}</div>`).join('')}
+  $('#rOpts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const id=order[i][1];
+    if(o.dataset.ok==='true'){o.classList.add('ok');if(first){right++;addScore()}first=false;$('#rFb').className='feedback ok';$('#rFb').textContent='✓ Richtig! Das ist '+byId[id].de.replace(/^der /,'der ').replace(/^die /,'die ')+'.';say('Richtig! Das ist '+byId[id].de+'.');$('#rRight').textContent=`richtig: ${right}`}
+    else{o.classList.add('bad');shake(o);first=false;$('#rFb').className='feedback bad';$('#rFb').textContent='✗ Leider nicht. Lies noch einmal!'}});
+  $('#rNext').onclick=()=>{i++;if(i>=order.length){toast(`Fertig: ${right} von ${order.length} richtig!`);order=shuffle(R);i=0;right=0}show()};
+  show();
+})();
+
+/* ================= AUF DEM BAUERNHOF ================= */
+/* 1 Wortschlange */
+(function(){
+  const S='HUHNSCHWEINENTEZIEGEHAHNPFERDGANSSCHAFKUH';
+  const T={HUHN:'das Huhn',SCHWEIN:'das Schwein',ENTE:'die Ente',ZIEGE:'die Ziege',HAHN:'der Hahn',PFERD:'das Pferd',GANS:'die Gans',SCHAF:'das Schaf',KUH:'die Kuh'};
+  const ids={HUHN:'huhn',SCHWEIN:'schwein',ENTE:'ente',ZIEGE:'ziege',HAHN:'hahn',PFERD:'pferd',GANS:'gans',SCHAF:'schaf',KUH:'kuh'};
+  const cols=['#c8552b','#1f6b75','#3557c9','#2e8b57','#a0603a','#8e3a1d','#6b4fa8','#d08a1e','#2a7a6f'];
+  const sn=$('#snake');sn.innerHTML=[...S].map((c,i)=>`<span data-i="${i}">${c}</span>`).join('');
+  let start=null,found=new Set();
+  sn.addEventListener('click',e=>{const s=e.target.closest('span');if(!s||s.classList.contains('f'))return;const i=+s.dataset.i;
+    if(start===null){start=i;s.classList.add('st');return}
+    const a=Math.min(start,i),b=Math.max(start,i);sn.querySelectorAll('.st').forEach(x=>x.classList.remove('st'));start=null;
+    const w=S.slice(a,b+1);
+    if(T[w]&&!found.has(w)){found.add(w);const col=cols[found.size-1];for(let k=a;k<=b;k++){const el=sn.children[k];el.classList.add('f');el.style.background=col}
+      $('#snakeFound').insertAdjacentHTML('beforeend',`<span>${artHtml(T[w])}</span>`);say(T[w]);addScore();
+      $('#snakeFb').className='feedback ok';$('#snakeFb').textContent=found.size===9?'🎉 Alle 9 Tiere gefunden!':`✓ ${T[w]} — noch ${9-found.size}`;if(found.size===9)confetti()}
+    else{$('#snakeFb').className='feedback bad';$('#snakeFb').textContent=`✗ „${w}“ ist kein Tier aus der Liste.`;shake(sn)}});
+})();
+/* 2 Vieh / Geflügel */
+sortGame($('#sortVieh'),[{k:'g',t:'🐔 das Geflügel',bg:'#e3f0f3'},{k:'v',t:'🐄 das Vieh',bg:'#fbe3d3'}],
+  [['die Hühner','g'],['die Enten','g'],['die Hähne','g'],['die Gänse','g'],['die Schweine','v'],['die Ziegen','v'],['die Pferde','v'],['die Schafe','v'],['die Kühe','v']].map(([t,k])=>({t,ok:[k]})));
+/* 3 Reime */
+(function(){
+  const opts=['Ziegen','Schweine','Enten','Hahn','Kühe','Pferde'];
+  selLines('reime',[
+    {parts:['Auf der Wiese ruhig liegen junge, weiße, schöne ',{a:['Ziegen']},'.']},
+    {parts:['In dem Hofe sind alleine schmutzige und große ',{a:['Schweine']},'.']},
+    {parts:['Bunte kleine Elemente sind im Wasser. Das sind ',{a:['Enten']},'.']},
+    {parts:['Wer ist dieser stolze Mann? Kopf ist rot. Das ist ein ',{a:['Hahn']},'.']},
+    {parts:['Fressen Gras mit großer Mühe. Nun gewiss, das sind die ',{a:['Kühe']},'.']},
+    {parts:['Laufen, springen durch die Erde starke, schöne, kluge ',{a:['Pferde']},'.']}],opts);
+  $('#reime').insertAdjacentHTML('afterend','<div class="row" style="margin-top:10px"><button class="btn primary" data-check="reime">Prüfen ✓</button></div><div class="feedback" id="reimeFb"></div>');
+})();
+/* 4 Was passt nicht */
+(function(){
+  const rows=[
+    {t:'1. die grasfressenden Tiere',w:['das Schaf','die Maus','der Fisch','die Kuh','der Hahn','der Hund','das Pferd'],bad:['die Maus','der Fisch','der Hahn','der Hund']},
+    {t:'2. die fliegenden Tiere',w:['die Katze','die Ente','die Kuh','das Huhn','die Gans','die Ziege'],bad:['die Katze','die Kuh','die Ziege']},
+    {t:'3. die schwimmenden Tiere',w:['das Schaf','die Gans','die Ziege','die Ente','der Hund'],bad:['das Schaf','die Ziege'],note:'Hunde können auch schwimmen 🙂'},
+    {t:'4. die Tiere, die vier Beine haben',w:['der Hund','der Hahn','das Schwein','das Huhn','das Schaf','die Kuh'],bad:['der Hahn','das Huhn']}];
+  const el=$('#odd');
+  el.innerHTML=rows.map((r,i)=>`<div class="odd-row" data-i="${i}"><h4>${r.t} <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:13px" data-left></span></h4>${r.w.map(w=>`<span class="w">${artHtml(w)}</span>`).join('')}<div class="feedback"></div></div>`).join('');
+  el.querySelectorAll('.odd-row').forEach(row=>{const r=rows[+row.dataset.i];let left=r.bad.length;row.querySelector('[data-left]').textContent=`· найди ${left}`;
+    row.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w||w.classList.contains('ok'))return;const t=w.textContent;
+      if(r.bad.includes(t)){w.classList.add('ok');left--;addScore();row.querySelector('[data-left]').textContent=left?`· ещё ${left}`:'· ✓';
+        if(!left){row.querySelector('.feedback').className='feedback ok';row.querySelector('.feedback').textContent='✓ Alles gefunden!'+(r.note?' '+r.note:'')}}
+      else{w.classList.add('bad');shake(w);setTimeout(()=>w.classList.remove('bad'),700);if(r.note&&t==='der Hund'){row.querySelector('.feedback').className='feedback';row.querySelector('.feedback').textContent=r.note}}})});
+})();
+/* 5 Was geben uns die Tiere */
+sortGame($('#sortGaben'),[{k:'kuh',t:'🐄 die Kuh'},{k:'schwein',t:'🐖 das Schwein'},{k:'huhn',t:'🐔 das Huhn'},{k:'schaf',t:'🐑 das Schaf'},{k:'gans',t:'🪿 die Gans'}],
+  [['die Milch',['kuh']],['der Käse',['kuh']],['der Quark',['kuh']],['die Sahne',['kuh']],['der Joghurt',['kuh']],['das Leder',['kuh','schwein']],['die Wurst',['schwein']],['der Speck',['schwein']],['der Schinken',['schwein']],['die Eier',['huhn','gans']],['die Wolle',['schaf']],['der Pullover',['schaf']],['das Fell',['schaf']],['die Federn',['gans','huhn']],['das Kissen',['gans']]].map(([t,ok])=>({t,ok})),5);
+/* 6 Pitty Blue */
+rfQuiz('rfPitty',[
+  {s:'Pitty Blue ist eine Katze.',a:true},
+  {s:'Am Anfang war Pitty Blue sehr fröhlich.',a:false,fix:'Ihr war ein wenig langweilig.'},
+  {s:'Oskar ist ein kleines Fohlen.',a:true},
+  {s:'Martha und Heinrich sind Enten.',a:false,fix:'Sie sind Gänse.'},
+  {s:'Im Schweinestall riecht es sehr gut.',a:false,fix:'Es stinkt scheußlich.'},
+  {s:'Schweine sind Allesfresser.',a:true},
+  {s:'Erna ist eine Milchkuh.',a:true},
+  {s:'Erna kommt mit Pitty Blue nach Hause.',a:false,fix:'Der Bauer braucht sie auf dem Hof.'},
+  {s:'Gick, Guck und Gack sind Hühner.',a:true},
+  {s:'Oskar geht mit in den Hühnerstall.',a:false,fix:'Er ist zu groß für den Stall.'},
+  {s:'Am Ende hat Pitty Blue ein kleines weißes Milchschnäuzchen.',a:true}]);
+(function(){
+  const T=['Gänse','eine Kuh','Schweine','Hühner'],G=['Milch','Fleisch','Eier','Federn und Fleisch'];
+  selLines('pittyTable',[
+    {who:'Martha und Heinrich',parts:['Das sind ',{a:['Gänse'],opts:T},'. Sie geben uns ',{a:['Federn und Fleisch','Fleisch'],opts:G},'.']},
+    {who:'Erna',parts:['Das ist ',{a:['eine Kuh'],opts:T},'. Sie gibt uns ',{a:['Milch'],opts:G},'.']},
+    {who:'Paul, Lisa, Manni, Mönni, Minni',parts:['Das sind ',{a:['Schweine'],opts:T},'. Sie geben uns ',{a:['Fleisch'],opts:G},'.']},
+    {who:'Gick, Guck und Gack',parts:['Das sind ',{a:['Hühner'],opts:T},'. Sie geben uns ',{a:['Eier'],opts:G},'.']}],[]);
+})();
+/* 7 Präteritum */
+typeGaps('praet',[
+  ['dachte →','','denken','schwach? stark?'],['lag →','','liegen'],['schloss →','','schließen'],['sah →','','sehen'],['hörte →','','hören'],['riefen →','','rufen'],
+  ['stieg →','','steigen'],['ging →','','gehen'],['boten →','','bieten'],['hielt →','','halten'],['saß →','','sitzen'],['schmeckte →','','schmecken'],['landete →','','landen'],['antwortete →','','antworten']
+].map((g,i)=>i===0?[g[0],g[1],g[2],'Infinitiv']:g),'praetCheck','praetShow');
+/* 8 Biobauernhof */
+(function(){
+  const O=['macht Frischkäse und Joghurt in der Käserei','baut im Garten Gemüse an','hilft Papa in der Käserei','kümmert sich um die Ziegen und Hühner','studiert Lebensmitteltechnologie','fährt zum Wochenmarkt und verkauft das Gemüse','hilft Papa reparieren und deckt den Tisch'];
+  selLines('bio',[['Papa',0],['Mama',1],['Anna (16)',2],['Nadja (13)',3],['Dascha (20)',4],['Oma',5],['Konstantin (10)',6]].map(([w,i])=>({who:w,parts:[{a:[O[i]]}]})),O);
+  rfQuiz('rfBio',[
+    {s:'Konstantin ist zehn Jahre alt.',a:true},
+    {s:'Der Biohof liegt südlich von Neswish.',a:false,fix:'nördlich von Neswish'},
+    {s:'Die Familie hat schon Pferde.',a:false,fix:'Im nächsten Jahr kaufen sie Pferde.'},
+    {s:'Um halb sieben treibt man die Kühe auf die Wiese.',a:true},
+    {s:'Konstantin isst Frischkäse und Joghurt gern zum Frühstück.',a:true},
+    {s:'Konstantin findet das Leben auf dem Hof langweilig.',a:false,fix:'Er findet es toll: viel Freiraum und viel Grün.'}]);
+})();
+
+/* ================= STADT ODER LAND ================= */
+/* 1 wie / als */
+(function(){
+  const S=[['Das Wasser im Fluss ist so klar','ein Glas.','wie'],['Auf dem Land wohnen die Leute schöner','in der Stadt.','als'],['Die Leute in der Stadt arbeiten genauso hart','auf dem Land.','wie'],
+    ['In der Stadt ist das Angebot viel größer','auf dem Land.','als'],['Auf dem Land ist das Angebot nicht so groß','in der Stadt.','wie'],['Die Leute feiern genauso oft','in der Stadt.','wie'],
+    ['Die Kuh ist größer','die Ziege.','als'],['Im Dorf ist es ruhiger','in der Stadt.','als'],['Der Baum ist so hoch','das Haus.','wie'],['Das Pferd läuft schneller','das Schwein.','als']];
+  const el=$('#wieals');
+  el.innerHTML=S.map((s,i)=>`<div class="line-item" data-i="${i}">${s[0]} <span class="wa"><button>wie</button><button>als</button></span> ${s[1]}</div>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.wa button');if(!b)return;const row=b.closest('.line-item');if(row.dataset.done)return;const s=S[+row.dataset.i];
+    if(b.textContent===s[2]){b.classList.add('ok');row.dataset.done=1;if(!row.dataset.miss)addScore();say(`${s[0]} ${s[2]} ${s[1]}`)}else{b.classList.add('bad');shake(b);row.dataset.miss=1}});
+})();
+/* 2 Komparativ */
+typeGaps('komp',[
+  ['Im Dorf ist es genauso','wie in der Stadt.','schön','schön'],
+  ['Im Dorf ist es','als in der Stadt.','ruhiger','ruhig'],
+  ['Im Dorf gibt es nicht so','Freizeitmöglichkeiten wie in der Stadt.','viele','viel'],
+  ['Das Fahren mit dem Traktor ist','als mit dem Bus.',['interessanter','lustiger','spannender'],'interessant'],
+  ['Die Geschäfte in der Stadt sind','als im Dorf.','größer','groß'],
+  ['In der Stadt erholt man sich genauso','wie im Dorf.','gut','gut'],
+  ['In der Stadt gibt es','Verkehr als im Dorf.','mehr','viel'],
+  ['Für die Menschen ist es in der Stadt','als im Dorf.','gefährlicher','gefährlich'],
+  ['Die Luft in der Stadt ist','als im Dorf.','schmutziger','schmutzig'],
+  ['Die Menschen in der Stadt haben','Stress als im Dorf.','mehr','viel'],
+  ['In der Stadt erleben die Kinder genauso','Schönes wie im Dorf.','viel','viel'],
+  ['Die Wohnungen in der Stadt sind','als auf dem Land.','teurer','teuer']],'kompCheck','kompShow');
+/* 3 Wo gibt es mehr */
+sortGame($('#sortMehr'),[{k:'s',t:'🏙️ in der Stadt',bg:'#e3f0f3'},{k:'d',t:'🌳 im Dorf',bg:'#e2f1e6'}],
+  [['Verkehr (Autos)','s'],['frische Luft','d'],['Lärm','s'],['Tiere und Vögel','d'],['Clubs','s'],['Kinos','s'],['Ruhe','d'],['Platz','d'],['Bäume und Blumen','d'],['Stress','s'],['Geschäfte','s']].map(([t,k])=>({t,ok:[k]})));
+/* 4 Streitgespräche */
+(function(){
+  const O1=['langweilig und sehr ruhig','es gibt da viel Action','Pilze im Wald suchen','auf der Wiese liegen','auf dem Feld Traktor gefahren','im Fluss gebadet und am Ufer Fußball gespielt','haben Drachen steigen lassen'];
+  selLines('streit1',[
+    {who:'Wowa',parts:['Weißt du, ich war am Wochenende bei meinem Onkel auf dem Land.']},
+    {who:'Dima',parts:['Schön, aber es ist nicht für mich. Im Dorf ist es ',{a:[O1[0]]},'.']},
+    {who:'Wowa',parts:['Im Gegenteil, ',{a:[O1[1]]},'.']},
+    {who:'Dima',parts:['Ich glaube es nicht. Was kann man im Dorf machen? — ',{a:[O1[2],O1[3]],grp:'a'},', ',{a:[O1[2],O1[3]],grp:'a'},'.']},
+    {who:'Wowa',parts:['Hör mal! Ich bin mit meinem Onkel ',{a:[O1[4]]},'. Das war cool! Dann haben wir ',{a:[O1[5]]},'. Es war windig genug und wir ',{a:[O1[6]]},'. So was Ähnliches gibt es kaum in der Stadt.']},
+    {who:'Dima',parts:['Ja, du hast recht. Ich möchte auch mal das erleben.']}],O1,
+    'Weißt du, ich war am Wochenende bei meinem Onkel auf dem Land. Schön, aber es ist nicht für mich. Im Dorf ist es langweilig und sehr ruhig. Im Gegenteil, es gibt da viel Action. Ich glaube es nicht. Was kann man im Dorf machen? Pilze im Wald suchen, auf der Wiese liegen. Hör mal! Ich bin mit meinem Onkel auf dem Feld Traktor gefahren. Das war cool! Dann haben wir im Fluss gebadet und am Ufer Fußball gespielt. Es war windig genug und wir haben Drachen steigen lassen. So was Ähnliches gibt es kaum in der Stadt. Ja, du hast recht. Ich möchte auch mal das erleben.');
+  const D=['viele Verkehrsmittel','schmutzige Luft','viel Stress'],SCH=['große Geschäfte','Theater','Attraktionen','Museen'],LH=['laut','hektisch'];
+  const O2=['besucht',...LH,'sich gut erholen',...D,...SCH];
+  selLines('streit2',[
+    {who:'Diana',parts:['Weißt du, ich habe am Wochenende meine Tante in der Stadt ',{a:['besucht']},'.']},
+    {who:'Max',parts:['O nein, es ist nicht für mich. In der Stadt ist es ',{a:LH,grp:'lh'},' und ',{a:LH,grp:'lh'},'.']},
+    {who:'Diana',parts:['Aber hier kann man ',{a:['sich gut erholen']},'.']},
+    {who:'Max',parts:['Ich glaube es nicht. Für den Menschen ist es in der Stadt ziemlich gefährlich: ',{a:D,grp:'d'},', ',{a:D,grp:'d'},', ',{a:D,grp:'d'},'.']},
+    {who:'Diana',parts:['Hör mal! Du hast Angst umsonst. Hier kann man viel Schönes erleben: ',{a:SCH,grp:'s'},', ',{a:SCH,grp:'s'},', ',{a:SCH,grp:'s'},', ',{a:SCH,grp:'s'},'.']},
+    {who:'Max',parts:['Ja, du hast recht. Ich möchte auch mal das erleben.']}],O2,
+    'Weißt du, ich habe am Wochenende meine Tante in der Stadt besucht. O nein, es ist nicht für mich. In der Stadt ist es laut und hektisch. Aber hier kann man sich gut erholen. Ich glaube es nicht. Für den Menschen ist es in der Stadt ziemlich gefährlich: viele Verkehrsmittel, schmutzige Luft, viel Stress. Hör mal! Du hast Angst umsonst. Hier kann man viel Schönes erleben: große Geschäfte, Theater, Attraktionen, Museen. Ja, du hast recht. Ich möchte auch mal das erleben.');
+})();
+/* 5 Text R/F */
+rfQuiz('rfStadt',[
+  {s:'In der Stadt kann man Supermärkte, Schulen und die Arbeit besser erreichen.',a:true},
+  {s:'In der Stadt gibt es Busse, Straßenbahnen, Obusse und Taxis.',a:true},
+  {s:'Die Stadtmenschen brauchen immer ein Auto.',a:false,fix:'Sie brauchen nicht immer ein Auto.'},
+  {s:'Auf dem Land ist es ohne Auto sehr schwer.',a:true},
+  {s:'In der Stadt können Kinder später selbstständig zur Schule gehen.',a:false,fix:'Sie können früher selbstständig in die Schule gehen.'},
+  {s:'Auf dem Land ist der Schulweg oft viel weiter.',a:true},
+  {s:'In der Stadt gibt es wenige Kinos und Theater.',a:false,fix:'Es gibt viele Kinos, Theater, Ausstellungen.'}]);
+/* 6 Dialog */
+(function(){
+  const N=['Meine Wohnung hat zwei Zimmer, eine Küche und ein Bad. Sie ist also nicht besonders groß.',
+    'Ja. Man kann im Garten sitzen oder mit den Freunden grillen.',
+    'Da hast du recht. Aber in der Stadt ist die Wohnung teuer und man muss viel Geld haben.',
+    'In einem Dorf in der Nähe der Stadt.',
+    'Ich bin auch mit meinem Zuhause zufrieden.',
+    'Wirklich? Dann hast du ja viel Platz. Manchmal ist mir zu eng, dann besuche ich meine Oma. Sie hat ein großes Haus mit Garten.',
+    'Wirklich? Ich finde, das Leben kann in einem kleinen Dorf auch schön sein.',
+    'Ja, das tue ich. Es ist sehr ruhig und ich kann mit dem Fahrrad zur Schule fahren.'];
+  const I=['In einer Stadt ist immer etwas los und man lernt viele Leute kennen. Das ist toll.',
+    'Tja, da weiß ich nicht … Auf dem Land gibt es sehr wenige Geschäfte, keine Kinos oder Theater. Außerdem sehen die Nachbarn immer ganz genau, was du tust.',
+    'Das stimmt. Wo genau wohnst du eigentlich?','Ah, ich verstehe. Wohnst du gerne dort?','Wie ist deine Wohnung? Ist sie klein oder groß?','Ich habe vier Zimmer in meiner Wohnung.','Verbringst du gerne Zeit dort?',
+    'Das klingt fantastisch. Ich glaube, ich würde auch gerne mal auf dem Land leben. Aber ich bin auch ganz glücklich mit meiner Stadtwohnung.'];
+  const sol=[6,2,3,7,0,5,1,4];
+  const lines=[];I.forEach((t,k)=>{lines.push({who:'Ilja',parts:[t]});lines.push({who:'Nika',parts:[{a:[N[sol[k]]]}]})});
+  selLines('dialog',lines,N,I.map((t,k)=>t+' '+N[sol[k]]).join(' '));
+})();
+/* 7 Pro / Contra */
+sortGame($('#sortPro'),[{k:'sp',t:'🏙️ Stadt: pro 👍',bg:'#e3f0f3'},{k:'sc',t:'🏙️ Stadt: contra 👎',bg:'#e3f0f3'},{k:'lp',t:'🌳 Land: pro 👍',bg:'#e2f1e6'},{k:'lc',t:'🌳 Land: contra 👎',bg:'#e2f1e6'}],
+  [['Supermärkte und Schulen sind nah.','sp'],['Es gibt viele Verkehrsmittel.','sp'],['Viele Kinos, Theater und Ausstellungen.','sp'],['Es ist immer etwas los.','sp'],
+   ['zu laut, hektisch und schmutzig','sc'],['Abends ist es gefährlich.','sc'],['Es herrscht viel Aggressivität.','sc'],['Die Wohnungen sind teuer und eng.','sc'],
+   ['frische Luft und viel Grün','lp'],['viel Freiraum zum Spielen','lp'],['Hier findet man Ruhe.','lp'],['Die Leute sind freundlich und hilfsbereit.','lp'],
+   ['Busse fahren nur selten.','lc'],['Ohne Auto ist es sehr schwer.','lc'],['wenige Geschäfte, keine Kinos','lc'],['Der Schulweg ist oft weit.','lc']].map(([t,k])=>({t,ok:[k]})),2);
+/* 8 Wer sagt das */
+(function(){
+  const P=['Lena, 13','Max, 15','Andrej, 17','Maria, 14','Wladimir, 18'];
+  selLines('wer',[
+    ['Die Großstadt hat mir nicht gefallen: zu laut, hektisch, schmutzig und gefährlich.',0],
+    ['Wer im Dorf kein Auto hat, ist schlecht dran. Der rollende Supermarkt kommt nur zweimal pro Woche.',1],
+    ['In der Stadt herrscht viel Aggressivität, und man braucht Markensachen.',2],
+    ['In der Stadt gehe ich abends nicht mehr alleine aus dem Haus.',3],
+    ['In meinem Dorf gab es mehr Kühe als Einwohner. Der letzte Bus nervte!',4],
+    ['Kinder wachsen in der Stadt ganz anders auf als auf dem Land.',2],
+    ['Zum Studieren bin ich in eine Großstadt umgezogen.',4],
+    ['Ich möchte auf jeden Fall zurück ins Dorf.',3]].map(([s,i])=>({parts:[`„${s}“ — `,{a:[P[i]]}]})),P);
+})();
+/* 9 Redemittel sortieren */
+sortGame($('#sortRed'),[{k:'z',t:'👍 Zustimmung'},{k:'w',t:'✋ Widerspruch'},{k:'n',t:'👎 Nachteile'},{k:'u',t:'💭 Wunsch'}],
+  [...RED.zustimmung.items.map(i=>({t:i[0],ok:['z']})),...RED.widerspruch.items.map(i=>({t:i[0],ok:['w']})),...RED.nachteile.items.map(i=>({t:i[0],ok:['n']})),...RED.wunsch.items.map(i=>({t:i[0],ok:['u']}))],2);
+/* 10 Die fremde Stadt */
+document.querySelectorAll('[data-fremd]').forEach(b=>b.onclick=()=>{const fb=$('#fremdFb');
+  if(b.dataset.fremd==='land'){fb.className='feedback ok';fb.textContent='✓ Richtig! Er ist ein Landmensch: Er hat eine Angelrute, er ging früher allein an den Fluss. In der Stadt (11. Stock!) ist alles fremd. Er will zurück nach Haus.';addScore()}
+  else{fb.className='feedback bad';fb.textContent='✗ Lies noch einmal: Warum braucht er seine Angelrute nicht mehr?';shake(b)}});
+
+/* ================= SPRECHEN ================= */
+(function(){
+  const TH=['Ich glaube, das Leben auf dem Land ist gesünder.','Ich glaube, das Leben in einer Großstadt ist interessanter.','Ich glaube, für Kinder ist das Leben auf dem Land besser.',
+    'Ich glaube, in der Stadt ist das Leben leichter.','Ich glaube, auf dem Land ist es langweilig.','Ich glaube, in der Stadt haben die Menschen mehr Stress.',
+    'Ich glaube, Ferien auf dem Bauernhof sind schöner als Ferien in der Stadt.','Ich glaube, ohne Auto kann man auf dem Land nicht leben.','Ich glaube, die Menschen im Dorf sind freundlicher.',
+    'Ich glaube, Jugendliche wohnen lieber in der Stadt.','Ich glaube, Kühe sind auf dem Bauernhof am wichtigsten.','Ich glaube, in einer Agrostadt lebt man genauso gut wie in der Stadt.'];
+  const AN=[...RED.zustimmung.items,...RED.widerspruch.items].map(i=>i[0]);
+  function n(){$('#these').textContent=TH[Math.floor(Math.random()*TH.length)];$('#antwort').textContent=AN[Math.floor(Math.random()*AN.length)]}
+  $('#newThese').onclick=n;$('#sayThese').onclick=()=>say($('#these').textContent);n();
+})();
+
+fromHash();
+
+</script>
+</body>
+</html>
