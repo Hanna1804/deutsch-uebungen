@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiere auf dem Bauernhof · Wer macht was? · Deutsch Klasse 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433; --teal:#1f6b75; --teal-d:#174f57; --orange:#c8552b; --blue:#3557c9;
+  --cream:#fffaf0; --card:#ffffff; --line:#cfe3e6;
+  --p-blue:#e3f0f3; --p-peach:#fbe3d3; --p-green:#e2f1e6; --p-lav:#e4e9fb;
+  --ok:#2e8b57; --ok-bg:#dff3e6; --bad:#c8402b; --bad-bg:#fbe1dc; --muted:#5d6675;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Lato,system-ui,sans-serif;font-size:17px;line-height:1.45}
+.stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--orange) 0 14px,var(--cream) 14px 22px,var(--blue) 22px 36px,var(--cream) 36px 44px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.poppins{font-family:Poppins,system-ui,sans-serif}
+header.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:28px 0 8px}
+.kicker{font-family:Poppins;font-weight:700;letter-spacing:.18em;color:var(--orange);font-size:13px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:6px 0 6px;color:var(--teal)}
+.sub{font-family:Poppins;font-weight:700;font-size:clamp(20px,3vw,28px);margin:0}
+.ru{color:var(--muted)}
+.hero-ru{font-size:19px;margin:6px 0 0}
+.hero-art{width:270px;max-width:38vw}
+@media(max-width:640px){header.hero{grid-template-columns:1fr}.hero-art{max-width:70vw;justify-self:center}}
+
+nav.chips{position:sticky;top:0;z-index:20;background:rgba(255,250,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:14px}
+nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;align-items:center}
+nav.chips a{flex:none;text-decoration:none;color:var(--teal);font-weight:700;font-size:14px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px}
+nav.chips a:hover{border-color:var(--teal)}
+.score{margin-left:auto;flex:none;font-family:Poppins;font-weight:700;background:var(--teal);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.score.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+
+section{padding:34px 0 10px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-family:Poppins;font-weight:800;display:grid;place-items:center;font-size:18px}
+.sec-head h2{margin:0;font-size:26px;color:var(--teal)}
+.sec-head p{margin:2px 0 0}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:12px;padding:8px 14px}
+.btn:hover{background:var(--p-blue)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-d)}
+.speak{cursor:pointer;border:none;background:var(--p-blue);border-radius:50%;width:36px;height:36px;font-size:17px;display:inline-grid;place-items:center;flex:none}
+.speak:hover{background:#cfe6ea}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Wortschatz */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;padding:6px 14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{perspective:900px;height:300px;cursor:pointer}
+.card .inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--line);background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.face svg{width:132px;height:132px}
+.face h3{margin:4px 0 0;font-size:21px}
+.face .pl{font-size:13px;color:var(--muted)}
+.face .r{font-size:15px;color:var(--muted);margin-top:2px}
+.face .hint{margin-top:auto;font-size:12px;color:var(--teal);font-weight:700}
+.front .speak{position:absolute;top:10px;right:10px}
+.back{transform:rotateY(180deg);justify-content:flex-start;gap:6px}
+.bubble{position:relative;background:var(--orange);color:#fff;font-family:Poppins;font-weight:800;font-size:22px;border-radius:16px;padding:8px 16px;margin:6px 0 6px}
+.bubble:after{content:"";position:absolute;left:24px;bottom:-10px;border:10px solid transparent;border-top-color:var(--orange);border-bottom:0}
+.back .rulaut{font-size:13px;color:var(--muted)}
+.back .verb{font-family:Poppins;font-weight:700;font-size:19px;color:var(--teal);margin-top:4px}
+.back .forms{font-size:14px}
+.back .forms b{color:var(--ink)}
+.back .satz{font-size:14px;font-style:italic;background:var(--p-blue);border-radius:10px;padding:6px 8px;margin-top:auto}
+.back .extra{font-size:13px;color:var(--orange);font-weight:700}
+.card.wiggle .face svg{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+
+/* Verbtabelle */
+.tbl-wrap{overflow-x:auto}
+table.verbs{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+table.verbs th{background:var(--teal);color:#fff;text-align:left;font-family:Poppins;font-size:14px;padding:10px}
+table.verbs td{padding:8px 10px;border-top:1px solid #e6eef0;font-size:16px;vertical-align:middle}
+table.verbs tr.noge td{background:#fff4e8}
+table.verbs tr.strong td{background:#eef1fd}
+table.verbs td.inf{font-weight:900}
+table.verbs td.who{font-size:14px;color:var(--muted)}
+.merke{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.merke div{border-radius:16px;padding:12px 14px;font-size:15px}
+.merke h4{margin:0 0 4px;font-family:Poppins;font-size:15px}
+.laute{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.laute div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.laute b{display:block;font-family:Poppins;color:var(--orange);font-size:16px}
+
+/* Verbinden */
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 90px;padding:6px 0}
+@media(max-width:560px){.match{gap:10px 40px}}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:10px}
+.mi{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px;cursor:pointer;height:66px;font-weight:700;font-size:18px;user-select:none;transition:background .2s,border-color .2s}
+.mi svg{width:50px;height:50px;flex:none}
+.mi.right{justify-content:center;font-family:Poppins}
+.mi:hover{border-color:var(--teal)}
+.mi.sel{border-color:var(--orange);background:var(--p-peach)}
+.mi.done{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.mi.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.feedback{min-height:28px;font-weight:700;margin-top:10px}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
+
+/* Quiz */
+.quiz-q{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px;min-height:120px}
+.quiz-q .bubble{font-size:34px;padding:14px 26px}
+.quiz-q svg{width:120px;height:120px}
+.quiz-q .qtext{font-family:Poppins;font-weight:700;font-size:24px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:620px){.opts{grid-template-columns:repeat(2,1fr)}}
+.opt{cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;font-weight:700;font-size:17px;transition:transform .15s}
+.opt:hover{transform:translateY(-3px);border-color:var(--teal)}
+.opt svg{width:90px;height:90px;display:block;margin:0 auto}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.txt{font-family:Poppins;font-size:22px;padding:22px 10px}
+.progress{height:10px;background:#e6eef0;border-radius:999px;overflow:hidden;margin:4px 0 14px}
+.progress span{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+
+/* Formen-Puzzle */
+table.puzzle{width:100%;border-collapse:separate;border-spacing:8px}
+table.puzzle th{font-family:Poppins;font-size:14px;color:var(--teal);text-align:left;padding:0 4px}
+table.puzzle td.inf{font-weight:900;font-size:18px;white-space:nowrap}
+.drop{height:48px;min-width:120px;border:2px dashed #9fc4ca;border-radius:12px;background:#f7fbfc;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;transition:background .2s}
+.drop.hover{background:var(--p-peach);border-color:var(--orange)}
+.drop.filled{border-style:solid;border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:12px;background:var(--p-blue);border-radius:14px;min-height:64px}
+.chip{background:#fff;border:2px solid var(--teal);border-radius:10px;padding:8px 12px;font-weight:700;cursor:grab;user-select:none}
+.chip.sel{background:var(--orange);color:#fff;border-color:var(--orange)}
+@media(max-width:640px){table.puzzle,table.puzzle tbody,table.puzzle tr,table.puzzle td{display:block}table.puzzle thead{display:none}table.puzzle tr{margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}table.puzzle td{margin:6px 0}.drop:before{content:attr(data-label);font-size:12px;color:var(--muted);margin-right:8px;font-weight:400}}
+
+/* Lückentext */
+.gaps{display:grid;gap:10px;counter-reset:g}
+.gap{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px;counter-increment:g;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gap:before{content:counter(g);font-family:Poppins;font-weight:800;color:var(--teal);min-width:22px}
+.gap input{font:inherit;font-weight:700;width:150px;border:none;border-bottom:3px solid var(--teal);background:var(--p-blue);border-radius:6px 6px 0 0;padding:2px 8px;color:var(--ink)}
+.gap input.ok{border-color:var(--ok);background:var(--ok-bg)}
+.gap input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.gap .h{font-size:14px;color:var(--orange);font-weight:700}
+.gap .sol{font-size:14px;color:var(--ok);font-weight:700}
+
+/* Satzbau */
+.sb-target{min-height:58px;border-bottom:3px solid var(--teal);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;align-items:center}
+.sb-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:50px}
+.tile{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:18px;cursor:pointer;user-select:none;box-shadow:0 3px 0 var(--ink)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.sb-target .tile{border-color:var(--teal);box-shadow:0 3px 0 var(--teal);color:var(--teal)}
+.sb-ru{color:var(--muted);font-size:15px;margin-bottom:6px}
+
+/* Memory */
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px}
+.mem{aspect-ratio:1/1;perspective:700px;cursor:pointer}
+.mem .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mem.open .inner,.mem.done .inner{transform:rotateY(180deg)}
+.mem .f,.mem .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mem .f{background:var(--teal);background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18) 0 18%,transparent 19%),radial-gradient(circle at 70% 70%,rgba(255,255,255,.12) 0 22%,transparent 23%);color:#fff;font-size:34px;font-family:Poppins;font-weight:800}
+.mem .b{background:#fff;border:2px solid var(--line);transform:rotateY(180deg);font-weight:700;font-size:clamp(12px,2.6vw,17px)}
+.mem .b svg{width:70%;height:auto}
+.mem .b .baby{font-size:clamp(22px,5vw,34px)}
+.mem .b small{font-weight:400;color:var(--muted);font-size:12px}
+.mem.done .b{border-color:var(--ok);background:var(--ok-bg)}
+details.spick{margin-top:14px}
+details.spick summary{cursor:pointer;font-weight:700;color:var(--teal)}
+table.fam{border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff}
+table.fam td,table.fam th{border:1px solid var(--line);padding:5px 9px;text-align:left}
+table.fam th{background:var(--p-blue);font-family:Poppins;font-size:13px}
+
+/* Sprechen */
+.speak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.speak-grid div{border-radius:16px;padding:14px;font-size:17px}
+.speak-grid b{font-family:Poppins}
+footer{padding:40px 0 30px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--teal);font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:50;transition:transform .35s;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="kicker">DEUTSCH · KLASSE 7 · EXTRA</div>
+      <h1>Tiere auf dem Bauernhof</h1>
+      <p class="sub">Wer macht was? Tierlaute und Verben</p>
+      <p class="hero-ru ru">Животные на ферме, домашние животные и птицы: кто как «говорит»</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 280 170" aria-hidden="true">
+      <circle cx="222" cy="44" r="34" fill="#fbe3d3"/>
+      <path d="M20 150 Q90 132 160 146 T270 140" fill="none" stroke="#7fbf72" stroke-width="6"/>
+      <rect x="40" y="70" width="100" height="78" fill="#c8552b"/>
+      <path d="M30 74 L90 30 L150 74Z" fill="#8e3a1d"/>
+      <rect x="74" y="98" width="32" height="50" fill="#fffaf0"/>
+      <path d="M74 98 L106 148 M106 98 L74 148" stroke="#c8552b" stroke-width="4"/>
+      <rect x="80" y="48" width="20" height="18" fill="#fffaf0"/>
+      <rect x="160" y="96" width="60" height="6" fill="#a0603a"/><rect x="160" y="114" width="60" height="6" fill="#a0603a"/>
+      <rect x="164" y="88" width="6" height="58" fill="#a0603a"/><rect x="210" y="88" width="6" height="58" fill="#a0603a"/>
+      <g transform="translate(176 104) scale(.42)"><circle cx="60" cy="64" r="32" fill="#f7c1c1" stroke="#1d2433" stroke-width="5"/><ellipse cx="60" cy="74" rx="15" ry="11" fill="#f2a0a0" stroke="#1d2433" stroke-width="5"/><circle cx="48" cy="54" r="4" fill="#1d2433"/><circle cx="72" cy="54" r="4" fill="#1d2433"/></g>
+      <circle cx="240" cy="132" r="9" fill="#ffd84d" stroke="#1d2433" stroke-width="2"/><circle cx="234" cy="122" r="6" fill="#ffd84d" stroke="#1d2433" stroke-width="2"/><path d="M228 122 L223 124 L228 126Z" fill="#f29a1e"/>
+      <path d="M20 160 H270" stroke="#1d2433" stroke-width="4"/>
+    </svg>
+  </header>
+</div>
+
+<nav class="chips"><div class="wrap">
+  <a href="#wortschatz">1 Wörter</a>
+  <a href="#verben">2 Verben</a>
+  <a href="#verbinden">3 Verbinden</a>
+  <a href="#quiz">4 Wer ist das?</a>
+  <a href="#formen">5 Formen</a>
+  <a href="#luecken">6 Lücken</a>
+  <a href="#satzbau">7 Sätze</a>
+  <a href="#memory">8 Memory</a>
+  <a href="#sprechen">9 Sprechen</a>
+  <span class="score" id="score">⭐ 0</span>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1 WORTSCHATZ -->
+<section id="wortschatz">
+  <div class="sec-head"><div class="num">1</div><div>
+    <h2>Wörter: Wer lebt hier?</h2>
+    <p class="ru">Нажми на карточку: увидишь, как «говорит» животное. 🔊 — послушать.</p>
+  </div></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<!-- 2 VERBEN -->
+<section id="verben">
+  <div class="sec-head"><div class="num">2</div><div>
+    <h2>Tierlaute: Verben mit allen Formen</h2>
+    <p class="ru">Глаголы «речи» животных: инфинитив, 3-е лицо, претерит, перфект.</p>
+  </div></div>
+  <div class="tbl-wrap"><table class="verbs" id="verbtable">
+    <thead><tr><th>Infinitiv</th><th>er / sie / es</th><th>Präteritum</th><th>Perfekt</th><th>Wer?</th><th>Russisch</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="merke">
+    <div style="background:var(--p-green)"><h4>Immer mit „hat“</h4>Alle Tierlaut-Verben bilden das Perfekt mit <b>haben</b>: <i>Der Hund hat gebellt.</i><br><span class="ru">Все эти глаголы — с hat.</span></div>
+    <div style="background:var(--p-peach)"><h4>Ohne ge-! ⚠️</h4><b>miauen → hat miaut</b>, <b>iahen → hat iaht</b>. Die Betonung ist nicht auf der 1. Silbe, wie bei <i>studieren → hat studiert</i>.<br><span class="ru">Ударение не на первом слоге → без ge-.</span></div>
+    <div style="background:var(--p-lav)"><h4>Stark: 3 Formen lernen</h4><b>singen – sang – hat gesungen</b><br><b>rufen – rief – hat gerufen</b><br><span class="ru">Сильные глаголы: меняют гласную.</span></div>
+    <div style="background:var(--p-blue)"><h4>Lustig 😄</h4><b>meckern</b> = блеять, aber auch: ворчать, жаловаться.<br><i>Mein Opa meckert immer über das Wetter.</i></div>
+  </div>
+  <h3 class="poppins" style="margin:22px 0 0;color:var(--teal);font-size:19px">Russisch – Deutsch: Wie klingt das?</h3>
+  <p class="ru" style="margin:2px 0 0">По-немецки животные «говорят» иначе, чем по-русски.</p>
+  <div class="laute" id="laute"></div>
+</section>
+
+<!-- 3 VERBINDEN -->
+<section id="verbinden">
+  <div class="sec-head"><div class="num">3</div><div>
+    <h2>Verbinde: Tier und Verb</h2>
+    <p class="ru">Нажми на животное, потом на глагол. Правильная пара соединится линией.</p>
+  </div></div>
+  <div class="box">
+    <div class="match" id="match"><svg class="lines" id="lines"></svg><div class="col" id="mL"></div><div class="col" id="mR"></div></div>
+    <div class="feedback" id="mFb"></div>
+    <div class="row"><button class="btn primary" id="mNew">Neue Runde ↻</button></div>
+  </div>
+</section>
+
+<!-- 4 QUIZ -->
+<section id="quiz">
+  <div class="sec-head"><div class="num">4</div><div>
+    <h2>Wer ist das? Was macht es?</h2>
+    <p class="ru">Слушай звук и выбери животное — или выбери, что делает животное.</p>
+  </div></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><b id="qCount">Frage 1 / 10</b><span id="qRight" class="ru"></span></div>
+    <div class="progress"><span id="qBar"></span></div>
+    <div class="quiz-q" id="qQ"></div>
+    <div class="opts" id="qO"></div>
+    <div class="feedback" id="qFb"></div>
+    <div class="row"><button class="btn primary" id="qNext" style="display:none">Weiter →</button><button class="btn" id="qRestart" style="display:none">Noch einmal ↻</button></div>
+  </div>
+</section>
+
+<!-- 5 FORMEN -->
+<section id="formen">
+  <div class="sec-head"><div class="num">5</div><div>
+    <h2>Formen-Puzzle</h2>
+    <p class="ru">Перетащи формы в таблицу (или нажми на форму, потом на клетку).</p>
+  </div></div>
+  <div class="box">
+    <table class="puzzle" id="pz"><thead><tr><th>Infinitiv</th><th>er / sie / es</th><th>Präteritum</th><th>Perfekt</th></tr></thead><tbody></tbody></table>
+    <div class="pool" id="pzPool"></div>
+    <div class="feedback" id="pzFb"></div>
+    <div class="row"><button class="btn primary" id="pzNew">Neue Verben ↻</button></div>
+  </div>
+</section>
+
+<!-- 6 LÜCKEN -->
+<section id="luecken">
+  <div class="sec-head"><div class="num">6</div><div>
+    <h2>Ergänze das Verb in der richtigen Form</h2>
+    <p class="ru">Вставь глагол в нужной форме. Подсказка: инфинитив и время.</p>
+  </div></div>
+  <div class="gaps" id="gaps"></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="gCheck">Prüfen ✓</button><button class="btn" id="gShow">Lösungen zeigen</button><button class="btn" id="gReset">Leeren</button></div>
+  <div class="feedback" id="gFb"></div>
+</section>
+
+<!-- 7 SATZBAU -->
+<section id="satzbau">
+  <div class="sec-head"><div class="num">7</div><div>
+    <h2>Bilde Sätze im Perfekt</h2>
+    <p class="ru">Нажимай на слова по порядку. Нажми на слово в строке, чтобы убрать его.</p>
+  </div></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><b id="sbCount"></b></div>
+    <div class="sb-ru" id="sbRu"></div>
+    <div class="sb-target" id="sbT"></div>
+    <div class="sb-pool" id="sbP"></div>
+    <div class="feedback" id="sbFb"></div>
+    <div class="row"><button class="btn primary" id="sbCheck">Prüfen ✓</button><button class="btn" id="sbNext">Nächster Satz →</button></div>
+  </div>
+</section>
+
+<!-- 8 MEMORY -->
+<section id="memory">
+  <div class="sec-head"><div class="num">8</div><div>
+    <h2>Memory: Tier und Tierkind</h2>
+    <p class="ru">Найди пары: взрослое животное и его детёныш.</p>
+  </div></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="memInfo">Züge: 0</b><button class="btn" id="memNew">Neues Spiel ↻</button></div>
+    <div class="memory" id="mem"></div>
+    <details class="spick"><summary>Spickzettel: Tierfamilien (шпаргалка)</summary>
+      <table class="fam"><tr><th>Vater</th><th>Mutter</th><th>Kind</th><th>Russisch (Kind)</th></tr>
+      <tr><td>der Stier</td><td>die Kuh</td><td>das Kalb</td><td>телёнок</td></tr>
+      <tr><td>der Eber</td><td>die Sau</td><td>das Ferkel</td><td>поросёнок</td></tr>
+      <tr><td>der Schafbock</td><td>das Schaf</td><td>das Lamm</td><td>ягнёнок</td></tr>
+      <tr><td>der Ziegenbock</td><td>die Ziege</td><td>das Zicklein</td><td>козлёнок</td></tr>
+      <tr><td>der Hengst</td><td>die Stute</td><td>das Fohlen</td><td>жеребёнок</td></tr>
+      <tr><td>der Hahn</td><td>die Henne</td><td>das Küken</td><td>цыплёнок</td></tr>
+      <tr><td>der Rüde</td><td>die Hündin</td><td>der Welpe</td><td>щенок</td></tr>
+      <tr><td>der Kater</td><td>die Katze</td><td>das Kätzchen</td><td>котёнок</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<!-- 9 SPRECHEN -->
+<section id="sprechen">
+  <div class="sec-head"><div class="num">9</div><div>
+    <h2>Sprich! Sag 6 Sätze</h2>
+    <p class="ru">Скажи 6 предложений. Используй союзы из главы 2!</p>
+  </div></div>
+  <div class="speak-grid">
+    <div style="background:var(--p-blue)"><b>sowohl … als auch</b><br>Auf dem Bauernhof gibt es sowohl … als auch …</div>
+    <div style="background:var(--p-peach)"><b>nicht nur …, sondern auch</b><br>Der Hahn kräht nicht nur am Morgen, sondern auch …</div>
+    <div style="background:var(--p-green)"><b>weder … noch</b><br>In der Stadt hört man weder Kühe muhen noch …</div>
+    <div style="background:var(--p-lav)"><b>Mein Haustier</b><br>Ich habe einen Hund / eine Katze … Er/Sie heißt … Er/Sie bellt / miaut …</div>
+    <div style="background:var(--p-blue)"><b>Gestern … (Perfekt!)</b><br>Gestern hat … die ganze Nacht … <span class="ru">(gebellt? miaut? gekräht?)</span></div>
+    <div style="background:var(--p-peach)"><b>Spiel zu zweit 🎭</b><br>A macht einen Tierlaut. B sagt: „Das ist ein Esel. Der Esel iaht.“</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Deutsch · Klasse 7 · Extra: Tiere auf dem Bauernhof<br>
+  Mehr Übungen: <a href="https://hanna1804.github.io/deutsch-uebungen/klasse-7/">hanna1804.github.io/deutsch-uebungen/klasse-7/</a>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- DATEN ---------- */
+const CATS = {
+  hof:  {de:'Auf dem Bauernhof', ru:'на ферме', bg:'#fbe3d3'},
+  vogel:{de:'Geflügel & Vögel', ru:'птицы', bg:'#e3f0f3'},
+  haus: {de:'Haustiere', ru:'домашние питомцы', bg:'#e4e9fb'},
+  extra:{de:'Am Teich & im Garten', ru:'у пруда и в саду', bg:'#e2f1e6'}
+};
+const A = [
+ {id:'kuh',de:'die Kuh',pl:'die Kühe',ru:'корова',cat:'hof',inf:'muhen',er:'muht',laut:'Muh!',lr:'му-у-у',satz:'Die Kuh muht auf der Weide.'},
+ {id:'schwein',de:'das Schwein',pl:'die Schweine',ru:'свинья',cat:'hof',inf:'grunzen',er:'grunzt',laut:'Grunz, grunz!',lr:'хрю-хрю',satz:'Das Schwein grunzt im Stall.'},
+ {id:'schaf',de:'das Schaf',pl:'die Schafe',ru:'овца',cat:'hof',inf:'blöken',er:'blökt',laut:'Mäh!',lr:'бе-е-е',satz:'Das Schaf blökt auf der Wiese.'},
+ {id:'ziege',de:'die Ziege',pl:'die Ziegen',ru:'коза',cat:'hof',inf:'meckern',er:'meckert',laut:'Meck, meck!',lr:'ме-е-е',satz:'Die Ziege meckert am Zaun.'},
+ {id:'pferd',de:'das Pferd',pl:'die Pferde',ru:'лошадь',cat:'hof',inf:'wiehern',er:'wiehert',laut:'Wihihi!',lr:'и-го-го',satz:'Das Pferd wiehert laut.'},
+ {id:'esel',de:'der Esel',pl:'die Esel',ru:'осёл',cat:'hof',inf:'iahen',er:'iaht',laut:'I-ah!',lr:'иа-иа',satz:'Der Esel iaht im Stall.'},
+ {id:'huhn',de:'das Huhn',pl:'die Hühner',ru:'курица',cat:'vogel',inf:'gackern',er:'gackert',laut:'Gack, gack!',lr:'ко-ко-ко',satz:'Das Huhn gackert, es hat ein Ei gelegt.'},
+ {id:'hahn',de:'der Hahn',pl:'die Hähne',ru:'петух',cat:'vogel',inf:'krähen',er:'kräht',laut:'Kikeriki!',lr:'кукареку',satz:'Der Hahn kräht am Morgen.'},
+ {id:'kueken',de:'das Küken',pl:'die Küken',ru:'цыплёнок',cat:'vogel',inf:'piepsen',er:'piepst',laut:'Piep, piep!',lr:'пи-пи-пи',satz:'Das Küken piepst leise.'},
+ {id:'ente',de:'die Ente',pl:'die Enten',ru:'утка',cat:'vogel',inf:'quaken',er:'quakt',laut:'Quak, quak!',lr:'кря-кря',satz:'Die Ente quakt auf dem Teich.'},
+ {id:'gans',de:'die Gans',pl:'die Gänse',ru:'гусь',cat:'vogel',inf:'schnattern',er:'schnattert',laut:'Schnatter, schnatter!',lr:'га-га-га',satz:'Die Gänse schnattern auf dem Hof.'},
+ {id:'taube',de:'die Taube',pl:'die Tauben',ru:'голубь',cat:'vogel',inf:'gurren',er:'gurrt',laut:'Gurr, gurr!',lr:'гули-гули',satz:'Die Taube gurrt auf dem Dach.'},
+ {id:'vogel',de:'der Vogel',pl:'die Vögel',ru:'птица, птичка',cat:'vogel',inf:'zwitschern',er:'zwitschert',laut:'Tschilp, tschilp!',lr:'чик-чирик',satz:'Die Vögel zwitschern im Baum.',extra:'auch: singen – петь'},
+ {id:'kraehe',de:'die Krähe',pl:'die Krähen',ru:'ворона',cat:'vogel',inf:'krächzen',er:'krächzt',laut:'Krah, krah!',lr:'кар-кар',satz:'Die Krähe krächzt im Winter.'},
+ {id:'kuckuck',de:'der Kuckuck',pl:'die Kuckucke',ru:'кукушка',cat:'vogel',inf:'rufen',er:'ruft',laut:'Kuckuck!',lr:'ку-ку',satz:'Der Kuckuck ruft im Wald.'},
+ {id:'hund',de:'der Hund',pl:'die Hunde',ru:'собака',cat:'haus',inf:'bellen',er:'bellt',laut:'Wau, wau!',lr:'гав-гав',satz:'Der Hund bellt am Tor.'},
+ {id:'katze',de:'die Katze',pl:'die Katzen',ru:'кошка',cat:'haus',inf:'miauen',er:'miaut',laut:'Miau!',lr:'мяу',satz:'Die Katze miaut an der Tür.',extra:'auch: schnurren – мурлыкать'},
+ {id:'maus',de:'die Maus',pl:'die Mäuse',ru:'мышь',cat:'haus',inf:'piepsen',er:'piepst',laut:'Piep, piep!',lr:'пи-пи',satz:'Die Maus piepst unter dem Sofa.'},
+ {id:'frosch',de:'der Frosch',pl:'die Frösche',ru:'лягушка',cat:'extra',inf:'quaken',er:'quakt',laut:'Quak, quak!',lr:'ква-ква',satz:'Der Frosch quakt im Teich.'},
+ {id:'biene',de:'die Biene',pl:'die Bienen',ru:'пчела',cat:'extra',inf:'summen',er:'summt',laut:'Summ, summ!',lr:'ж-ж-ж',satz:'Die Biene summt im Garten.'}
+];
+const V = [
+ {inf:'muhen',er:'muht',pr:'muhte',pf:'hat gemuht',ru:'мычать',who:'die Kuh'},
+ {inf:'grunzen',er:'grunzt',pr:'grunzte',pf:'hat gegrunzt',ru:'хрюкать',who:'das Schwein'},
+ {inf:'blöken',er:'blökt',pr:'blökte',pf:'hat geblökt',ru:'блеять (овца)',who:'das Schaf'},
+ {inf:'meckern',er:'meckert',pr:'meckerte',pf:'hat gemeckert',ru:'блеять (коза); ворчать',who:'die Ziege'},
+ {inf:'wiehern',er:'wiehert',pr:'wieherte',pf:'hat gewiehert',ru:'ржать',who:'das Pferd'},
+ {inf:'iahen',er:'iaht',pr:'iahte',pf:'hat iaht',ru:'кричать «иа»',who:'der Esel',t:'noge'},
+ {inf:'gackern',er:'gackert',pr:'gackerte',pf:'hat gegackert',ru:'кудахтать',who:'das Huhn'},
+ {inf:'krähen',er:'kräht',pr:'krähte',pf:'hat gekräht',ru:'кукарекать',who:'der Hahn'},
+ {inf:'piepsen',er:'piepst',pr:'piepste',pf:'hat gepiepst',ru:'пищать',who:'das Küken, die Maus'},
+ {inf:'quaken',er:'quakt',pr:'quakte',pf:'hat gequakt',ru:'крякать; квакать',who:'die Ente, der Frosch'},
+ {inf:'schnattern',er:'schnattert',pr:'schnatterte',pf:'hat geschnattert',ru:'гоготать',who:'die Gans'},
+ {inf:'gurren',er:'gurrt',pr:'gurrte',pf:'hat gegurrt',ru:'ворковать',who:'die Taube'},
+ {inf:'zwitschern',er:'zwitschert',pr:'zwitscherte',pf:'hat gezwitschert',ru:'щебетать',who:'der Vogel'},
+ {inf:'singen',er:'singt',pr:'sang',pf:'hat gesungen',ru:'петь',who:'der Vogel',t:'strong'},
+ {inf:'krächzen',er:'krächzt',pr:'krächzte',pf:'hat gekrächzt',ru:'каркать',who:'die Krähe'},
+ {inf:'rufen',er:'ruft',pr:'rief',pf:'hat gerufen',ru:'звать; куковать',who:'der Kuckuck',t:'strong'},
+ {inf:'bellen',er:'bellt',pr:'bellte',pf:'hat gebellt',ru:'лаять',who:'der Hund'},
+ {inf:'miauen',er:'miaut',pr:'miaute',pf:'hat miaut',ru:'мяукать',who:'die Katze',t:'noge'},
+ {inf:'schnurren',er:'schnurrt',pr:'schnurrte',pf:'hat geschnurrt',ru:'мурлыкать',who:'die Katze'},
+ {inf:'summen',er:'summt',pr:'summte',pf:'hat gesummt',ru:'жужжать',who:'die Biene'}
+];
+const byId = Object.fromEntries(A.map(a=>[a.id,a]));
+const verbOf = inf => V.find(v=>v.inf===inf);
+
+/* ---------- BILDER (SVG) ---------- */
+const ART = {
+kuh:`<path class="o" fill="#f3e3c3" d="M44 38 Q34 24 44 18 Q44 30 52 34Z"/><path class="o" fill="#f3e3c3" d="M76 38 Q86 24 76 18 Q76 30 68 34Z"/>
+<ellipse class="o" cx="29" cy="50" rx="13" ry="7" fill="#fff" transform="rotate(-18 29 50)"/><ellipse class="o" cx="91" cy="50" rx="13" ry="7" fill="#fff" transform="rotate(18 91 50)"/>
+<rect class="o" x="38" y="32" width="44" height="62" rx="21" fill="#fff"/><path d="M63 34 Q78 34 80 48 Q72 56 63 46Z" fill="#1d2433"/>
+<ellipse class="o" cx="60" cy="84" rx="25" ry="15" fill="#f6b8ae"/><ellipse cx="51" cy="84" rx="3" ry="4.5" fill="#1d2433"/><ellipse cx="69" cy="84" rx="3" ry="4.5" fill="#1d2433"/>
+<circle cx="50" cy="58" r="4" fill="#1d2433"/><circle cx="70" cy="58" r="4" fill="#1d2433"/>`,
+schwein:`<path class="o" fill="#f2a7a7" d="M34 46 L30 22 L52 34Z"/><path class="o" fill="#f2a7a7" d="M86 46 L90 22 L68 34Z"/>
+<circle class="o" cx="60" cy="64" r="32" fill="#f7c1c1"/><circle cx="40" cy="72" r="5" fill="#ef9a9a"/><circle cx="80" cy="72" r="5" fill="#ef9a9a"/>
+<ellipse class="o" cx="60" cy="74" rx="15" ry="11" fill="#f29f9f"/><ellipse cx="55" cy="74" rx="2.6" ry="4" fill="#1d2433"/><ellipse cx="65" cy="74" rx="2.6" ry="4" fill="#1d2433"/>
+<circle cx="48" cy="54" r="3.8" fill="#1d2433"/><circle cx="72" cy="54" r="3.8" fill="#1d2433"/>`,
+schaf:`<g fill="#fff" class="o"><circle cx="38" cy="50" r="13"/><circle cx="48" cy="34" r="13"/><circle cx="72" cy="34" r="13"/><circle cx="82" cy="50" r="13"/><circle cx="60" cy="28" r="12"/><circle cx="40" cy="70" r="12"/><circle cx="80" cy="70" r="12"/></g>
+<circle cx="60" cy="52" r="26" fill="#fff"/>
+<ellipse class="o" cx="30" cy="64" rx="11" ry="5" fill="#3b3f4a" transform="rotate(20 30 64)"/><ellipse class="o" cx="90" cy="64" rx="11" ry="5" fill="#3b3f4a" transform="rotate(-20 90 64)"/>
+<ellipse class="o" cx="60" cy="70" rx="17" ry="24" fill="#3b3f4a"/>
+<circle cx="53" cy="66" r="4" fill="#fff"/><circle cx="67" cy="66" r="4" fill="#fff"/><circle cx="53.5" cy="66.5" r="2" fill="#1d2433"/><circle cx="67.5" cy="66.5" r="2" fill="#1d2433"/>
+<path d="M54 84 Q60 89 66 84" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g fill="#fff" class="o"><circle cx="50" cy="48" r="9"/><circle cx="70" cy="48" r="9"/><circle cx="60" cy="45" r="9"/></g><circle cx="60" cy="50" r="7" fill="#fff"/>`,
+ziege:`<path class="o" fill="#c9b79c" d="M48 38 Q38 12 58 16 Q50 24 55 36Z"/><path class="o" fill="#c9b79c" d="M72 38 Q82 12 62 16 Q70 24 65 36Z"/>
+<ellipse class="o" cx="31" cy="50" rx="14" ry="6" fill="#efe6d8" transform="rotate(12 31 50)"/><ellipse class="o" cx="89" cy="50" rx="14" ry="6" fill="#efe6d8" transform="rotate(-12 89 50)"/>
+<path class="o" fill="#efe6d8" d="M54 86 L60 108 L66 86Z"/>
+<path class="o" fill="#efe6d8" d="M42 42 Q60 30 78 42 L72 86 Q60 96 48 86Z"/>
+<ellipse class="o" cx="50" cy="56" rx="6" ry="5" fill="#f5c542"/><ellipse class="o" cx="70" cy="56" rx="6" ry="5" fill="#f5c542"/><rect x="47" y="55" width="6" height="2.4" rx="1" fill="#1d2433"/><rect x="67" y="55" width="6" height="2.4" rx="1" fill="#1d2433"/>
+<ellipse cx="56" cy="80" rx="2" ry="3" fill="#1d2433"/><ellipse cx="64" cy="80" rx="2" ry="3" fill="#1d2433"/>`,
+pferd:`<path class="o" fill="#a0603a" d="M44 38 L41 14 L56 30Z"/><path class="o" fill="#a0603a" d="M76 38 L79 14 L64 30Z"/>
+<path class="o" fill="#a0603a" d="M42 34 Q60 24 78 34 L74 82 Q72 100 60 100 Q48 100 46 82Z"/>
+<path d="M57 46 L63 46 L64 80 L56 80Z" fill="#fff"/>
+<path fill="#4a2c1d" class="o" d="M48 32 Q60 20 72 32 Q68 44 62 38 Q58 46 54 38 Q50 42 48 32Z"/>
+<ellipse class="o" cx="60" cy="88" rx="15" ry="10" fill="#d8a07a"/><ellipse cx="54" cy="88" rx="2.4" ry="3.4" fill="#1d2433"/><ellipse cx="66" cy="88" rx="2.4" ry="3.4" fill="#1d2433"/>
+<circle cx="49" cy="56" r="3.8" fill="#1d2433"/><circle cx="71" cy="56" r="3.8" fill="#1d2433"/>`,
+esel:`<ellipse class="o" cx="42" cy="26" rx="7" ry="20" fill="#9aa0a8" transform="rotate(-18 42 26)"/><ellipse cx="42" cy="27" rx="3" ry="13" fill="#6b7079" transform="rotate(-18 42 27)"/>
+<ellipse class="o" cx="78" cy="26" rx="7" ry="20" fill="#9aa0a8" transform="rotate(18 78 26)"/><ellipse cx="78" cy="27" rx="3" ry="13" fill="#6b7079" transform="rotate(18 78 27)"/>
+<path class="o" fill="#9aa0a8" d="M42 42 Q60 32 78 42 L76 80 Q74 100 60 100 Q46 100 44 80Z"/>
+<path fill="#3b3f4a" d="M52 40 L56 30 L59 39 L62 30 L65 39 L68 33 L68 42Z"/>
+<ellipse class="o" cx="60" cy="86" rx="17" ry="12" fill="#e7e2da"/><ellipse cx="54" cy="86" rx="2.4" ry="3.4" fill="#1d2433"/><ellipse cx="66" cy="86" rx="2.4" ry="3.4" fill="#1d2433"/>
+<circle cx="50" cy="58" r="3.8" fill="#1d2433"/><circle cx="70" cy="58" r="3.8" fill="#1d2433"/>`,
+huhn:`<path class="o" fill="#8e4a22" d="M80 62 Q88 36 100 42 Q98 66 84 76Z"/>
+<path class="o" d="M56 92 V104 M50 104 H58 M68 92 V104 M64 104 H72" fill="none" style="stroke:#e79a1e"/>
+<ellipse class="o" cx="62" cy="72" rx="28" ry="22" fill="#c9773e"/>
+<path class="o" fill="#e0453a" d="M31 36 Q33 26 38 32 Q41 23 44 33 Q49 28 47 38Z"/>
+<circle class="o" cx="38" cy="47" r="13" fill="#c9773e"/><path d="M33 56 Q40 68 54 62 L47 46Z" fill="#c9773e"/>
+<path class="o" fill="#f5b42a" d="M26 45 L17 48 L26 51Z"/><ellipse class="o" cx="30" cy="57" rx="3.5" ry="5" fill="#e0453a"/>
+<circle cx="36" cy="44" r="2.6" fill="#1d2433"/>
+<path class="o" fill="#a85a2a" d="M54 70 Q66 60 82 70 Q70 84 56 80Z"/>`,
+hahn:`<path class="o" fill="#2a7a6f" d="M78 64 Q82 24 104 28 Q96 52 86 72Z"/><path class="o" fill="#1f4f8a" d="M80 68 Q98 40 112 52 Q98 70 86 78Z"/><path class="o" fill="#e0a12a" d="M82 74 Q100 64 108 76 Q96 86 84 84Z"/>
+<path class="o" d="M54 92 V104 M48 104 H56 M66 92 V104 M62 104 H70" fill="none" style="stroke:#e79a1e"/>
+<ellipse class="o" cx="60" cy="74" rx="26" ry="20" fill="#d4552d"/>
+<path class="o" fill="#e0302a" d="M27 38 Q26 22 34 30 Q37 17 43 29 Q49 19 51 33 Q55 30 51 40Z"/>
+<circle class="o" cx="38" cy="47" r="13" fill="#e8a33b"/><path d="M33 56 Q40 70 52 64 L47 46Z" fill="#e8a33b"/>
+<path class="o" fill="#f5c22a" d="M26 45 L16 48 L26 52Z"/><ellipse class="o" cx="30" cy="59" rx="4" ry="7" fill="#e0302a"/>
+<circle cx="36" cy="44" r="2.8" fill="#1d2433"/>
+<path class="o" fill="#a83a20" d="M52 72 Q64 62 78 72 Q68 86 54 82Z"/>`,
+kueken:`<path class="o" d="M58 94 V104 M54 104 H62 M70 94 V104 M66 104 H74" fill="none" style="stroke:#f29a1e"/>
+<circle class="o" cx="64" cy="72" r="25" fill="#ffd84d"/>
+<path class="o" fill="none" d="M50 30 Q46 20 54 21 M53 30 Q56 22 62 25"/>
+<circle class="o" cx="50" cy="47" r="16" fill="#ffd84d"/><circle cx="56" cy="58" r="12" fill="#ffd84d"/>
+<path class="o" fill="#f29a1e" d="M35 46 L25 49 L35 53Z"/><circle cx="45" cy="43" r="3" fill="#1d2433"/><circle cx="43" cy="51" r="3" fill="#f7a8a0"/>
+<path class="o" fill="#f2c12a" d="M64 70 Q78 62 86 72 Q76 84 64 80Z"/>`,
+ente:`<ellipse cx="60" cy="98" rx="46" ry="9" fill="#9fd0e0"/>
+<path class="o" fill="#2f7d4f" d="M36 56 Q33 72 44 78 L58 76 Q52 62 52 54Z"/>
+<path class="o" fill="#d9c3a0" d="M30 80 Q32 98 62 98 Q92 98 98 70 Q86 78 74 74 Q60 66 44 70 Q34 72 30 80Z"/>
+<circle class="o" cx="43" cy="49" r="14" fill="#2f7d4f"/>
+<path d="M37 66 Q45 70 54 66" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path class="o" fill="#f5c22a" d="M31 50 Q18 49 15 54 Q23 59 33 55Z"/><circle cx="41" cy="45" r="2.8" fill="#1d2433"/>
+<path class="o" fill="#7a6a58" d="M56 80 Q72 72 88 80 Q74 92 58 88Z"/><path d="M66 80 Q72 77 78 80" stroke="#3557c9" stroke-width="3" fill="none"/>`,
+gans:`<path class="o" d="M62 98 V106 M58 106 H66 M74 98 V106 M70 106 H78" fill="none" style="stroke:#f29a2e"/>
+<path class="o" fill="#fff" d="M38 80 Q40 100 66 100 Q92 98 102 72 Q88 80 78 76 Q62 68 48 72Z"/>
+<path class="o" fill="#fff" d="M40 84 Q34 60 38 42 Q40 28 50 28 Q60 30 57 42 Q52 58 58 78Z"/>
+<path class="o" fill="#f29a2e" d="M41 34 L22 39 L41 44Z"/><circle cx="47" cy="36" r="2.8" fill="#1d2433"/>
+<path class="o" fill="#eceae4" d="M60 82 Q78 74 96 80 Q80 94 62 90Z"/>`,
+taube:`<path class="o" fill="#7d8591" d="M82 72 L106 78 L102 60Z"/>
+<path class="o" d="M58 88 V100 M54 100 H62 M68 88 V100 M64 100 H72" fill="none" style="stroke:#e07a8a"/>
+<ellipse class="o" cx="64" cy="70" rx="28" ry="20" fill="#aab1bc"/>
+<circle class="o" cx="40" cy="50" r="13" fill="#aab1bc"/><path d="M35 58 Q44 72 58 64 Q52 54 46 50Z" fill="#5aa08f"/>
+<path class="o" fill="#3b3f4a" d="M28 49 L19 52 L28 55Z"/><circle cx="29" cy="48" r="2" fill="#fff"/>
+<circle class="o" cx="38" cy="47" r="3.6" fill="#e8743a"/><circle cx="38" cy="47" r="1.5" fill="#1d2433"/>
+<path class="o" fill="#8b93a0" d="M58 66 Q76 58 92 70 Q78 84 60 78Z"/><path d="M66 70 L80 68 M68 76 L84 74" stroke="#3b3f4a" stroke-width="3" stroke-linecap="round"/>`,
+vogel:`<path d="M12 96 Q60 86 108 98" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="98" cy="88" rx="9" ry="4" fill="#5fae5a" transform="rotate(-25 98 88)"/>
+<path class="o" fill="#2f6fb8" d="M82 70 L104 84 L98 62Z"/>
+<ellipse class="o" cx="62" cy="64" rx="26" ry="22" fill="#4a8fd6"/>
+<path d="M42 70 Q54 88 76 84 Q60 78 50 62Z" fill="#f5d36b"/>
+<path class="o" fill="#f29a2e" d="M38 58 L27 61 L38 65Z"/><circle cx="49" cy="55" r="3.2" fill="#1d2433"/>
+<path class="o" fill="#2f6fb8" d="M60 60 Q76 52 88 66 Q76 78 62 70Z"/>
+<path d="M56 86 V92 M66 86 V92" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+<text x="20" y="34" font-size="20" fill="#1f6b75" font-family="sans-serif">♪</text><text x="34" y="22" font-size="16" fill="#c8552b" font-family="sans-serif">♫</text>`,
+kraehe:`<path d="M12 98 Q60 90 108 100" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="o" fill="#2b2f3a" d="M80 70 L108 86 L102 60Z"/>
+<ellipse class="o" cx="62" cy="68" rx="27" ry="20" fill="#2b2f3a"/>
+<circle class="o" cx="40" cy="48" r="13" fill="#2b2f3a"/>
+<path class="o" fill="#5a6070" d="M30 44 L10 51 L30 56Z"/>
+<circle cx="40" cy="45" r="4" fill="#fff"/><circle cx="39" cy="45" r="2" fill="#1d2433"/>
+<path class="o" fill="#3d4352" d="M56 64 Q74 56 90 68 Q76 82 58 76Z"/><path d="M64 66 Q72 63 80 67" stroke="#6b7284" stroke-width="2" fill="none"/>
+<path d="M56 88 V96 M68 88 V96" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>`,
+kuckuck:`<path d="M12 98 Q60 90 108 100" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="o" fill="#5d6470" d="M78 64 L112 76 L106 56Z"/>
+<ellipse class="o" cx="60" cy="66" rx="28" ry="18" fill="#8a919c"/>
+<path d="M36 70 Q50 86 76 82 Q60 78 46 64Z" fill="#f4f1ea"/><path d="M45 74 L50 71 M52 79 L57 75 M61 81 L66 78 M68 82 L72 79" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+<circle class="o" cx="38" cy="50" r="12" fill="#8a919c"/>
+<path class="o" fill="#e6b84a" d="M27 49 L17 52 L27 55Z"/>
+<circle class="o" cx="36" cy="47" r="3.6" fill="#f5c542"/><circle cx="36" cy="47" r="1.6" fill="#1d2433"/>
+<path class="o" fill="#6b7280" d="M56 62 Q72 54 86 64 Q74 76 58 72Z"/>
+<path d="M54 84 V96 M64 84 V96" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>`,
+hund:`<ellipse class="o" cx="60" cy="58" rx="28" ry="26" fill="#c98a52"/>
+<ellipse cx="71" cy="52" rx="8" ry="7" fill="#a46a3c"/>
+<path class="o" fill="#7a4a2a" d="M36 36 Q18 40 22 70 Q30 78 38 62Z"/><path class="o" fill="#7a4a2a" d="M84 36 Q102 40 98 70 Q90 78 82 62Z"/>
+<ellipse class="o" cx="60" cy="76" rx="17" ry="13" fill="#f3dcc0"/>
+<path class="o" fill="#e8667a" d="M55 81 Q60 96 65 81Z"/>
+<path class="o" fill="none" d="M60 73 V80 M51 79 Q60 86 69 79"/>
+<ellipse cx="60" cy="70" rx="6.5" ry="4.8" fill="#1d2433"/>
+<circle cx="50" cy="52" r="4" fill="#1d2433"/><circle cx="71" cy="52" r="4" fill="#1d2433"/>`,
+katze:`<path class="o" fill="#9aa3ad" d="M34 48 L36 18 L57 36Z"/><path class="o" fill="#9aa3ad" d="M86 48 L84 18 L63 36Z"/>
+<path fill="#f2b8c0" d="M39 41 L40 26 L51 35Z"/><path fill="#f2b8c0" d="M81 41 L80 26 L69 35Z"/>
+<ellipse class="o" cx="60" cy="62" rx="31" ry="27" fill="#9aa3ad"/>
+<path d="M53 37 L55 46 M60 36 V46 M67 37 L65 46" stroke="#5f6873" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="o" cx="48" cy="58" rx="5.5" ry="6.5" fill="#bde06a"/><ellipse class="o" cx="72" cy="58" rx="5.5" ry="6.5" fill="#bde06a"/>
+<ellipse cx="48" cy="58" rx="1.6" ry="4.6" fill="#1d2433"/><ellipse cx="72" cy="58" rx="1.6" ry="4.6" fill="#1d2433"/>
+<path fill="#e8869a" d="M56 68 L64 68 L60 73Z"/><path class="o" fill="none" d="M60 73 Q56 79 51 76 M60 73 Q64 79 69 76"/>
+<path stroke="#1d2433" stroke-width="1.6" d="M44 70 L22 66 M44 74 L22 77 M76 70 L98 66 M76 74 L98 77"/>`,
+maus:`<circle class="o" cx="36" cy="42" r="17" fill="#b9bec6"/><circle cx="36" cy="42" r="10" fill="#f2b8c0"/>
+<circle class="o" cx="84" cy="42" r="17" fill="#b9bec6"/><circle cx="84" cy="42" r="10" fill="#f2b8c0"/>
+<path class="o" fill="#b9bec6" d="M36 62 Q36 44 60 44 Q84 44 84 62 Q84 84 60 96 Q36 84 36 62Z"/>
+<circle class="o" cx="60" cy="94" r="4.5" fill="#e8869a"/>
+<circle cx="50" cy="64" r="3.8" fill="#1d2433"/><circle cx="70" cy="64" r="3.8" fill="#1d2433"/>
+<path stroke="#1d2433" stroke-width="1.6" d="M52 86 L32 82 M52 89 L33 92 M68 86 L88 82 M68 89 L87 92"/>`,
+frosch:`<ellipse cx="60" cy="100" rx="44" ry="9" fill="#3f8f4a"/>
+<ellipse class="o" cx="60" cy="76" rx="35" ry="24" fill="#6cbf5a"/>
+<circle class="o" cx="42" cy="48" r="13" fill="#6cbf5a"/><circle class="o" cx="78" cy="48" r="13" fill="#6cbf5a"/>
+<circle cx="42" cy="48" r="8" fill="#fff"/><circle cx="78" cy="48" r="8" fill="#fff"/><circle cx="43" cy="49" r="4" fill="#1d2433"/><circle cx="77" cy="49" r="4" fill="#1d2433"/>
+<path class="o" fill="none" d="M36 76 Q60 94 84 76"/><circle cx="34" cy="70" r="5" fill="#f2a7a7"/><circle cx="86" cy="70" r="5" fill="#f2a7a7"/>
+<circle cx="56" cy="66" r="1.8" fill="#1d2433"/><circle cx="64" cy="66" r="1.8" fill="#1d2433"/>`,
+biene:`<path d="M96 36 q8 -8 16 0" stroke="#1f6b75" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+<ellipse class="o" cx="52" cy="42" rx="13" ry="19" fill="#e3f4fb" transform="rotate(-22 52 42)"/><ellipse class="o" cx="72" cy="40" rx="13" ry="19" fill="#e3f4fb" transform="rotate(22 72 40)"/>
+<path class="o" fill="#1d2433" d="M88 66 L102 69 L88 73Z"/>
+<ellipse class="o" cx="62" cy="68" rx="29" ry="21" fill="#ffd23f"/>
+<path d="M56 49 V87 M72 50 V86" stroke="#1d2433" stroke-width="7"/>
+<circle class="o" cx="33" cy="66" r="14" fill="#1d2433"/>
+<path d="M28 54 Q22 42 18 40 M36 53 Q38 42 42 38" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="40" r="2.5" fill="#1d2433"/><circle cx="42" cy="38" r="2.5" fill="#1d2433"/>
+<circle cx="28" cy="63" r="3.2" fill="#fff"/><path d="M24 71 Q29 75 34 71" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`
+};
+function pic(id){
+  const a=byId[id];
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><style>.o{stroke:#1d2433;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style><circle cx="60" cy="60" r="57" fill="${CATS[a.cat].bg}"/>${ART[id]}</svg>`;
+}
+
+/* ---------- HILFEN ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let germanVoice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();germanVoice=vs.find(v=>v.lang==='de-DE')||vs.find(v=>v.lang&&v.lang.startsWith('de'))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(germanVoice)u.voice=germanVoice;u.rate=.9;speechSynthesis.speak(u);
+}
+let score=0;
+function addScore(n=1){score+=n;const s=$('#score');s.textContent='⭐ '+score;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function confetti(){
+  const em=['⭐','🐣','🐄','🌼','🐑','✨','🐓','🐷'];
+  for(let i=0;i<26;i++){const c=document.createElement('div');c.className='confetti';c.textContent=em[i%em.length];
+    c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.4+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}
+}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+/* ---------- 1 WORTSCHATZ ---------- */
+(function(){
+  const f=$('#filters');
+  const opts=[['alle','Alle'],...Object.entries(CATS).map(([k,c])=>[k,c.de])];
+  f.innerHTML=opts.map(([k,l],i)=>`<button data-k="${k}" class="${i?'':'on'}">${l}</button>`).join('');
+  const box=$('#cards');
+  box.innerHTML=A.map(a=>{const v=verbOf(a.inf);return `
+  <div class="card" data-cat="${a.cat}" data-id="${a.id}"><div class="inner">
+    <div class="face front">
+      <button class="speak" data-say="${a.de}" title="Anhören">🔊</button>
+      ${pic(a.id)}
+      <h3>${a.de}</h3><div class="pl">Pl. ${a.pl}</div><div class="r">${a.ru}</div>
+      <div class="hint">Wie macht ${a.de}? ↻</div>
+    </div>
+    <div class="face back">
+      <div class="bubble">${a.laut}</div>
+      <div class="rulaut">по-русски: «${a.lr}»</div>
+      <div class="verb">${a.inf}</div>
+      <div class="forms">${v.ru}<br>er <b>${v.er}</b> · <b>${v.pr}</b> · <b>${v.pf}</b></div>
+      ${a.extra?`<div class="extra">${a.extra}</div>`:''}
+      <div class="satz row" style="justify-content:center;flex-wrap:nowrap"><span>${a.satz}</span><button class="speak" data-say="${a.satz}" title="Anhören">🔊</button></div>
+    </div>
+  </div></div>`}).join('');
+  box.addEventListener('click',e=>{
+    const sp=e.target.closest('.speak');
+    if(sp){e.stopPropagation();say(sp.dataset.say);const c=sp.closest('.card');c.classList.remove('wiggle');void c.offsetWidth;c.classList.add('wiggle');return}
+    const c=e.target.closest('.card');if(!c)return;
+    c.classList.toggle('flip');
+    if(c.classList.contains('flip')){const a=byId[c.dataset.id];say(a.laut+' '+a.satz)}
+  });
+  f.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    box.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.k==='alle'||c.dataset.cat===b.dataset.k)?'':'none');
+  });
+})();
+
+/* ---------- 2 VERBTABELLE ---------- */
+(function(){
+  $('#verbtable tbody').innerHTML=V.map(v=>`<tr class="${v.t||''}"><td class="inf">${v.inf}</td><td>er ${v.er}</td><td>${v.pr}</td><td>${v.pf}</td><td class="who">${v.who}</td><td>${v.ru}</td>
+  <td><button class="speak" data-say="${v.inf}, ${v.er}, ${v.pr}, ${v.pf}">🔊</button></td></tr>`).join('');
+  $('#verbtable').addEventListener('click',e=>{const s=e.target.closest('.speak');if(s)say(s.dataset.say)});
+  $('#laute').innerHTML=A.map(a=>`<div><b>${a.laut}</b>${a.de} · <span class="ru">${a.lr}</span></div>`).join('');
+})();
+
+/* ---------- 3 VERBINDEN ---------- */
+(function(){
+  const L=$('#mL'),R=$('#mR'),svgL=$('#lines'),fb=$('#mFb'),wrap=$('#match');
+  let sel=null,pairs=[],done=0,total=0,mistakes=0;
+  function round(){
+    const used=new Set();const pick=[];
+    for(const a of shuffle(A)){if(used.has(a.inf))continue;used.add(a.inf);pick.push(a);if(pick.length===6)break}
+    total=pick.length;done=0;pairs=[];sel=null;mistakes=0;fb.textContent='';fb.className='feedback';
+    L.innerHTML=pick.map(a=>`<div class="mi left" data-v="${a.inf}" data-id="${a.id}">${pic(a.id)}<span>${a.de}</span></div>`).join('');
+    R.innerHTML=shuffle(pick).map(a=>`<div class="mi right" data-v="${a.inf}">${a.inf}</div>`).join('');
+    draw();
+  }
+  function draw(){
+    const W=wrap.getBoundingClientRect();
+    svgL.innerHTML=pairs.map(([l,r])=>{const a=l.getBoundingClientRect(),b=r.getBoundingClientRect();
+      const x1=a.right-W.left,y1=a.top+a.height/2-W.top,x2=b.left-W.left,y2=b.top+b.height/2-W.top,mx=(x1+x2)/2;
+      return `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" stroke="#2e8b57" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="6" fill="#2e8b57"/><circle cx="${x2}" cy="${y2}" r="6" fill="#2e8b57"/>`}).join('');
+  }
+  window.addEventListener('resize',draw);
+  wrap.addEventListener('click',e=>{
+    const it=e.target.closest('.mi');if(!it||it.classList.contains('done'))return;
+    if(!sel||sel.parentElement===it.parentElement){
+      wrap.querySelectorAll('.mi.sel').forEach(x=>x.classList.remove('sel'));
+      sel=it;it.classList.add('sel');
+      if(it.classList.contains('left'))say(byId[it.dataset.id].de);else say(it.textContent);
+      return;
+    }
+    const l=sel.classList.contains('left')?sel:it, r=sel.classList.contains('left')?it:sel;
+    sel.classList.remove('sel');sel=null;
+    if(l.dataset.v===r.dataset.v){
+      l.classList.add('done');r.classList.add('done');pairs.push([l,r]);draw();done++;addScore();
+      const a=byId[l.dataset.id];fb.className='feedback ok';fb.textContent='✓ '+a.satz;say(a.satz);
+      if(done===total){fb.textContent=mistakes?`Fertig! Fehler: ${mistakes}. Noch eine Runde?`:'Super! Alles ohne Fehler! 🎉';if(!mistakes)confetti()}
+    }else{
+      mistakes++;[l,r].forEach(x=>{x.classList.add('wrong');shake(x);setTimeout(()=>x.classList.remove('wrong'),600)});
+      fb.className='feedback bad';fb.textContent='✗ Nein, '+byId[l.dataset.id].de+' '+verbOf(r.dataset.v).er+' nicht. Versuch es noch einmal!';
+    }
+  });
+  $('#mNew').onclick=round;
+  round();
+})();
+
+/* ---------- 4 QUIZ ---------- */
+(function(){
+  const N=10;let qs=[],i=0,right=0,first=true,answered=false;
+  const Q=$('#qQ'),O=$('#qO'),fb=$('#qFb'),next=$('#qNext'),again=$('#qRestart');
+  function start(){
+    qs=shuffle(A).slice(0,N).map((a,k)=>({a,type:k%2?'verb':'laut'}));i=0;right=0;again.style.display='none';show();
+  }
+  function show(){
+    const {a,type}=qs[i];first=true;answered=false;fb.textContent='';next.style.display='none';
+    $('#qCount').textContent=`Frage ${i+1} / ${N}`;$('#qBar').style.width=(i/N*100)+'%';$('#qRight').textContent=`richtig: ${right}`;
+    if(type==='laut'){
+      Q.innerHTML=`<div class="bubble">${a.laut}</div><button class="speak" id="qSay">🔊</button><div class="qtext" style="width:100%;text-align:center;font-size:19px">Wer macht so?</div>`;
+      const others=shuffle(A.filter(x=>x.laut!==a.laut)).slice(0,3);
+      O.innerHTML=shuffle([a,...others]).map(x=>`<div class="opt" data-ok="${x.id===a.id}">${pic(x.id)}${x.de}</div>`).join('');
+      $('#qSay').onclick=()=>say(a.laut);say(a.laut);
+    }else{
+      Q.innerHTML=`${pic(a.id)}<div class="qtext">${a.de.charAt(0).toUpperCase()+a.de.slice(1)} …</div>`;
+      const others=shuffle(V.filter(v=>v.er!==a.er && v.inf!=='singen' && v.inf!=='schnurren')).slice(0,3).map(v=>v.er);
+      O.innerHTML=shuffle([a.er,...others]).map(t=>`<div class="opt txt" data-ok="${t===a.er}">${t}</div>`).join('');
+    }
+  }
+  O.addEventListener('click',e=>{
+    const o=e.target.closest('.opt');if(!o||answered)return;
+    const {a}=qs[i];
+    if(o.dataset.ok==='true'){
+      o.classList.add('ok');answered=true;if(first){right++;addScore()}
+      fb.className='feedback ok';fb.textContent='✓ Richtig! '+a.satz;say(a.satz);
+      if(i<N-1)next.style.display='';else finish();
+    }else{o.classList.add('bad');shake(o);first=false;fb.className='feedback bad';fb.textContent='✗ Leider nicht. Noch einmal!'}
+  });
+  function finish(){$('#qBar').style.width='100%';$('#qRight').textContent=`richtig: ${right}`;
+    fb.textContent+=`  —  Ergebnis: ${right} von ${N}.`;again.style.display='';if(right>=8){confetti();toast(`Toll! ${right} von ${N} richtig!`)}}
+  next.onclick=()=>{i++;show()};again.onclick=start;
+  start();
+})();
+
+/* ---------- 5 FORMEN-PUZZLE ---------- */
+(function(){
+  const body=$('#pz tbody'),pool=$('#pzPool'),fb=$('#pzFb');let sel=null,left=0,errs=0;
+  const labels={er:'er/sie/es',pr:'Präteritum',pf:'Perfekt'};
+  function round(){
+    const vs=shuffle(V).slice(0,5);sel=null;errs=0;fb.textContent='';
+    body.innerHTML=vs.map(v=>`<tr><td class="inf">${v.inf}</td>${['er','pr','pf'].map(k=>`<td><div class="drop" data-a="${v[k]}" data-label="${labels[k]}"></div></td>`).join('')}</tr>`).join('');
+    const chips=vs.flatMap(v=>[v.er,v.pr,v.pf]);left=chips.length;
+    pool.innerHTML=shuffle(chips).map(c=>`<div class="chip" draggable="true">${c}</div>`).join('');
+  }
+  function place(chip,drop){
+    if(drop.classList.contains('filled'))return;
+    if(chip.textContent===drop.dataset.a){
+      drop.textContent=chip.textContent;drop.classList.add('filled');chip.remove();sel=null;left--;addScore();say(drop.textContent);
+      fb.className='feedback ok';fb.textContent='✓ Richtig!';
+      if(!left){fb.textContent=errs?`Fertig! Fehler: ${errs}.`:'Perfekt! Alle Formen ohne Fehler! 🎉';if(!errs)confetti()}
+    }else{errs++;shake(drop);fb.className='feedback bad';fb.textContent=`✗ „${chip.textContent}“ passt hier nicht.`;}
+  }
+  pool.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pool.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c&&!x.classList.contains('sel')));sel=c.classList.contains('sel')?c:null});
+  body.addEventListener('click',e=>{const d=e.target.closest('.drop');if(d&&sel)place(sel,d)});
+  let dragged=null;
+  pool.addEventListener('dragstart',e=>{dragged=e.target.closest('.chip');e.dataTransfer.setData('text/plain','x')});
+  body.addEventListener('dragover',e=>{const d=e.target.closest('.drop');if(d&&!d.classList.contains('filled')){e.preventDefault();d.classList.add('hover')}});
+  body.addEventListener('dragleave',e=>{const d=e.target.closest('.drop');if(d)d.classList.remove('hover')});
+  body.addEventListener('drop',e=>{const d=e.target.closest('.drop');if(!d)return;e.preventDefault();d.classList.remove('hover');if(dragged)place(dragged,d);dragged=null});
+  $('#pzNew').onclick=round;round();
+})();
+
+/* ---------- 6 LÜCKENTEXT ---------- */
+(function(){
+  const G=[
+    ['Der Hahn','jeden Morgen um fünf Uhr.','kräht','krähen, Präsens'],
+    ['Hörst du? Die Katze','an der Tür.','miaut','miauen, Präsens'],
+    ['Gestern hat der Hund die ganze Nacht','.','gebellt','bellen, Perfekt'],
+    ['Auf der Weide','die Kühe.','muhen','muhen, Präsens'],
+    ['Als wir in den Stall kamen,','die Schweine laut.','grunzten','grunzen, Präteritum'],
+    ['Die Enten haben den ganzen Tag im Teich','.','gequakt','quaken, Perfekt'],
+    ['Der alte Esel','laut: „I-ah!“','iahte','iahen, Präteritum'],
+    ['Die Katze liegt auf dem Sofa und','.','schnurrt','schnurren, Präsens'],
+    ['Heute Morgen haben die Vögel im Garten','.','gezwitschert','zwitschern, Perfekt'],
+    ['Das Pferd hat laut',', als es den Bauern sah.','gewiehert','wiehern, Perfekt'],
+    ['Gestern Abend','die Gänse auf dem Hof.','schnatterten','schnattern, Präteritum'],
+    ['Hast du gehört? Der Kuckuck hat dreimal','.','gerufen','rufen, Perfekt'],
+    ['Die Ziege hat den ganzen Tag','.','gemeckert','meckern, Perfekt'],
+    ['Die Hühner',', denn sie haben Eier gelegt.','gackern','gackern, Präsens'],
+    ['Im Frühling','die Bienen im Garten.','summen','summen, Präsens'],
+    ['Der Vogel','ein schönes Lied.','sang','singen, Präteritum'],
+    ['Die Katze hat die ganze Nacht','. Ich konnte nicht schlafen!','miaut','miauen, Perfekt ⚠️']
+  ];
+  const box=$('#gaps');
+  box.innerHTML=G.map((g,k)=>`<div class="gap"><span>${g[0]} <input data-k="${k}" autocomplete="off" spellcheck="false" aria-label="Lücke ${k+1}"> ${g[1]}</span><span class="h">(${g[3]})</span><span class="sol"></span></div>`).join('');
+  const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+  const counted=new Set();
+  function check(){
+    let ok=0;
+    box.querySelectorAll('input').forEach(inp=>{const k=+inp.dataset.k,v=norm(inp.value);inp.classList.remove('ok','bad');
+      if(!v)return;
+      if(v===G[k][2]){inp.classList.add('ok');ok++;if(!counted.has(k)){counted.add(k);addScore()}}else inp.classList.add('bad')});
+    const fb=$('#gFb');fb.className='feedback '+(ok===G.length?'ok':'');fb.textContent=`Richtig: ${ok} von ${G.length}`+(ok===G.length?' 🎉 Ausgezeichnet!':'');
+    if(ok===G.length)confetti();
+  }
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){check();const n=box.querySelector(`input[data-k="${+e.target.dataset.k+1}"]`);if(n)n.focus()}});
+  $('#gCheck').onclick=check;
+  $('#gShow').onclick=()=>box.querySelectorAll('.gap').forEach((g,k)=>g.querySelector('.sol').textContent='→ '+G[k][2]);
+  $('#gReset').onclick=()=>{box.querySelectorAll('input').forEach(i=>{i.value='';i.classList.remove('ok','bad')});box.querySelectorAll('.sol').forEach(s=>s.textContent='');$('#gFb').textContent=''};
+})();
+
+/* ---------- 7 SATZBAU ---------- */
+(function(){
+  const S=[
+    {w:['Gestern','hat','der Hund','die ganze Nacht','gebellt','.'],ru:'Вчера собака лаяла всю ночь.'},
+    {w:['Die Katze','hat','heute Morgen','laut','miaut','.'],ru:'Кошка сегодня утром громко мяукала.'},
+    {w:['Um fünf Uhr','hat','der Hahn','gekräht','.'],ru:'В пять часов петух прокукарекал.'},
+    {w:['Im Stall','haben','die Kühe','gemuht','.'],ru:'В хлеву мычали коровы.'},
+    {w:['Die Vögel','haben','im Garten','gezwitschert','.'],ru:'Птицы щебетали в саду.'},
+    {w:['Der Kuckuck','hat','im Wald','dreimal','gerufen','.'],ru:'Кукушка в лесу прокуковала три раза.',alt:[['Der Kuckuck','hat','dreimal','im Wald','gerufen','.']]},
+    {w:['Warum','hat','der Esel','so laut','iaht','?'],ru:'Почему осёл так громко кричал «иа»?'},
+    {w:['Ich bin aufgewacht,','weil','der Hahn','gekräht','hat','.'],ru:'Я проснулся, потому что прокукарекал петух.'},
+    {w:['Die Gänse','haben','auf dem Hof','geschnattert','.'],ru:'Гуси гоготали во дворе.'}
+  ];
+  let order=shuffle(S.map((_,k)=>k)),pos=0,tried=false;
+  const T=$('#sbT'),Pl=$('#sbP'),fb=$('#sbFb');
+  function show(){
+    const s=S[order[pos]];tried=false;fb.textContent='';
+    $('#sbCount').textContent=`Satz ${pos+1} / ${S.length}`;$('#sbRu').textContent='🇷🇺 '+s.ru;
+    T.innerHTML='';
+    const words=s.w.filter(x=>x!=='.'&&x!=='?');
+    let sh;do{sh=shuffle(words)}while(sh.join()===words.join()&&words.length>2);
+    Pl.innerHTML=sh.map(x=>`<div class="tile">${x}</div>`).join('');
+  }
+  Pl.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)T.appendChild(t)});
+  T.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)Pl.appendChild(t)});
+  $('#sbCheck').onclick=()=>{
+    const s=S[order[pos]];const got=[...T.children].map(t=>t.textContent);
+    const end=s.w[s.w.length-1];const sols=[s.w,...(s.alt||[])].map(w=>w.filter(x=>x!=='.'&&x!=='?').join(' '));
+    if(Pl.children.length){fb.className='feedback bad';fb.textContent='Nimm alle Wörter!';return}
+    if(sols.includes(got.join(' '))){fb.className='feedback ok';const full=got.join(' ').replace(/ ,/g,',')+end;fb.textContent='✓ '+full;say(full);if(!tried)addScore();}
+    else{tried=true;fb.className='feedback bad';fb.textContent='✗ Noch nicht. Tipp: Das Verb steht an Position 2, das Partizip am Ende.';shake(T)}
+  };
+  $('#sbNext').onclick=()=>{pos++;if(pos>=S.length){pos=0;order=shuffle(order);toast('Alle Sätze geschafft! Von vorne …')}show()};
+  show();
+})();
+
+/* ---------- 8 MEMORY ---------- */
+(function(){
+  const PAIRS=[['kuh','das Kalb','телёнок'],['schwein','das Ferkel','поросёнок'],['schaf','das Lamm','ягнёнок'],['ziege','das Zicklein','козлёнок'],
+               ['pferd','das Fohlen','жеребёнок'],['huhn','das Küken','цыплёнок'],['hund','der Welpe','щенок'],['katze','das Kätzchen','котёнок']];
+  const M=$('#mem');let open=[],moves=0,found=0,lock=false;
+  function game(){
+    moves=0;found=0;open=[];lock=false;$('#memInfo').textContent='Züge: 0';
+    const cards=shuffle(PAIRS.flatMap(([id,baby,ru])=>[{k:id,html:`${pic(id)}<span>${byId[id].de}</span>`,say:byId[id].de},{k:id,html:`<span class="baby">🍼</span><span>${baby}</span><small>${ru}</small>`,say:baby}]));
+    M.innerHTML=cards.map(c=>`<div class="mem" data-k="${c.k}" data-say="${c.say}"><div class="inner"><div class="f">?</div><div class="b">${c.html}</div></div></div>`).join('');
+  }
+  M.addEventListener('click',e=>{
+    const c=e.target.closest('.mem');if(!c||lock||c.classList.contains('open')||c.classList.contains('done'))return;
+    c.classList.add('open');say(c.dataset.say);open.push(c);
+    if(open.length===2){
+      moves++;$('#memInfo').textContent='Züge: '+moves;
+      const [a,b]=open;
+      if(a.dataset.k===b.dataset.k){a.classList.add('done');b.classList.add('done');open=[];found++;addScore();
+        if(found===PAIRS.length){confetti();toast(`Geschafft in ${moves} Zügen! 🎉`)}}
+      else{lock=true;setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');open=[];lock=false},1000)}
+    }
+  });
+  $('#memNew').onclick=game;game();
+})();
+</script>
+</body>
+</html>
