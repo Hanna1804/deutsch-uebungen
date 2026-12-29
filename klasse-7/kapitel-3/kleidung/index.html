@@ -392,6 +392,31 @@ table.gram td b{color:var(--orange)}
 .gap>span:not(.h):not(.sol){flex:1;min-width:0}
 #preis .gap input,#geld .gap input{min-width:80px;width:80px}
 .rf-item.mc .s{flex-basis:100%}
+.partbadge.e{background:#c23b7a}.partbadge.k{background:#5d6675}
+.drow svg.shop{width:72px;height:72px}
+.picsort .chip{display:inline-flex;align-items:center;gap:6px}.picsort .chip svg{width:40px;height:40px}
+.gaps.wide .gap input{min-width:min(430px,100%);width:min(430px,100%)}
+.sb{display:grid;gap:10px}
+.sb-i{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.sb-q{color:var(--muted);font-size:15px}.sb-s{font-size:18px;font-weight:700;min-height:48px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sb-line{display:inline-flex;flex-wrap:wrap;gap:6px;min-width:120px;min-height:38px;border-bottom:3px solid var(--teal);padding:0 4px 3px}
+.sb-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:38px}
+.sb button.w{font:inherit;font-weight:700;font-size:16px;background:var(--p-blue);border:2px solid #9fc4ca;border-radius:10px;padding:4px 10px;cursor:pointer}
+.sb-i.ok{border-color:var(--ok);background:var(--ok-bg)}.sb-i.bad .sb-line{border-color:var(--bad)}
+.sb-i .fb{font-weight:700;color:var(--bad);font-size:15px}.sb-i.ok .fb{color:var(--ok)}
+.plan{display:grid;gap:6px;margin-bottom:12px}
+.plan div{display:grid;grid-template-columns:140px 1fr;gap:10px;background:#1f3d7a;color:#fff;border-radius:10px;padding:7px 12px;font-size:15px}
+.plan b{font-family:Poppins;color:#f2c230}
+.ws{display:grid;gap:12px;justify-items:center}
+.ws-g{display:grid;gap:2px;user-select:none;touch-action:manipulation}
+.ws-g button{font:inherit;font-family:Poppins;font-weight:700;width:34px;height:34px;padding:0;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+.ws-g button.s{background:#f2c230}.ws-g button.f{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.ws-l{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-weight:700}
+.ws-l span{padding:3px 10px;border-radius:9px;background:#fff;border:2px solid var(--line);color:var(--muted)}.ws-l span.f{border-color:var(--ok);background:var(--ok-bg);color:var(--ink)}
+@media(max-width:700px){.ws-g button{width:27px;height:30px;font-size:14px}.plan div{grid-template-columns:104px 1fr}.sel-gap{max-width:100%}}
+@media(max-width:700px){.baskets{grid-template-columns:repeat(2,minmax(0,1fr))!important}.basket{min-width:0;padding:8px}.basket h4{font-size:13px;overflow-wrap:anywhere}.chip{max-width:100%;overflow-wrap:anywhere}
+.gap{flex-wrap:wrap}.gap span{overflow-wrap:anywhere}.gap input{max-width:100%}select,.sel-gap{max-width:100%}.line-item{overflow-wrap:anywhere}.rf-item{flex-wrap:wrap}.rf-item .s{flex-basis:100%}}
+.lines{grid-template-columns:minmax(0,1fr)}.line-item{min-width:0}.gaps{grid-template-columns:minmax(0,1fr)}.toast:empty{display:none}
 
 </style>
 </head>
@@ -400,10 +425,10 @@ table.gram td b{color:var(--orange)}
 <div class="wrap">
   <header class="hero">
     <div>
-      <div class="kicker">DEUTSCH · KLASSE 7 · KAPITEL 3 · TEIL A · B · C</div>
+      <div class="kicker">DEUTSCH · KLASSE 7 · KAPITEL 3 · TEIL A · B · C · D</div>
       <h1>Kleidung, Mode, Einkäufe</h1>
-      <p class="sub">Kleidung und Mode · Markenkleidung · Bunte Warenwelten</p>
-      <p class="hero-ru ru">Одежда и мода, брендовая одежда, магазины · Учебник с. 122–158</p>
+      <p class="sub">Kleidung und Mode · Markenkleidung · Bunte Warenwelten · Einkaufsbummel</p>
+      <p class="hero-ru ru">Одежда и мода, брендовая одежда, магазины · Учебник с. 122–189</p>
       <div class="voicebar">🔊 Stimme: <select id="voiceSel"><option value="">Standard (Deutsch)</option></select>
         <span>Звук на телефоне включить!</span></div>
     </div>
@@ -417,6 +442,7 @@ table.gram td b{color:var(--orange)}
   <button class="tab" data-tab="a">👕 A. Kleidung und Mode</button>
   <button class="tab" data-tab="b">🏷️ B. Markenkleidung</button>
   <button class="tab" data-tab="c">🛍️ C. Warenwelten</button>
+  <button class="tab" data-tab="d">👜 D. Einkaufsbummel</button>
   <button class="tab" data-tab="sprechen">💬 Sprechen</button>
   <span class="score" id="score">⭐ 0</span>
 </div></nav>
@@ -428,12 +454,12 @@ table.gram td b{color:var(--orange)}
 <section>
   <div class="sec-head"><div class="num">📖</div><div>
     <h2>Wörterbuch: Kapitel 3</h2>
-    <p class="ru">Все слова темы. <span class="lw">★</span> — слова из Lernwortschatz учебника (с. 147–148, 157–158). Нажми 🔊, чтобы послушать слово и пример.</p>
+    <p class="ru">Все слова темы. <span class="lw">★</span> — слова из Lernwortschatz учебника (с. 147–148, 157–158, 169–170, 188). «Kap. 1–2» — остальные слова из «Mein kleines Wörterbuch» (с. 190–206). Нажми 🔊, чтобы послушать слово и пример.</p>
   </div></div>
   <div class="dict-tools">
     <input id="dSearch" type="search" placeholder="Suchen … / Поиск …" aria-label="Suchen">
     <div class="filters" id="dFilter" style="margin:0">
-      <button class="on" data-f="alle">Alle</button><button data-f="A">Teil A: Kleidung</button><button data-f="B">Teil B: Marken</button><button data-f="C">Teil C: Geschäfte</button><button data-f="lw">nur ★</button>
+      <button class="on" data-f="alle">Alle</button><button data-f="A">Teil A: Kleidung</button><button data-f="B">Teil B: Marken</button><button data-f="C">Teil C: Geschäfte</button><button data-f="D">Teil D: Einkaufen</button><button data-f="K">Kap. 1–2</button><button data-f="lw">nur ★</button>
     </div>
   </div>
   <p class="ru" style="font-size:14px;margin:4px 0 0">Артикли цветом: <b class="art-der">der</b> · <b class="art-die">die</b> · <b class="art-das">das</b></p>
@@ -659,33 +685,249 @@ table.gram td b{color:var(--orange)}
 
 <!-- ================= C ================= -->
 <div class="tabpane" id="tab-c">
-  <div class="subnav"><a href="#c-wo">Was kauft man wo?</a><a href="#c-kaufhaus">Im Kaufhaus</a><a href="#c-dialog">Beim Kleiderkauf</a><a href="#c-sprechen">Sprechen</a></div>
-  <div class="note">📌 Teil C beginnt auf S. 158. Hier sind Übungen zu den ersten Aufgaben. <span class="ru">Продолжение — когда будут следующие страницы.</span></div>
+  <div class="subnav"><a href="#c-was">Welches Geschäft?</a><a href="#c-raetsel">Rätsel</a><a href="#c-laden">-laden / -geschäft</a><a href="#c-gehen">Wohin gehst du?</a><a href="#c-waren">Waren</a><a href="#c-wo">Was kauft man wo?</a><a href="#c-ez">Dafür / dagegen</a><a href="#c-stock">In welchem Stock?</a><a href="#c-passt">Was passt?</a><a href="#c-merk">Höflich fragen</a><a href="#c-satz">Satzbau</a><a href="#c-hoef">Fragen schreiben</a><a href="#c-dialog">Dialoge</a><a href="#c-dana">Dana / Galleria</a><a href="#c-sprechen">Sprechen</a></div>
+  <section id="c-was">
+    <div class="sec-head"><div class="num">1</div><div><h2>Welches Geschäft ist das? <span class="partbadge c">S. 159–160</span></h2>
+      <p class="ru">Посмотри на товар. В каком магазине его купить?</p></div></div>
+    <div class="pq" id="pqShop"><div class="pq-meta"><span class="pq-n"></span><span class="pq-r"></span></div><div class="pq-pic"></div><div class="pq-q"></div><div class="pq-opts"></div><div class="feedback pq-fb"></div><div class="row" style="justify-content:center"><button class="btn primary pq-next">Weiter →</button></div></div>
+  </section>
+  <section id="c-raetsel">
+    <div class="sec-head"><div class="num">2</div><div><h2>Wörterrätsel: 8 Geschäfte <span class="partbadge c">S. 159, 2</span></h2>
+      <p class="ru">Найди 8 магазинов (по горизонтали и вертикали). Нажми на первую и последнюю букву слова.</p></div></div>
+    <div id="wsShops"></div>
+  </section>
+  <section id="c-laden">
+    <div class="sec-head"><div class="num">3</div><div><h2>-laden, -geschäft, -handlung oder -ei? <span class="partbadge c">S. 159, 3</span></h2>
+      <p class="ru">Собери названия магазинов. Иногда подходит несколько вариантов. Запомни: <b>der</b> Laden, <b>das</b> Geschäft, <b>die</b> Handlung, <b>die</b> …ei.</p></div></div>
+    <div class="box" id="sortSuf"></div>
+  </section>
+  <section id="c-gehen">
+    <div class="sec-head"><div class="num">4</div><div><h2>Wohin gehst du? <span class="partbadge c">S. 160, 4a</span></h2>
+      <p class="ru">in <b>den</b> Laden · in <b>das</b> (ins) Geschäft · in <b>die</b> Buchhandlung (Akkusativ!). Выбери магазин.</p></div></div>
+    <div class="lines" id="wohin"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="wohin">Prüfen ✓</button></div>
+    <div class="feedback" id="wohinFb"></div>
+  </section>
+  <section id="c-waren">
+    <div class="sec-head"><div class="num">5</div><div><h2>Was kann man hier kaufen? <span class="partbadge c">S. 160, 4b</span></h2>
+      <p class="ru">Разложи товары по магазинам. После правильного ответа появится артикль.</p></div></div>
+    <div class="box picsort" id="sortWaren"></div>
+    <p class="ru" style="font-size:14px">Теперь скажи: <i>In einem Schreibwarenladen kann man … kaufen. Außerdem gibt es dort … . Und noch findet man … .</i></p>
+  </section>
   <section id="c-wo">
-    <div class="sec-head"><div class="num">1</div><div><h2>Was kauft man wo? <span class="partbadge c">S. 158, 1a</span></h2>
+    <div class="sec-head"><div class="num">6</div><div><h2>Was kauft man wo? <span class="partbadge c">S. 158, 1a</span></h2>
       <p class="ru">Где это покупают? Распредели.</p></div></div>
     <div class="box" id="sortWo"></div>
   </section>
+  <section id="c-ez">
+    <div class="sec-head"><div class="num">7</div><div><h2>Einkaufszentrum: dafür oder dagegen? <span class="partbadge c">S. 161–162, 5a</span></h2>
+      <p class="ru">Прочитай четыре мнения в учебнике. Кто за, кто против? Потом подбери аргументы.</p></div></div>
+    <div class="box" id="sortEZ"></div>
+    <h3 class="h3">Wer sagt das?</h3>
+    <div class="lines" id="ezwer"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="ezwer">Prüfen ✓</button></div>
+    <div class="feedback" id="ezwerFb"></div>
+  </section>
+  <section id="c-stock">
+    <div class="sec-head"><div class="num">8</div><div><h2>In welchem Stockwerk? <span class="partbadge c">S. 162–164, 6a</span></h2>
+      <p class="ru">Посмотри на план и разложи товары по этажам. Осторожно: <b>Erdgeschoss</b> = первый этаж, <b>1. Stock</b> = второй!</p></div></div>
+    <div class="plan" id="plan"></div>
+    <div class="box picsort" id="sortStock"></div>
+  </section>
   <section id="c-kaufhaus">
-    <div class="sec-head"><div class="num">2</div><div><h2>Im Kaufhaus: In welchem Stock? <span class="partbadge c">Kaufhaus</span></h2>
-      <p class="ru">Посмотри на указатель в универмаге и ответь.</p></div></div>
+    <div class="sec-head"><div class="num">9</div><div><h2>Im Kaufhaus „Stern“ <span class="partbadge c">Extra</span></h2>
+      <p class="ru">Другой универмаг. Посмотри на указатель и ответь.</p></div></div>
     <div class="kh-wrap"><div class="kh" id="kh"></div><div class="rf" id="khQ"></div></div>
   </section>
+  <section id="c-passt">
+    <div class="sec-head"><div class="num">10</div><div><h2>Was passt zusammen? <span class="partbadge c">S. 165, 8</span></h2>
+      <p class="ru">Подбери ответ продавца к вопросу.</p></div></div>
+    <div class="lines" id="passt"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="passt">Prüfen ✓</button></div>
+    <div class="feedback" id="passtFb"></div>
+  </section>
+  <section id="c-merk">
+    <div class="sec-head"><div class="num">11</div><div><h2>Höflich fragen: indirekte Fragen <span class="partbadge c">S. 166</span></h2>
+      <p class="ru">Правило: глагол уходит в конец.</p></div></div>
+<div class="merk"><h4>MERK DIR!</h4><div class="tbl-wrap"><table class="gram"><tr><th>direkt</th><th>höflich</th></tr><tr><td><b>Wo</b> finde ich hier Hefte?</td><td>Können Sie mir bitte sagen, <b>wo</b> ich hier Hefte <b>finde</b>?</td></tr><tr><td><b>Wann</b> schließt das Geschäft?</td><td>Ich möchte wissen, <b>wann</b> das Geschäft <b>schließt</b>.</td></tr><tr><td>Haben Sie auch Größe 38?</td><td>Ich möchte wissen, <b>ob</b> Sie auch Größe 38 <b>haben</b>.</td></tr></table></div><p class="ru" style="margin:8px 0 0;font-size:14px">Есть вопросительное слово (wo, wann, was, wie …) — оно остаётся. Нет вопросительного слова (ответ «да / нет») — ставим <b>ob</b>. Глагол — на последнем месте.</p></div>
+    <h3 class="h3">Fragewort oder ob?</h3>
+    <div class="lines" id="obw"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="obw">Prüfen ✓</button></div>
+    <div class="feedback" id="obwFb"></div>
+  </section>
+  <section id="c-satz">
+    <div class="sec-head"><div class="num">12</div><div><h2>Satzbau: höfliche Fragen <span class="partbadge c">S. 166, 9</span></h2>
+      <p class="ru">Собери предложение: нажимай на слова по порядку. Нажмёшь на слово в строке — оно вернётся.</p></div></div>
+    <div class="sb" id="sbC"></div>
+  </section>
+  <section id="c-hoef">
+    <div class="sec-head"><div class="num">13</div><div><h2>Schreibe höfliche Fragen <span class="partbadge c">S. 166, 9</span></h2>
+      <p class="ru">Допиши вторую часть предложения.</p></div></div>
+    <div class="gaps wide" id="hoef"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="hoefCheck">Prüfen ✓</button><button class="btn" id="hoefShow">Lösungen zeigen</button></div>
+    <div class="feedback" id="hoefFb"></div>
+  </section>
   <section id="c-dialog">
-    <div class="sec-head"><div class="num">3</div><div><h2>Beim Kleiderkauf <span class="partbadge c">S. 134, 18</span></h2>
-      <p class="ru">Дополни диалог в магазине. Потом разыграйте его, меняя вещи и цвета.</p></div></div>
+    <div class="sec-head"><div class="num">14</div><div><h2>Dialoge im Geschäft <span class="partbadge c">S. 134, 18 · S. 167, 10</span></h2>
+      <p class="ru">Дополни диалоги. Потом разыграйте их, меняя вещи, цвета и цены.</p></div></div>
+    <h3 class="h3">Beim Kleiderkauf</h3>
     <div class="lines" id="kauf"></div>
     <div class="row" style="margin-top:12px"><button class="btn primary" data-check="kauf">Prüfen ✓</button></div>
     <div class="feedback" id="kaufFb"></div>
     <div class="row"><button class="btn" data-say-dialog="kauf">🔊 Dialog anhören</button></div>
+    <h3 class="h3">Ein Geschenk für Oma</h3>
+    <div class="lines" id="oma"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="oma">Prüfen ✓</button></div>
+    <div class="feedback" id="omaFb"></div>
+    <div class="row"><button class="btn" data-say-dialog="oma">🔊 Dialog anhören</button></div>
+  </section>
+  <section id="c-dana">
+    <div class="sec-head"><div class="num">15</div><div><h2>Zwei Einkaufszentren: Dana und Galleria <span class="partbadge c">S. 168, 11</span></h2>
+      <p class="ru">Прочитай объявления в учебнике и сравни. Впиши слово в нужной форме.</p></div></div>
+    <div class="gaps" id="dana"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="danaCheck">Prüfen ✓</button><button class="btn" id="danaShow">Lösungen zeigen</button></div>
+    <div class="feedback" id="danaFb"></div>
   </section>
   <section id="c-sprechen">
-    <div class="sec-head"><div class="num">4</div><div><h2>Wo kauft deine Familie ein? <span class="partbadge c">S. 158, 1a–b</span></h2>
-      <p class="ru">Обсудите в парах и сделайте заметки. Потом расскажите классу.</p></div></div>
+    <div class="sec-head"><div class="num">16</div><div><h2>Mein Einkaufszentrum <span class="partbadge c">S. 158, 1 · S. 164, 6b · S. 169, 12</span></h2>
+      <p class="ru">Расскажи о магазинах в твоём городе.</p></div></div>
     <div class="speak-grid">
-      <div style="background:var(--p-peach)"><b>1. Wo?</b><br>Ich gehe oft ins Einkaufszentrum … / Meine Familie kauft im Supermarkt … ein.</div>
-      <div style="background:var(--p-blue)"><b>2. Was?</b><br>Dort kaufen wir gewöhnlich Lebensmittel / Kleidung / Schuhe …</div>
-      <div style="background:var(--p-green)"><b>3. Wie findest du es?</b><br>Mir gefällt dort besonders gut, dass … · Nicht so gut finde ich, dass …</div>
+      <div style="background:var(--p-peach)"><b>Wo und was?</b><br>In meiner Stadt gibt es … . Das nächste Einkaufszentrum heißt … und liegt … km weit weg. Es ist von … bis … geöffnet.</div>
+      <div style="background:var(--p-blue)"><b>In welchem Stock?</b><br>Im Erdgeschoss kann man … kaufen. Im ersten Stock gibt es … . Außerdem findet man hier … .</div>
+      <div style="background:var(--p-lav)"><b>Ich brauche …</b><br>Ich gehe in den dritten Stock, denn man kann dort … kaufen. Ich möchte einem Freund … schenken.</div>
+      <div style="background:var(--p-green)"><b>Meine Meinung</b><br>Ich gehe gern / nicht gern ins Einkaufszentrum, denn … . Ich finde die Geschäfte / die Atmosphäre … .</div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= D ================= -->
+<div class="tabpane" id="tab-d">
+  <div class="subnav"><a href="#d-preis">Preise</a><a href="#d-hoer">Preise hören</a><a href="#d-zahl">Zahlen schreiben</a><a href="#d-teurer">teurer / billiger</a><a href="#d-eins">eins, einen, eine</a><a href="#d-mappe">Taschengeld</a><a href="#d-bild">Welches Bild?</a><a href="#d-comic">Comic</a><a href="#d-lisa">Lisa und Mama</a><a href="#d-satz">Höflicher!</a><a href="#d-direkt">Direkt fragen</a><a href="#d-antwort">Fragen und Antworten</a><a href="#d-zwei">Zwei Dialoge</a><a href="#d-eva">Eva</a><a href="#d-tipps">Tipps</a><a href="#d-trend">Trends</a><a href="#d-farben">Farben</a><a href="#d-sprechen">Sprechen</a></div>
+  <section id="d-preis">
+    <div class="sec-head"><div class="num">1</div><div><h2>Wie viel kostet das? <span class="partbadge e">S. 171–172, 2</span></h2>
+      <p class="ru">Прочитай цену словами и выбери правильную.</p></div></div>
+    <div class="pq" id="pqPreis"><div class="pq-meta"><span class="pq-n"></span><span class="pq-r"></span></div><div class="pq-pic"></div><div class="pq-q"></div><div class="pq-opts"></div><div class="feedback pq-fb"></div><div class="row" style="justify-content:center"><button class="btn primary pq-next">Weiter →</button></div></div>
+  </section>
+  <section id="d-hoer">
+    <div class="sec-head"><div class="num">2</div><div><h2>Preise hören <span class="partbadge e">S. 171</span></h2>
+      <p class="ru">Нажми 🔊, послушай и выбери цену. Немцы сначала называют единицы: 47 = <b>sieben</b>und<b>vierzig</b>!</p></div></div>
+    <div class="pq" id="pqHoer"><div class="pq-meta"><span class="pq-n"></span><span class="pq-r"></span></div><div class="pq-pic"></div><div class="pq-q"></div><div class="pq-opts"></div><div class="feedback pq-fb"></div><div class="row" style="justify-content:center"><button class="btn primary pq-next">Weiter →</button></div></div>
+  </section>
+  <section id="d-zahl">
+    <div class="sec-head"><div class="num">3</div><div><h2>Schreib die Zahl <span class="partbadge e">S. 171</span></h2>
+      <p class="ru">Напиши число цифрами. Каждый раз новые числа.</p></div></div>
+    <div class="gaps" id="zahl"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="zahlCheck">Prüfen ✓</button><button class="btn" id="zahlShow">Lösungen zeigen</button><button class="btn" id="zahlNeu">Neue Zahlen ↻</button></div>
+    <div class="feedback" id="zahlFb"></div>
+  </section>
+  <section id="d-teurer">
+    <div class="sec-head"><div class="num">4</div><div><h2>Teurer oder billiger? <span class="partbadge e">S. 172, 3</span></h2>
+      <p class="ru">Сравни цены и допиши.</p></div></div>
+    <div class="gaps" id="teurer"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="teurerCheck">Prüfen ✓</button><button class="btn" id="teurerShow">Lösungen zeigen</button></div>
+    <div class="feedback" id="teurerFb"></div>
+  </section>
+  <section id="d-eins">
+    <div class="sec-head"><div class="num">5</div><div><h2>eins, einen, eine – keins, keinen, keine <span class="partbadge e">S. 172–173</span></h2>
+      <p class="ru">Ответь коротко, без существительного: <i>Möchtest du ein Bonbon? – Ja, ich möchte <b>eins</b>.</i></p></div></div>
+    <div class="merk"><h4>BEACHTE!</h4><div class="tbl-wrap"><table class="gram"><tr><th></th><th>der Kuli</th><th>die Brille</th><th>das Bonbon</th><th>die Stifte</th></tr><tr><td>Ja, ich möchte …</td><td><b>einen</b></td><td><b>eine</b></td><td><b>eins</b></td><td><b>welche</b></td></tr><tr><td>Nein, ich möchte …</td><td><b>keinen</b></td><td><b>keine</b></td><td><b>keins</b></td><td><b>keine</b></td></tr><tr><td>Ja, da ist …</td><td><b>einer</b></td><td><b>eine</b></td><td><b>eins</b></td><td>da sind <b>welche</b></td></tr></table></div></div>
+    <div style="height:12px"></div>
+    <div class="pq" id="pqEins"><div class="pq-meta"><span class="pq-n"></span><span class="pq-r"></span></div><div class="pq-pic"></div><div class="pq-q"></div><div class="pq-opts"></div><div class="feedback pq-fb"></div><div class="row" style="justify-content:center"><button class="btn primary pq-next">Weiter →</button></div></div>
+  </section>
+  <section id="d-mappe">
+    <div class="sec-head"><div class="num">6</div><div><h2>Mein Geld ist aus <span class="partbadge e">S. 173–174, 4–5</span></h2>
+      <p class="ru">Похоже на упр. 5: дополни диалог, потом разыграйте.</p></div></div>
+    <div class="lines" id="geldaus"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="geldaus">Prüfen ✓</button></div>
+    <div class="feedback" id="geldausFb"></div>
+    <div class="row"><button class="btn" data-say-dialog="geldaus">🔊 Dialog anhören</button></div>
+  </section>
+  <section id="d-bild">
+    <div class="sec-head"><div class="num">7</div><div><h2>Welches Bild passt? <span class="partbadge e">S. 175, 6a · S. 180, 9</span></h2>
+      <p class="ru">Открой учебник и посмотри на картинки. Выбери букву.</p></div></div>
+    <h3 class="h3">S. 175</h3>
+    <div class="lines" id="bild1"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="bild1">Prüfen ✓</button></div>
+    <div class="feedback" id="bild1Fb"></div>
+    <h3 class="h3">S. 180–181</h3>
+    <div class="lines" id="bild2"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="bild2">Prüfen ✓</button></div>
+    <div class="feedback" id="bild2Fb"></div>
+  </section>
+  <section id="d-comic">
+    <div class="sec-head"><div class="num">8</div><div><h2>Der Comic: Die neue Bluse <span class="partbadge e">S. 176–177, 7</span></h2>
+      <p class="ru">Прочитай комикс в учебнике. Marta — девочка со светлыми волосами, Julia — её подруга.</p></div></div>
+    <div class="rf" id="rfComic"></div>
+  </section>
+  <section id="d-lisa">
+    <div class="sec-head"><div class="num">9</div><div><h2>Lisa und ihre Mutter <span class="partbadge e">S. 178–179, 8</span></h2>
+      <p class="ru">Прочитай текст в учебнике. О ком это: о Лизе или о маме?</p></div></div>
+    <div class="box" id="sortLisa"></div>
+    <h3 class="h3">Welcher Abschnitt? <span class="partbadge e">8c</span></h3>
+    <div class="lines" id="absch"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="absch">Prüfen ✓</button></div>
+    <div class="feedback" id="abschFb"></div>
+    <h3 class="h3">„Über Geschmack lässt sich nicht streiten“ <span class="partbadge e">8a</span></h3>
+    <div class="rf" id="mcSprich"></div>
+  </section>
+  <section id="d-satz">
+    <div class="sec-head"><div class="num">10</div><div><h2>Frag höflicher! <span class="partbadge e">S. 181, 10a</span></h2>
+      <p class="ru">Собери вежливый вопрос из слов.</p></div></div>
+    <div class="sb" id="sbD"></div>
+  </section>
+  <section id="d-direkt">
+    <div class="sec-head"><div class="num">11</div><div><h2>Was fragen die Leute? <span class="partbadge e">S. 181, 10b</span></h2>
+      <p class="ru">Наоборот: напиши прямой вопрос. <i>Die Verkäuferin fragt den Kunden, welche Größe er braucht. → Welche Größe brauchen Sie?</i></p></div></div>
+    <div class="gaps wide" id="direkt"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="direktCheck">Prüfen ✓</button><button class="btn" id="direktShow">Lösungen zeigen</button></div>
+    <div class="feedback" id="direktFb"></div>
+  </section>
+  <section id="d-antwort">
+    <div class="sec-head"><div class="num">12</div><div><h2>Beim Pulloverkauf <span class="partbadge e">S. 182, 11a</span></h2>
+      <p class="ru">Подбери ответ к каждому вопросу.</p></div></div>
+    <div class="lines" id="pulli"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="pulli">Prüfen ✓</button></div>
+    <div class="feedback" id="pulliFb"></div>
+  </section>
+  <section id="d-zwei">
+    <div class="sec-head"><div class="num">13</div><div><h2>Zwei Dialoge: Mantel oder Schuhe? <span class="partbadge e">S. 182–183, 12a</span></h2>
+      <p class="ru">Фразы перемешались. Из какого они разговора? Потом расставь их по порядку и разыграй.</p></div></div>
+    <div class="box" id="sortZwei"></div>
+  </section>
+  <section id="d-eva">
+    <div class="sec-head"><div class="num">14</div><div><h2>Eva kauft eine Hose <span class="partbadge e">S. 183–185, 13</span></h2>
+      <p class="ru">Прочитай текст в учебнике и отметь, что верно.</p></div></div>
+    <div class="rf" id="rfEva"></div>
+  </section>
+  <section id="d-tipps">
+    <div class="sec-head"><div class="num">15</div><div><h2>Was soll ich anziehen? <span class="partbadge e">S. 185–186, 13e</span></h2>
+      <p class="ru">Дополни советы.</p></div></div>
+    <div class="lines" id="tipps"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="tipps">Prüfen ✓</button></div>
+    <div class="feedback" id="tippsFb"></div>
+  </section>
+  <section id="d-trend">
+    <div class="sec-head"><div class="num">16</div><div><h2>Trends in diesem Sommer <span class="partbadge e">S. 186, 14a</span></h2>
+      <p class="ru">Похоже на интервью с Артуром. Выбери подходящее слово.</p></div></div>
+    <div class="lines" id="trend"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="trend">Prüfen ✓</button></div>
+    <div class="feedback" id="trendFb"></div>
+  </section>
+  <section id="d-farben">
+    <div class="sec-head"><div class="num">17</div><div><h2>Farben und Charakter <span class="partbadge e">S. 187, 14c</span></h2>
+      <p class="ru">Прочитай описания в учебнике. Какой цвет подходит к каким качествам?</p></div></div>
+    <div class="lines" id="farben"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-check="farben">Prüfen ✓</button></div>
+    <div class="feedback" id="farbenFb"></div>
+  </section>
+  <section id="d-sprechen">
+    <div class="sec-head"><div class="num">18</div><div><h2>Jetzt du! <span class="partbadge e">S. 176 · S. 183, 13a · S. 188, 15a</span></h2>
+      <p class="ru">Разговор на уроке.</p></div></div>
+    <div class="speak-grid">
+      <div style="background:var(--p-blue)"><b>Interview: Kleiderkauf</b><br>Kaufst du gern Kleidung? Warum (nicht)?<br>Wie oft kaufst du Kleidung?<br>Mit wem gehst du gern einkaufen?<br>Was ist dir beim Kleiderkauf wichtig?<br>Welche Geschäfte sind deine Favoriten?</div>
+      <div style="background:var(--p-green)"><b>Rollenspiel: Im Kaufhaus</b><br>A: Guten Tag. Ich suche … in Größe … .<br>B: Gefällt Ihnen …?<br>A: Die Farbe steht mir nicht. Gibt es … auch in …?<br>B: Wollen Sie … anprobieren?<br>A: Wie viel kostet …? Ich nehme … .</div>
+      <div style="background:var(--p-peach)"><b>Komplimente</b><br>Du siehst heute toll aus!<br>Die Farbe steht dir super.<br>Dein … passt gut zu deinem / deiner … .<br>Woher hast du denn …?</div>
+      <div style="background:var(--p-lav)"><b>Geschmack in der Familie</b><br>Wie findest du den Stil deiner Mutter / deines Bruders?<br>Er / Sie trägt gern … . Das gefällt mir (nicht), denn … .</div>
     </div>
   </section>
 </div>
@@ -746,7 +988,7 @@ table.gram td b{color:var(--orange)}
 
 </main>
 <footer>
-  Deutsch · Klasse 7 · Kapitel 3 · Teil A–C: Kleidung und Mode · Markenkleidung · Bunte Warenwelten<br>
+  Deutsch · Klasse 7 · Kapitel 3 · Teil A–D: Kleidung und Mode · Markenkleidung · Bunte Warenwelten · Einkaufsbummel<br>
   Ohne Anmeldung, alles bleibt im Browser.
 </footer>
 <div class="toast" id="toast"></div>
@@ -824,6 +1066,65 @@ function cloth(id,o={}){
   const c=COLORS[o.c]||o.c||'#3d6fd1';let f=c,defs='';
   if(o.p&&o.p!=='einfarbig'){const pid='pt'+(++_pid);defs=patDef(pid,o.p,c);f=`url(#${pid})`}
   return `<svg viewBox="0 0 120 120" aria-hidden="true" class="cl"><defs>${defs}</defs><style>.o{stroke:#1d2433;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>${o.bg===false?'':`<circle cx="60" cy="60" r="57" fill="${o.bg||'#f1f6f7'}"/>`}${sh(f)}</svg>`;
+}
+/* ---------- WAREN und GESCHÄFTE: SVG-Bilder ---------- */
+Object.assign(COLORS,{pink:'#ea5fa0',tuerkis:'#36b0b8',creme:'#fbeecb'});
+Object.assign(SHAPES,{
+  kuli:f=>`<g transform="rotate(40 60 60)"><rect class="o" x="52" y="18" width="16" height="66" rx="4" fill="${f}"/><path class="o" fill="#d5dbe0" d="M52 84 L68 84 L62 102 L58 102 Z"/><rect class="o" x="56" y="8" width="8" height="10" fill="#d5dbe0"/><path class="o" fill="none" d="M68 24 L74 24 L74 52"/></g>`,
+  bleistift:f=>`<g transform="rotate(40 60 60)"><rect class="o" x="51" y="22" width="18" height="60" fill="${f}"/><path class="o" fill="#fbe3c0" d="M51 82 L69 82 L60 106 Z"/><path fill="#1d2433" d="M57 98 L63 98 L60 106 Z"/><rect class="o" x="51" y="10" width="18" height="12" rx="3" fill="#f3a6c2"/><path class="o" fill="none" d="M60 22 L60 82"/></g>`,
+  heft:f=>`<rect class="o" x="30" y="20" width="60" height="80" rx="4" fill="${f}"/><rect class="o" x="42" y="34" width="36" height="20" fill="#fff"/><path class="o" fill="none" d="M48 41 L72 41 M48 48 L66 48 M38 20 L38 100"/>`,
+  notizbuch:f=>`<rect class="o" x="32" y="22" width="58" height="78" rx="6" fill="${f}"/><path class="o" fill="none" d="M80 22 L80 100"/><g class="o" fill="#fff"><circle cx="32" cy="34" r="4"/><circle cx="32" cy="50" r="4"/><circle cx="32" cy="66" r="4"/><circle cx="32" cy="82" r="4"/></g>`,
+  radiergummi:f=>`<g transform="rotate(-20 60 60)"><rect class="o" x="24" y="44" width="72" height="34" rx="6" fill="#fff"/><path class="o" fill="${f}" d="M52 44 L90 44 Q96 44 96 50 L96 72 Q96 78 90 78 L52 78 Z"/></g>`,
+  lineal:f=>`<g transform="rotate(-25 60 60)"><rect class="o" x="10" y="48" width="100" height="26" rx="2" fill="${f}"/><path class="o" fill="none" d="M20 48 L20 60 M32 48 L32 56 M44 48 L44 60 M56 48 L56 56 M68 48 L68 60 M80 48 L80 56 M92 48 L92 60"/></g>`,
+  mappe:f=>`<path class="o" fill="${f}" d="M20 34 L48 34 L56 44 L100 44 L100 96 L20 96 Z"/><path class="o" fill="#fff" d="M30 40 L88 40 L88 60 L30 60 Z"/><path class="o" fill="${f}" d="M14 56 L106 56 L100 96 L20 96 Z"/>`,
+  anspitzer:f=>`<path class="o" fill="${f}" d="M34 40 L86 40 L80 84 L40 84 Z"/><circle class="o" cx="60" cy="52" r="7" fill="#fff"/><rect class="o" x="50" y="64" width="20" height="14" fill="#d5dbe0"/><circle cx="60" cy="71" r="2.4" fill="#1d2433"/>`,
+  buch:f=>`<path class="o" fill="${f}" d="M28 22 L86 22 L86 86 L28 86 Q22 86 22 92 L22 28 Q22 22 28 22 Z"/><path class="o" fill="#fff" d="M28 86 L86 86 L86 98 L28 98 Q22 98 22 92 Q22 86 28 86 Z"/><path class="o" fill="none" d="M38 40 L72 40 M38 50 L62 50"/>`,
+  zeitung:()=>`<path class="o" fill="#fff" d="M22 24 L90 24 L90 98 L22 98 Z"/><path class="o" fill="#e8edf0" d="M90 44 L100 44 L100 92 Q100 98 94 98 L90 98 Z"/><path fill="none" stroke="#1d2433" stroke-width="6" d="M30 36 L82 36"/><rect class="o" x="30" y="48" width="24" height="20" fill="#9aa3ad"/><path class="o" fill="none" d="M62 50 L82 50 M62 58 L82 58 M62 66 L82 66 M30 78 L82 78 M30 87 L82 87"/>`,
+  umschlag:f=>`<rect class="o" x="16" y="34" width="88" height="56" rx="3" fill="${f}"/><path class="o" fill="none" d="M16 36 L60 68 L104 36"/>`,
+  duftkerze:f=>`<rect class="o" x="38" y="54" width="44" height="46" rx="5" fill="${f}"/><path class="o" fill="none" d="M60 54 L60 44"/><path class="o" fill="#f2c230" d="M60 16 Q72 32 60 44 Q48 32 60 16 Z"/><path class="o" fill="none" d="M38 66 L82 66"/>`,
+  teddy:f=>`<g class="o" fill="${f}"><circle cx="40" cy="28" r="11"/><circle cx="80" cy="28" r="11"/><ellipse cx="34" cy="78" rx="10" ry="14"/><ellipse cx="86" cy="78" rx="10" ry="14"/><ellipse cx="60" cy="84" rx="26" ry="24"/><circle cx="60" cy="42" r="24"/></g><ellipse class="o" cx="60" cy="50" rx="11" ry="8" fill="#fbe3c0"/><g fill="#1d2433"><circle cx="51" cy="37" r="3"/><circle cx="69" cy="37" r="3"/><ellipse cx="60" cy="47" rx="4" ry="3"/></g>`,
+  bilderrahmen:f=>`<rect class="o" x="20" y="24" width="80" height="72" fill="${f}"/><rect class="o" x="32" y="36" width="56" height="48" fill="#cfe9f6"/><path class="o" fill="#3fa462" d="M32 84 L50 58 L62 72 L72 62 L88 84 Z"/><circle cx="76" cy="48" r="5" fill="#f2c230"/>`,
+  armband:f=>`<ellipse cx="60" cy="62" rx="40" ry="28" fill="none" stroke="#1d2433" stroke-width="14"/><ellipse cx="60" cy="62" rx="40" ry="28" fill="none" stroke="${f}" stroke-width="8"/><path class="o" fill="#f2c230" d="M60 80 L68 92 L60 104 L52 92 Z"/>`,
+  uhr:f=>`<path class="o" fill="${f}" d="M48 12 L72 12 L74 38 L46 38 Z M46 82 L74 82 L72 108 L48 108 Z"/><circle class="o" cx="60" cy="60" r="27" fill="#fff"/><path class="o" fill="none" d="M60 60 L60 44 M60 60 L72 66"/>`,
+  ball:()=>`<circle class="o" cx="60" cy="60" r="40" fill="#fff"/><path fill="#1d2433" d="M60 44 L75 55 L69 72 L51 72 L45 55 Z"/><path class="o" fill="none" d="M60 44 L60 21 M75 55 L97 48 M69 72 L82 92 M51 72 L38 92 M45 55 L23 48"/>`,
+  fahrrad:f=>`<g fill="none" stroke="#1d2433" stroke-width="4"><circle cx="30" cy="78" r="20"/><circle cx="90" cy="78" r="20"/></g><path fill="none" stroke="${f}" stroke-width="5.5" stroke-linejoin="round" d="M30 78 L46 46 L80 46 L58 78 Z M46 46 L58 78 M90 78 L78 38"/><path class="o" fill="none" d="M38 42 L52 42 M78 38 L90 36"/>`,
+  rollschuhe:f=>`<path class="o" fill="${f}" d="M34 16 L62 16 L62 50 Q82 54 92 62 Q96 68 94 78 L32 78 Z"/><path class="o" fill="none" d="M56 28 L66 28 M56 38 L66 38"/><g class="o" fill="#f2c230"><circle cx="42" cy="92" r="9"/><circle cx="84" cy="92" r="9"/></g>`,
+  puppe:f=>`<path class="o" fill="#c98a4b" d="M36 38 Q36 12 60 12 Q84 12 84 38 L88 60 L32 60 Z"/><path class="o" fill="${f}" d="M48 58 L72 58 L88 98 L32 98 Z"/><circle class="o" cx="60" cy="40" r="18" fill="#fbe0c8"/><path class="o" fill="#c98a4b" d="M42 36 Q52 18 60 28 Q68 18 78 36 Q60 30 42 36 Z"/><g fill="#1d2433"><circle cx="53" cy="42" r="2.3"/><circle cx="67" cy="42" r="2.3"/></g><path class="o" fill="none" d="M55 49 Q60 53 65 49 M52 98 L52 108 M68 98 L68 108"/>`,
+  lampe:f=>`<path class="o" fill="${f}" d="M42 18 L78 18 L94 56 L26 56 Z"/><path class="o" fill="none" d="M60 56 L60 94"/><ellipse class="o" cx="60" cy="98" rx="24" ry="7" fill="#9aa3ad"/>`,
+  sofa:f=>`<rect class="o" x="22" y="38" width="76" height="34" rx="10" fill="${f}"/><rect class="o" x="24" y="62" width="72" height="20" fill="${f}"/><rect class="o" x="10" y="52" width="18" height="38" rx="8" fill="${f}"/><rect class="o" x="92" y="52" width="18" height="38" rx="8" fill="${f}"/><path class="o" fill="none" d="M60 40 L60 82 M20 90 L20 98 M100 90 L100 98"/>`,
+  kuehlschrank:f=>`<rect class="o" x="34" y="12" width="52" height="94" rx="6" fill="${f}"/><path class="o" fill="none" d="M34 44 L86 44 M42 26 L42 36 M42 54 L42 74"/>`,
+  staubsauger:f=>`<path class="o" fill="none" d="M44 62 Q30 14 62 20 Q88 26 92 80"/><path class="o" fill="#5d6675" d="M80 92 L106 92 L98 80 L88 80 Z"/><path class="o" fill="${f}" d="M16 84 Q16 56 44 56 Q70 56 70 84 L70 92 L16 92 Z"/><circle class="o" cx="30" cy="94" r="9" fill="#5d6675"/><circle class="o" cx="60" cy="96" r="6" fill="#5d6675"/>`,
+  topf:f=>`<path class="o" fill="${f}" d="M26 48 L94 48 L90 92 Q88 98 82 98 L38 98 Q32 98 30 92 Z"/><path class="o" fill="none" d="M26 60 L12 60 L12 70 L28 70 M94 60 L108 60 L108 70 L92 70"/><path class="o" fill="#d5dbe0" d="M22 48 Q60 20 98 48 Z"/><circle class="o" cx="60" cy="28" r="6" fill="${f}"/>`,
+  glas:()=>`<path class="o" fill="#e8f4f6" d="M36 20 L84 20 L76 100 L44 100 Z"/><path class="o" fill="#8fc3ef" d="M39 50 L81 50 L76 100 L44 100 Z"/>`,
+  handtuch:f=>`<path class="o" fill="none" d="M12 24 L108 24"/><path class="o" fill="${f}" d="M32 20 L88 20 L88 98 L32 98 Z"/><path fill="none" stroke="#fff" stroke-width="5" d="M34 78 L86 78 M34 87 L86 87"/><path class="o" fill="none" d="M32 98 L88 98"/>`,
+  handy:f=>`<rect class="o" x="38" y="12" width="44" height="96" rx="9" fill="${f}"/><rect class="o" x="43" y="24" width="34" height="68" fill="#8fc3ef"/><circle cx="60" cy="100" r="3.4" fill="#fff"/>`,
+  computer:f=>`<rect class="o" x="24" y="26" width="72" height="50" rx="4" fill="${f}"/><rect class="o" x="31" y="33" width="58" height="36" fill="#8fc3ef"/><path class="o" fill="#d5dbe0" d="M24 78 L96 78 L110 96 L10 96 Z"/>`,
+  fernseher:f=>`<rect class="o" x="12" y="26" width="96" height="58" rx="4" fill="${f}"/><rect class="o" x="19" y="33" width="82" height="44" fill="#a6dd8e"/><path class="o" fill="none" d="M40 98 L48 84 M80 98 L72 84"/>`,
+  kamera:f=>`<path class="o" fill="${f}" d="M14 40 L40 40 L46 28 L74 28 L80 40 L106 40 L106 92 L14 92 Z"/><circle class="o" cx="60" cy="64" r="20" fill="#d5dbe0"/><circle class="o" cx="60" cy="64" r="10" fill="#3d6fd1"/><circle cx="94" cy="50" r="4" fill="#f2c230"/>`,
+  cd:f=>`<circle class="o" cx="60" cy="60" r="42" fill="#d5dbe0"/><path fill="${f}" opacity=".6" d="M60 60 L92 34 A42 42 0 0 1 102 58 Z M60 60 L28 86 A42 42 0 0 1 18 62 Z"/><circle class="o" cx="60" cy="60" r="12" fill="#fff"/>`,
+  gitarre:f=>`<g transform="rotate(35 60 60)"><path class="o" fill="${f}" d="M60 52 Q80 50 76 66 Q90 78 82 98 Q60 112 38 98 Q30 78 44 66 Q40 50 60 52 Z"/><rect class="o" x="55" y="2" width="10" height="66" fill="#5b3a22"/><circle class="o" cx="60" cy="78" r="9" fill="#1d2433"/></g>`,
+  brot:f=>`<path class="o" fill="${f}" d="M12 72 Q12 40 60 40 Q108 40 108 72 Q108 88 92 88 L28 88 Q12 88 12 72 Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M36 50 L46 66 M58 48 L68 64 M80 50 L90 66"/>`,
+  kuchen:f=>`<path class="o" fill="#fbe3c0" d="M18 60 L18 90 L102 90 L102 60 Z"/><path class="o" fill="${f}" d="M18 60 Q20 46 34 46 L86 46 Q100 46 102 60 Q92 74 82 62 Q72 76 60 64 Q50 76 40 62 Q28 74 18 60 Z"/><circle class="o" cx="60" cy="36" r="9" fill="#d9453a"/>`,
+  milch:()=>`<path class="o" fill="#fff" d="M38 42 L52 20 L76 20 L84 42 L84 104 L38 104 Z"/><path class="o" fill="#3d6fd1" d="M38 60 L84 60 L84 84 L38 84 Z"/><path class="o" fill="none" d="M38 42 L84 42"/><path fill="none" stroke="#fff" stroke-width="4" d="M48 76 L48 67 L54 74 L60 67 L60 76"/>`,
+  apfel:f=>`<path class="o" fill="${f}" d="M60 40 Q88 26 96 54 Q98 88 72 100 Q60 94 48 100 Q22 88 24 54 Q32 26 60 40 Z"/><path class="o" fill="none" d="M60 40 Q60 26 68 16"/><path class="o" fill="#3fa462" d="M66 26 Q80 14 88 24 Q78 34 66 26 Z"/>`,
+  tomate:f=>`<path class="o" fill="${f}" d="M60 36 Q102 26 102 66 Q100 100 60 100 Q20 100 18 66 Q18 26 60 36 Z"/><path class="o" fill="#3fa462" d="M60 38 L42 30 L54 28 L60 16 L66 28 L78 30 Z"/>`,
+  karotte:f=>`<g transform="rotate(30 60 60)"><path class="o" fill="#3fa462" d="M60 34 L44 8 L56 14 L60 2 L64 14 L76 8 Z"/><path class="o" fill="${f}" d="M42 38 Q60 26 78 38 L62 112 Q60 116 58 112 Z"/><path class="o" fill="none" d="M48 54 L60 54 M62 70 L72 70"/></g>`,
+  pilz:f=>`<path class="o" fill="#fbeecb" d="M46 60 L74 60 L80 100 L40 100 Z"/><path class="o" fill="${f}" d="M14 62 Q18 22 60 22 Q102 22 106 62 Z"/>`,
+  blumen:f=>`<path fill="none" stroke="#3fa462" stroke-width="5" d="M60 104 L60 52 M60 104 L34 50 M60 104 L86 50"/><g class="o" fill="${f}"><circle cx="60" cy="36" r="16"/><circle cx="32" cy="44" r="14"/><circle cx="88" cy="44" r="14"/></g><g fill="#f2c230"><circle cx="60" cy="36" r="6"/><circle cx="32" cy="44" r="5"/><circle cx="88" cy="44" r="5"/></g><path class="o" fill="#fff" d="M46 78 L74 78 L68 108 L52 108 Z"/>`,
+  bonbon:f=>`<path class="o" fill="${f}" d="M36 60 L10 42 L10 78 Z M84 60 L110 42 L110 78 Z"/><circle class="o" cx="60" cy="60" r="26" fill="${f}"/><path fill="none" stroke="#fff" stroke-width="6" d="M46 40 Q60 60 46 80 M66 36 Q80 60 66 84"/>`,
+  eis:f=>`<path class="o" fill="#e9b872" d="M40 56 L80 56 L60 112 Z"/><path class="o" fill="none" d="M46 72 L70 60 M52 88 L74 72"/><circle class="o" cx="60" cy="38" r="24" fill="${f}"/>`,
+  lippenstift:f=>`<rect class="o" x="42" y="66" width="36" height="40" fill="#1f3d7a"/><rect class="o" x="46" y="50" width="28" height="16" fill="#f2c230"/><path class="o" fill="${f}" d="M50 50 L50 26 L70 14 L70 50 Z"/>`,
+  parfuem:f=>`<rect class="o" x="30" y="48" width="60" height="54" rx="10" fill="${f}"/><rect class="o" x="50" y="32" width="20" height="16" fill="#f2c230"/><rect class="o" x="46" y="18" width="28" height="14" rx="3" fill="#5d6675"/><rect class="o" x="42" y="64" width="36" height="20" fill="#fff"/>`,
+  tabletten:f=>`<g transform="rotate(-30 60 60)"><rect class="o" x="20" y="44" width="80" height="32" rx="16" fill="#fff"/><path class="o" fill="${f}" d="M60 44 L84 44 Q100 44 100 60 Q100 76 84 76 L60 76 Z"/></g>`,
+  seife:f=>`<path class="o" fill="${f}" d="M40 48 L80 48 L84 104 L36 104 Z"/><rect class="o" x="50" y="36" width="20" height="12" fill="#fff"/><path class="o" fill="none" d="M60 36 L60 24 L38 24 L38 30"/><rect class="o" x="44" y="64" width="32" height="22" fill="#fff"/>`,
+  geschenk:f=>`<rect class="o" x="24" y="50" width="72" height="52" fill="${f}"/><rect class="o" x="18" y="36" width="84" height="18" fill="${f}"/><path class="o" fill="#f2c230" d="M53 36 L67 36 L67 102 L53 102 Z M60 36 Q34 34 38 20 Q50 12 60 36 Q70 12 82 20 Q86 34 60 36 Z"/>`,
+  poster:f=>`<path class="o" fill="#fff" d="M28 14 L92 14 L92 106 L28 106 Z"/><path class="o" fill="${f}" d="M36 24 L84 24 L84 80 L36 80 Z"/><path class="o" fill="#f2c230" d="M60 32 L66 46 L80 48 L70 58 L72 72 L60 64 L48 72 L50 58 L40 48 L54 46 Z"/><path class="o" fill="none" d="M40 92 L80 92"/>`
+});
+/* Laden: Markise + Ware im Schaufenster */
+function shop(item,ic,aw,o={}){
+  const a=COLORS[aw]||'#d9453a',f=COLORS[ic]||'#3d6fd1';let s='';
+  for(let i=0;i<6;i++)s+=`<path class="o" fill="${i%2?'#fff':a}" d="M${12+i*16} 26 L${28+i*16} 26 L${28+i*16} 44 Q${20+i*16} 54 ${12+i*16} 44 Z"/>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" class="cl shop"><style>.o{stroke:#1d2433;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style><rect class="o" x="16" y="30" width="88" height="80" fill="${o.wall||'#fbeecb'}"/><rect class="o" x="24" y="54" width="48" height="44" fill="#e8f4f6"/><g transform="translate(27 55) scale(.35)">${SHAPES[item](f)}</g><rect class="o" x="78" y="56" width="20" height="54" fill="${a}"/><circle cx="83" cy="84" r="2.2" fill="#1d2433"/><rect class="o" x="12" y="14" width="96" height="12" fill="${a}"/>${s}</svg>`;
 }
 /* ---------- WORTSCHATZ KAPITEL 3, TEIL A–C ---------- */
 /* lw:1 = Lernwortschatz des Lehrbuchs (S. 147–148, 157–158); pic = [Bild, Farbe, Muster] */
@@ -1048,8 +1349,383 @@ const RED = {
     ['Ich nehme ihn / sie / es.','Я возьму его / её.','Der Pulli ist toll. Ich nehme ihn.'],
     ['Ich muss mir das noch überlegen.','Мне надо ещё подумать.','Ach, ich muss mir das noch überlegen.']]}
 };
-const pcls=p=>p==='B'?'d':p==='C'?'c':'';
-function pic(p){return Array.isArray(p)?cloth(p[0],{c:p[1],p:p[2]}):''}
+/* ---------- WORTSCHATZ: C (Rest), D, Wörterbuch Kap. 1–2 ---------- */
+Object.assign(GROUPS,{
+  waren:{de:'Waren',ru:'товары',part:'C',color:'#b5652b',bg:'#fbe3d3'},
+  bummel:{de:'Einkaufsbummel',ru:'поход по магазинам',part:'D',color:'#c23b7a',bg:'#fbe3ee'},
+  koerper:{de:'Körper und Aussehen',ru:'тело и внешность',part:'K',color:'#c8552b',bg:'#fbe3d3'},
+  freunde:{de:'Menschen und Freundschaft',ru:'люди и дружба',part:'K',color:'#8a5cc4',bg:'#efe7f8'},
+  freizeit:{de:'Freizeit',ru:'свободное время',part:'K',color:'#2e8b57',bg:'#e2f1e6'},
+  stadtv:{de:'Stadt und Verkehr',ru:'город и транспорт',part:'K',color:'#3d6fd1',bg:'#e4e9fb'},
+  land:{de:'Tiere und Natur',ru:'животные и природа',part:'K',color:'#d08a1e',bg:'#fbf0d9'}
+});
+const PARTLBL={A:'Teil A',B:'Teil B',C:'Teil C',D:'Teil D',K:'Kap. 1–2'};
+W.forEach(w=>{if(['der Laden','die Abteilung','das Geschäft','das Einkaufszentrum','die Umkleidekabine'].includes(w.de))w.lw=1});
+VB.forEach(v=>{if(v.inf==='anprobieren')v.lw=1});
+const rows=s=>s.trim().split('\n').map(l=>l.trim().split('|'));
+/* Gruppe|Wort|Plural|Russisch|Beispiel|★|Bild */
+rows(`
+laden|der Blumenladen|die Blumenläden|цветочный магазин|Im Blumenladen kaufe ich Rosen für Oma.|1|shop:blumen:pink:grün
+laden|der Geschenkeladen|die Geschenkeläden|магазин подарков|Im Geschenkeladen gibt es Duftkerzen.|1|shop:geschenk:rot:violett
+laden|der Musikladen|die Musikläden|музыкальный магазин|Jacob geht oft in den Musikladen.|1|shop:gitarre:orange:blau
+laden|der Schreibwarenladen|die Schreibwarenläden|магазин канцтоваров|Hefte kaufe ich im Schreibwarenladen.|1|shop:bleistift:gelb:tuerkis
+laden|der Bioladen|die Bioläden|магазин экопродуктов|Im Bioladen ist das Gemüse sehr frisch.||shop:apfel:grün:grün
+laden|der Souvenirladen|die Souvenirläden|сувенирный магазин|Touristen kaufen im Souvenirladen ein.||shop:teddy:braun:rot
+laden|die Anprobekabine|die Anprobekabinen|примерочная|Die Anprobekabine ist hinten links.|1
+laden|die Boutique|die Boutiquen|бутик, модный магазин|In der Boutique ist die Kleidung teuer.|1|shop:kleid:rot:rosa
+laden|die Buchhandlung|die Buchhandlungen|книжный магазин|Wörterbücher finden Sie in der Buchhandlung.|1|shop:buch:blau:braun
+laden|die Drogerie|die Drogerien|магазин бытовой химии и косметики|In der Drogerie kaufe ich Seife.|1|shop:seife:tuerkis:rot
+laden|die Parfümerie|die Parfümerien|парфюмерный магазин|Mama kauft Parfüm in der Parfümerie.|1|shop:parfuem:pink:schwarz
+laden|die Bäckerei|die Bäckereien|булочная, пекарня|Brötchen kaufen wir in der Bäckerei.||shop:brot:braun:orange
+laden|die Konditorei|die Konditoreien|кондитерская|In der Konditorei gibt es leckeren Kuchen.||shop:kuchen:pink:rosa
+laden|die Apotheke|die Apotheken|аптека|Tabletten bekommt man in der Apotheke.||shop:tabletten:rot:rot
+laden|das Computergeschäft|die Computergeschäfte|компьютерный магазин|Mein Bruder arbeitet im Computergeschäft.|1|shop:computer:schwarz:blau
+laden|das Gemüsegeschäft|die Gemüsegeschäfte|овощной магазин|Im Gemüsegeschäft kaufe ich Karotten.|1|shop:karotte:orange:grün
+laden|das Lebensmittelgeschäft|die Lebensmittelgeschäfte|продуктовый магазин|Das Lebensmittelgeschäft ist um die Ecke.|1|shop:milch:weiß:blau
+laden|das Möbelgeschäft|die Möbelgeschäfte|мебельный магазин|Das Sofa ist aus dem Möbelgeschäft.|1|shop:sofa:grün:braun
+laden|das Schuhgeschäft|die Schuhgeschäfte|обувной магазин|Im Schuhgeschäft probiere ich Stiefel an.|1|shop:stiefel:braun:gelb
+laden|das Spielzeuggeschäft|die Spielzeuggeschäfte|магазин игрушек|Im Spielzeuggeschäft gibt es Puppen.|1|shop:puppe:pink:orange
+laden|das Sportgeschäft|die Sportgeschäfte|спортивный магазин|Den Ball kaufe ich im Sportgeschäft.|1|shop:ball:weiß:grün
+laden|das Uhrengeschäft|die Uhrengeschäfte|магазин часов|Im Uhrengeschäft sind die Uhren teuer.|1|shop:uhr:braun:dunkelblau
+laden|das Geschoss|die Geschosse|этаж|Das Haus hat vier Geschosse.|1
+laden|das Erdgeschoss|die Erdgeschosse|первый этаж|Die Information ist im Erdgeschoss.
+laden|das Untergeschoss|die Untergeschosse|цокольный, подвальный этаж|Sportartikel sind im Untergeschoss.
+laden|der Stock|die Stockwerke|этаж (1. Stock = второй этаж)|Schuhe finden Sie im zweiten Stock.|1
+waren|der Kuli|die Kulis|шариковая ручка|Brauchst du einen Kuli?||kuli:blau
+waren|der Bleistift|die Bleistifte|карандаш|Ich zeichne mit einem Bleistift.||bleistift:gelb
+waren|der Radiergummi|die Radiergummis|ластик|Hast du einen Radiergummi?||radiergummi:rosa
+waren|der Anspitzer|die Anspitzer|точилка|Der Anspitzer liegt in der Federtasche.||anspitzer:tuerkis
+waren|das Lineal|die Lineale|линейка|Ich brauche ein neues Lineal.||lineal:gelb
+waren|das Heft|die Hefte|тетрадь|Ein Heft kostet nicht viel.||heft:grün
+waren|das Notizbuch|die Notizbücher|записная книжка, блокнот|Sie schreibt alles in ihr Notizbuch.||notizbuch:violett
+waren|die Mappe|die Mappen|папка|Meine Mappe ist kaputt.||mappe:orange
+waren|der Briefumschlag|die Briefumschläge|конверт|Ich brauche noch einen Briefumschlag.||umschlag:beige
+waren|das Buch|die Bücher|книга|Ich suche ein Buch über Pferde.||buch:rot
+waren|die Zeitung|die Zeitungen|газета|Opa liest jeden Tag die Zeitung.||zeitung:weiß
+waren|die Duftkerze|die Duftkerzen|ароматическая свеча|Die Duftkerze riecht nach Vanille.||duftkerze:violett
+waren|der Bilderrahmen|die Bilderrahmen|рамка для фото|Das Foto ist in einem Bilderrahmen.||bilderrahmen:braun
+waren|der Teddybär|die Teddybären|плюшевый мишка|Der Teddybär ist ein Geschenk.||teddy:braun
+waren|die Puppe|die Puppen|кукла|Meine Schwester bekommt eine Puppe.||puppe:pink
+waren|das Armband|die Armbänder|браслет|Das Armband passt zum Kleid.||armband:rot
+waren|die Uhr|die Uhren|часы|Die Uhr ist zu teuer.||uhr:braun
+waren|der Ball|die Bälle|мяч|Wir brauchen einen neuen Ball.||ball:weiß
+waren|die Rollschuhe|(Plural)|роликовые коньки|Ich möchte Rollschuhe kaufen.||rollschuhe:rot
+waren|die Lampe|die Lampen|лампа|Die Lampe ist kaputt.||lampe:gelb
+waren|das Sofa|die Sofas|диван|Das Sofa steht im Wohnzimmer.||sofa:tuerkis
+waren|der Kühlschrank|die Kühlschränke|холодильник|Die Milch ist im Kühlschrank.||kuehlschrank:hellblau
+waren|der Staubsauger|die Staubsauger|пылесос|Der Staubsauger ist laut.||staubsauger:rot
+waren|der Topf|die Töpfe|кастрюля|Mama sucht einen großen Topf.||topf:blau
+waren|das Handtuch|die Handtücher|полотенце|Nimm ein Handtuch mit!||handtuch:pink
+waren|der Fernseher|die Fernseher|телевизор|Der Fernseher ist zu groß.||fernseher:schwarz
+waren|die Kamera|die Kameras|камера, фотоаппарат|Die Kamera ist ein Geschenk.||kamera:schwarz
+waren|die Süßigkeiten|(Plural)|сладости|Kinder mögen Süßigkeiten.||bonbon:pink
+waren|der Lippenstift|die Lippenstifte|губная помада|Der Lippenstift ist rot.||lippenstift:rot
+bummel|der Einkaufsbummel|die Einkaufsbummel|поход по магазинам|Am Samstag machen wir einen Einkaufsbummel.|1
+bummel|der Schmuck|(ohne Pl.)|украшения|Schmuck gibt es im dritten Stock.
+bummel|die Perle|die Perlen|жемчужина|Die Kette hat eine weiße Perle.
+bummel|die Unterwäsche|(ohne Pl.)|нижнее бельё|Unterwäsche ist im Untergeschoss.
+bummel|die Ermäßigung|die Ermäßigungen|скидка, льгота|Für Schüler gibt es eine Ermäßigung.
+bummel|das Geschenk|die Geschenke|подарок|Ich suche ein Geschenk für meine Mutter.||geschenk:rot
+bummel|das Kompliment|die Komplimente|комплимент|Danke für das Kompliment!
+bummel|der Ärmel|die Ärmel|рукав|Die Ärmel sind zu lang.
+bummel|der Spiegel|die Spiegel|зеркало|Eva steht vor dem Spiegel.
+bummel|der Rückweg|die Rückwege|обратный путь|Auf dem Rückweg gehe ich zum Bäcker.
+bummel|die Handyrechnung|die Handyrechnungen|счёт за мобильный|Die Handyrechnung ist zu hoch.
+koerper|das Äußere|(ohne Pl.)|внешность|Sein Äußeres ist mir nicht wichtig.
+koerper|die Äußerlichkeit|die Äußerlichkeiten|внешнее, несущественное|Das sind nur Äußerlichkeiten.
+koerper|der Körper|die Körper|тело|Sport ist gut für den Körper.
+koerper|der Körperteil|die Körperteile|часть тела|Die Hand ist ein Körperteil.
+koerper|das Gesicht|die Gesichter|лицо|Sie hat ein rundes Gesicht.
+koerper|die Stirn|die Stirnen|лоб|Harry hat eine Narbe auf der Stirn.
+koerper|die Blitznarbe|die Blitznarben|шрам в форме молнии|Harry Potter hat eine Blitznarbe.
+koerper|das Auge|die Augen|глаз|Er hat blaue Augen.
+koerper|die Wimper|die Wimpern|ресница|Sie hat lange Wimpern.
+koerper|die Nase|die Nasen|нос|Meine Nase ist klein.
+koerper|der Mund|die Münder|рот|Mach den Mund auf!
+koerper|das Ohr|die Ohren|ухо|Der Hase hat lange Ohren.
+koerper|das Haar|die Haare|волос; мн. волосы|Ihre Haare sind lockig.
+koerper|die Sommersprosse|die Sommersprossen|веснушка|Pippi hat viele Sommersprossen.
+koerper|der Hals|die Hälse|шея|Der Schal ist um den Hals.
+koerper|die Schulter|die Schultern|плечо|Er hat breite Schultern.
+koerper|der Arm|die Arme|рука (вся)|Mein Arm tut weh.
+koerper|die Hand|die Hände|рука (кисть)|Gib mir die Hand!
+koerper|der Finger|die Finger|палец (руки)|Der Ring ist am Finger.
+koerper|das Bein|die Beine|нога (вся)|Sie hat lange Beine.
+koerper|der Fuß|die Füße|нога (стопа)|Wir gehen zu Fuß.
+koerper|der Zeh|die Zehen|палец (ноги)|Der Schuh drückt am Zeh.
+koerper|die Figur|die Figuren|фигура|Er hat eine sportliche Figur.
+koerper|die Traumfigur|die Traumfiguren|фигура мечты|Niemand braucht eine Traumfigur.
+koerper|die Taille|die Taillen|талия|Das Kleid ist an der Taille eng.
+freunde|der Brieffreund|die Brieffreunde|друг по переписке|Mein Brieffreund wohnt in Berlin.
+freunde|die Brieffreundschaft|die Brieffreundschaften|дружба по переписке|Unsere Brieffreundschaft dauert schon zwei Jahre.
+freunde|der Briefwechsel|(ohne Pl.)|переписка|Der Briefwechsel macht mir Spaß.
+freunde|die Clique|die Cliquen|компания (молодёжная)|Meine Clique trifft sich am Freitag.
+freunde|der Mitmensch|die Mitmenschen|ближний; мн. окружающие|Er hilft seinen Mitmenschen.
+freunde|der Nachbar|die Nachbarn|сосед|Unser Nachbar hat einen Hund.
+freunde|die Nachbarschaft|die Nachbarschaften|соседство|In der Nachbarschaft kennen sich alle.
+freunde|der Einwohner|die Einwohner|житель|Minsk hat rund zwei Millionen Einwohner.
+freunde|das Stadtkind|die Stadtkinder|городской ребёнок, горожанин|Mascha ist ein Stadtkind.
+freunde|das Naturkind|die Naturkinder|дитя природы|Pawel ist ein Naturkind.
+freunde|der Streber|die Streber|зубрила|Er lernt gern, aber er ist kein Streber.
+freunde|der Daddy|die Daddys|папа (разг.)|Mein Daddy kocht gut.
+freunde|der Bankräuber|die Bankräuber|грабитель банка|Die Polizei sucht den Bankräuber.
+freunde|der Steckbrief|die Steckbriefe|анкета-описание; объявление о розыске|Schreib einen Steckbrief über deinen Freund.
+freunde|die Gemeinsamkeit|die Gemeinsamkeiten|сходство, общее|Wir haben viele Gemeinsamkeiten.
+freunde|der Unterschied|die Unterschiede|различие|Der Unterschied ist groß.
+freunde|das Geheimnis|die Geheimnisse|тайна|Das ist unser Geheimnis.
+freunde|die Erfahrung|die Erfahrungen|опыт|Oma hat viel Erfahrung.
+freunde|die Intelligenz|(ohne Pl.)|ум, интеллект|Intelligenz ist nicht alles.
+freunde|der Mut|(ohne Pl.)|мужество, смелость|Du hast Mut!
+freunde|die Angst|die Ängste|страх|Ich habe Angst vor Spinnen.
+freunde|der Ärger|(ohne Pl.)|досада; неприятности|Er hat Ärger mit den Eltern.
+freunde|die Ausdauer|(ohne Pl.)|выдержка, выносливость|Beim Sport braucht man Ausdauer.
+freunde|der Angriff|die Angriffe|нападение, атака|Der Angriff kam zu schnell.
+freunde|der Witz|die Witze|шутка|Er erzählt gern Witze.
+freunde|die Kleinigkeit|die Kleinigkeiten|мелочь|Das ist doch nur eine Kleinigkeit.
+freunde|der Kommentar|die Kommentare|комментарий|Schreib einen kurzen Kommentar.
+freunde|die Anmerkung|die Anmerkungen|замечание|Hast du noch eine Anmerkung?
+freizeit|der Spaß|(ohne Pl.)|удовольствие|Judo macht mir Spaß.
+freizeit|die Langeweile|(ohne Pl.)|скука|Ich lese nie aus Langeweile.
+freizeit|die Action|(ohne Pl.)|экшен, движение|Im Ferienlager gibt es viel Action.
+freizeit|das Erlebnis|die Erlebnisse|событие, впечатление|Die Reise war ein tolles Erlebnis.
+freizeit|der Ausflug|die Ausflüge|экскурсия, прогулка|Am Sonntag machen wir einen Ausflug.
+freizeit|das Picknick|die Picknicks|пикник|Wir machen ein Picknick im Park.
+freizeit|das Ferienlager|die Ferienlager|летний лагерь|Im Juli fahre ich ins Ferienlager.
+freizeit|die Verpflegung|(selten Pl.)|питание|Die Verpflegung im Lager ist gut.
+freizeit|der Verein|die Vereine|клуб, объединение|Ich spiele Fußball im Verein.
+freizeit|der Schachklub|die Schachklubs|шахматный клуб|Anton geht in den Schachklub.
+freizeit|das Judo|(ohne Pl.)|дзюдо|Sie macht seit drei Jahren Judo.
+freizeit|die Querflöte|die Querflöten|поперечная флейта|Lisa spielt Querflöte.
+freizeit|das Skateboard|die Skateboards|скейтборд|Tim fährt gern Skateboard.
+freizeit|der Inliner|die Inliner|роликовый конёк|Mit den Inlinern bin ich schnell.
+freizeit|das Tretboot|die Tretboote|катамаран|Auf dem See kann man Tretboot fahren.
+freizeit|das Freibad|die Freibäder|открытый бассейн|Im Sommer gehen wir ins Freibad.
+freizeit|das Aussichtsrad|die Aussichtsräder|колесо обозрения|Vom Aussichtsrad sieht man die ganze Stadt.
+stadtv|das Verkehrsmittel|die Verkehrsmittel|транспортное средство|Welches Verkehrsmittel nimmst du?
+stadtv|der Bus|die Busse|автобус|Der Bus kommt gleich.
+stadtv|der Obus|die Obusse|троллейбус|Der Obus fährt ins Zentrum.
+stadtv|die Straßenbahn|die Straßenbahnen|трамвай|Die Straßenbahn ist voll.
+stadtv|die U-Bahn|die U-Bahnen|метро|Mit der U-Bahn geht es schneller.
+stadtv|die S-Bahn|die S-Bahnen|городская электричка|Die S-Bahn fährt alle zehn Minuten.
+stadtv|das Taxi|die Taxis|такси|Wir nehmen ein Taxi.
+stadtv|das Linientaxi|die Linientaxis|маршрутка|Das Linientaxi hält hier.
+stadtv|das Fahrrad|die Fahrräder|велосипед|Ich fahre mit dem Fahrrad.||fahrrad:rot
+stadtv|der Fahrradweg|die Fahrradwege|велодорожка|In Minsk gibt es viele Fahrradwege.
+stadtv|der Flughafen|die Flughäfen|аэропорт|Wie komme ich zum Flughafen?
+stadtv|die Kreuzung|die Kreuzungen|перекрёсток|An der Kreuzung links!
+stadtv|der Stau|die Staus|пробка|Wir stehen im Stau.
+stadtv|die Entfernung|die Entfernungen|расстояние|Die Entfernung beträgt zwei Kilometer.
+stadtv|die Sicherheit|die Sicherheiten|безопасность|Sicherheit ist sehr wichtig.
+stadtv|der Lärm|(ohne Pl.)|шум|Der Lärm in der Stadt stört mich.
+stadtv|das Büro|die Büros|офис|Mama arbeitet im Büro.
+stadtv|die Botschaft|die Botschaften|посольство|Die deutsche Botschaft ist in Minsk.
+stadtv|die Sehenswürdigkeit|die Sehenswürdigkeiten|достопримечательность|Minsk hat viele Sehenswürdigkeiten.
+stadtv|die Führung|die Führungen|экскурсия (с гидом)|Die Führung dauert eine Stunde.
+stadtv|der Brauch|die Bräuche|обычай|Das ist ein alter Brauch.
+stadtv|die Sitte|die Sitten|обычай, нрав|Andere Länder, andere Sitten.
+land|das Tier|die Tiere|животное|Welches Tier magst du?
+land|die Bäuerin|die Bäuerinnen|крестьянка, фермерша|Die Bäuerin füttert die Hühner.
+land|der Hammel|die Hammel|баран|Der Hammel steht auf der Weide.
+land|der Storch|die Störche|аист|Der Storch wohnt auf dem Dach.
+land|die Fledermaus|die Fledermäuse|летучая мышь|Die Fledermaus fliegt nachts.
+land|das Schaffell|die Schaffelle|овчина|Das Schaffell ist warm.
+land|die Weide|die Weiden|пастбище|Die Kühe sind auf der Weide.
+land|das Heu|(ohne Pl.)|сено|Pferde fressen Heu.
+land|der Pfad|die Pfade|тропа|Der Pfad führt in den Wald.
+land|der Besen|die Besen|метла, веник|Die Hexe fliegt auf dem Besen.
+`).forEach(([g,de,pl,ru,ex,lw,p])=>{const w={g,de,pl,ru,ex};if(lw)w.lw=1;if(p)w.pic=p.split(':');W.push(w)});
+/* Teil|Adjektiv|Russisch|Beispiel */
+rows(`
+C|verkehrsgünstig|удобно расположенный (по транспорту)|Das Einkaufszentrum liegt verkehrsgünstig.
+C|geöffnet|открыт (о магазине)|Das Geschäft ist bis 22 Uhr geöffnet.
+D|preisgünstig|по выгодной цене|Die Schuhe sind preisgünstig.
+D|kostenlos|бесплатный|Der Eintritt ist kostenlos.
+D|egal|всё равно, безразлично|Der Preis ist mir nicht egal.
+D|dieselbe|та же самая|Sie trägt immer dieselbe Jacke.
+K|mittelgroß|среднего роста|Ich bin mittelgroß.
+K|schlank|стройный|Sie ist groß und schlank.
+K|mollig|пухленький|Das Baby ist mollig.
+K|breit|широкий|Der Fluss ist breit.
+K|breitschultrig|широкоплечий|Der Sportler ist breitschultrig.
+K|stark|сильный|Pippi ist sehr stark.
+K|schön|красивый|Das Lied ist schön.
+K|rund|круглый|Er hat ein rundes Gesicht.
+K|blass|бледный|Du bist heute blass.
+K|krumm|кривой|Die Hexe hat eine krumme Nase.
+K|abstehend|оттопыренный (об ушах)|Er hat abstehende Ohren.
+K|markant|характерный, выразительный|Er hat ein markantes Gesicht.
+K|blond|светловолосый|Meine Schwester ist blond.
+K|rot (Haare)|рыжий (о волосах)|Pippi hat rote Haare.
+K|lockig|вьющийся|Ihre Haare sind lockig.
+K|kraus|курчавый|Er hat krauses Haar.
+K|glatt|гладкий, прямой|Ich habe glatte Haare.
+K|schlicht|гладкий; простой|Sie trägt eine schlichte Frisur.
+K|dicht|густой|Der Wald ist dicht.
+K|licht|редкий (о волосах)|Opas Haare sind licht.
+K|glänzend|блестящий|Sie hat glänzende Haare.
+K|strahlend|сияющий|Er hat strahlende Augen.
+K|lachend|смеющийся|Auf dem Foto sind lachende Kinder.
+K|lächelnd|улыбающийся|Die lächelnde Frau ist meine Tante.
+K|offen|открытый|Lena ist ein offener Mensch.
+K|freundlich|приветливый|Der Verkäufer ist freundlich.
+K|nett|милый, приятный|Unsere Nachbarn sind nett.
+K|lieb|милый, добрый|Meine Oma ist sehr lieb.
+K|lustig|весёлый|Der Film ist lustig.
+K|humorvoll|с чувством юмора|Mein Vater ist humorvoll.
+K|gesellig|общительный|Anna ist gesellig und hat viele Freunde.
+K|ehrlich|честный|Ein Freund muss ehrlich sein.
+K|treu|верный|Der Hund ist treu.
+K|zuverlässig|надёжный|Auf Max kann man zählen, er ist zuverlässig.
+K|selbstlos|самоотверженный|Sie hilft selbstlos.
+K|höflich|вежливый|Bitte sei höflich!
+K|geduldig|терпеливый|Unsere Lehrerin ist geduldig.
+K|aufmerksam|внимательный|Er hört aufmerksam zu.
+K|bescheiden|скромный|Trotz der guten Noten ist sie bescheiden.
+K|schüchtern|застенчивый|Am ersten Tag war ich schüchtern.
+K|verschlossen|замкнутый|Paul ist ein bisschen verschlossen.
+K|ängstlich|боязливый|Der kleine Hund ist ängstlich.
+K|vorsichtig|осторожный|Fahr bitte vorsichtig!
+K|mutig|смелый|Harry ist mutig.
+K|energisch|энергичный|Meine Tante ist energisch.
+K|sportlich|спортивный|Tim ist sehr sportlich.
+K|fleißig|прилежный|Fleißige Schüler lernen viel.
+K|ordentlich|аккуратный|Mein Zimmer ist ordentlich.
+K|unordentlich|неаккуратный|Sein Schreibtisch ist unordentlich.
+K|faul|ленивый|Am Sonntag bin ich faul.
+K|klug|умный|Das ist eine kluge Idee.
+K|intelligent|умный|Delfine sind intelligent.
+K|kreativ|творческий|Kreative Menschen malen gern.
+K|wissbegierig|любознательный|Kinder sind wissbegierig.
+K|listig|хитрый|Der Fuchs ist listig.
+K|dumm|глупый|Das war ein dummer Fehler.
+K|egoistisch|эгоистичный|Sei nicht so egoistisch!
+K|dickköpfig|упрямый|Mein Bruder ist dickköpfig.
+K|hitzig|вспыльчивый|Er wird schnell hitzig.
+K|grob|грубый|Das war grob von dir.
+K|nervig|надоедливый|Das Geräusch ist nervig.
+K|echt|настоящий|Du bist ein echter Freund.
+K|wahr|истинный, правдивый|Das ist eine wahre Geschichte.
+K|persönlich|личный|Das ist eine persönliche Frage.
+K|gemeinsam|совместный, вместе|Wir kochen gemeinsam.
+K|unzertrennlich|неразлучный|Die beiden sind unzertrennlich.
+K|unterschiedlich|разный|Unsere Hobbys sind unterschiedlich.
+K|nützlich|полезный|Dein Tipp war nützlich.
+K|schlecht|плохой|Das Wetter ist schlecht.
+K|anstrengend|утомительный|Das Training war anstrengend.
+K|ausführlich|подробный|Erzähl bitte ausführlich!
+K|unmöglich|невозможный|Das ist unmöglich!
+K|ungefährlich|безопасный|Der Radweg ist ungefährlich.
+K|weiträumig|просторный|Der Park ist weiträumig.
+K|sehenswert|достойный внимания|Die Altstadt ist sehenswert.
+K|beeindruckend|впечатляющий|Das Schloss ist beeindruckend.
+K|faszinierend|завораживающий|Der Blick von oben ist faszinierend.
+K|begehrt|популярный, востребованный|Die Karten sind sehr begehrt.
+K|unvergesslich|незабываемый|Der Tag war unvergesslich.
+K|verblüfft|ошеломлённый|Ich war ganz verblüfft.
+K|selten|редко|Ich fahre selten mit dem Taxi.
+`).forEach(([p,de,ru,ex])=>ADJ.push({p,de,ru,ex}));
+/* Teil|Infinitiv|er|Präteritum|Perfekt|Russisch|Beispiel|★|stark */
+rows(`
+C|anbieten|bietet an|bot an|hat angeboten|предлагать|Das Kaufhaus bietet viele Waren an.|1|s
+C|reichen (+ D.)|reicht|reichte|hat gereicht|хватать, быть достаточным|Das Taschengeld reicht mir nicht.|1
+C|bummeln|bummelt|bummelte|ist gebummelt|бродить, гулять|Wir bummeln durch die Stadt.
+D|dabeihaben|hat dabei|hatte dabei|hat dabeigehabt|иметь при себе|Wie viel Geld hast du dabei?|1
+D|empfehlen|empfiehlt|empfahl|hat empfohlen|рекомендовать|Was können Sie mir empfehlen?|1|s
+D|sparen (für + Akk.)|spart|sparte|hat gespart|копить, экономить|Ich spare für ein Fahrrad.|1
+D|zusammenpassen|passt zusammen|passte zusammen|hat zusammengepasst|сочетаться|Rock und Bluse passen gut zusammen.
+D|reduzieren|reduziert|reduzierte|hat reduziert|снижать|Der Preis ist reduziert.
+D|schlabbern|schlabbert|schlabberte|hat geschlabbert|болтаться (об одежде)|Die Hose schlabbert.
+K|gehen|geht|ging|ist gegangen|идти|Wir gehen ins Kino.||s
+K|abbiegen|biegt ab|bog ab|ist abgebogen|сворачивать|Biegen Sie links ab!||s
+K|anhalten|hält an|hielt an|hat angehalten|останавливаться|Der Bus hält hier an.||s
+K|vorbeifahren (an + D.)|fährt vorbei|fuhr vorbei|ist vorbeigefahren|проезжать мимо|Wir fahren am Theater vorbei.||s
+K|sich verlaufen|verläuft sich|verlief sich|hat sich verlaufen|заблудиться|Ich habe mich verlaufen.||s
+K|sich begeben|begibt sich|begab sich|hat sich begeben|отправляться|Die Gruppe begibt sich ins Museum.||s
+K|steigen|steigt|stieg|ist gestiegen|подниматься|Er steigt auf den Berg.||s
+K|klettern|klettert|kletterte|ist geklettert|лезть, карабкаться|Die Katze klettert auf den Baum.
+K|wandern|wandert|wanderte|ist gewandert|ходить в поход|Wir wandern in den Bergen.
+K|reiten|reitet|ritt|ist geritten|ездить верхом|Nadja reitet gern.||s
+K|zelten|zeltet|zeltete|hat gezeltet|жить в палатке|Im Sommer zelten wir am See.
+K|angeln|angelt|angelte|hat geangelt|удить рыбу|Opa angelt am Fluss.
+K|basteln|bastelt|bastelte|hat gebastelt|мастерить|Wir basteln eine Karte.
+K|toben|tobt|tobte|hat getobt|беситься, шуметь|Die Kinder toben im Garten.
+K|unternehmen|unternimmt|unternahm|hat unternommen|предпринимать|Was unternehmen wir am Wochenende?||s
+K|sich amüsieren|amüsiert sich|amüsierte sich|hat sich amüsiert|развлекаться|Wir haben uns gut amüsiert.
+K|sich langweilen|langweilt sich|langweilte sich|hat sich gelangweilt|скучать|Ich langweile mich nie.
+K|genießen|genießt|genoss|hat genossen|наслаждаться|Wir genießen die Ruhe.||s
+K|besichtigen|besichtigt|besichtigte|hat besichtigt|осматривать|Die Touristen besichtigen die Burg.
+K|entdecken|entdeckt|entdeckte|hat entdeckt|открывать, обнаруживать|Ich habe ein tolles Café entdeckt.
+K|erkunden|erkundet|erkundete|hat erkundet|разведывать, изучать|Wir erkunden die Stadt.
+K|ermitteln|ermittelt|ermittelte|hat ermittelt|выяснять, исследовать|Der Detektiv ermittelt.
+K|begeistern|begeistert|begeisterte|hat begeistert|восхищать|Die Stadt hat mich begeistert.
+K|faszinieren|fasziniert|faszinierte|hat fasziniert|завораживать|Das Meer fasziniert mich.
+K|betragen|beträgt|betrug|hat betragen|составлять (сумму)|Die Entfernung beträgt 5 km.||s
+K|stammen (aus + D.)|stammt|stammte|hat gestammt|происходить|Er stammt aus Brest.
+K|herrschen|herrscht|herrschte|hat geherrscht|царить|Hier herrscht Stille.
+K|sich unterhalten|unterhält sich|unterhielt sich|hat sich unterhalten|беседовать|Wir unterhalten uns über Musik.||s
+K|quatschen|quatscht|quatschte|hat gequatscht|болтать|Wir quatschen stundenlang.
+K|korrespondieren|korrespondiert|korrespondierte|hat korrespondiert|переписываться|Ich korrespondiere mit Paul.
+K|vertrauen (+ D.)|vertraut|vertraute|hat vertraut|доверять|Ich vertraue meiner Freundin.
+K|beistehen (+ D.)|steht bei|stand bei|hat beigestanden|помогать, поддерживать|Ein Freund steht dir immer bei.||s
+K|sorgen (für + Akk.)|sorgt|sorgte|hat gesorgt|заботиться|Sie sorgt für ihren Bruder.
+K|vermissen|vermisst|vermisste|hat vermisst|скучать по|Ich vermisse dich.
+K|sich erinnern (an + Akk.)|erinnert sich|erinnerte sich|hat sich erinnert|вспоминать|Ich erinnere mich an den Urlaub.
+K|überzeugen|überzeugt|überzeugte|hat überzeugt|убеждать|Du hast mich überzeugt.
+K|opfern|opfert|opferte|hat geopfert|жертвовать|Er opfert seine Freizeit.
+K|sich trauen|traut sich|traute sich|hat sich getraut|осмеливаться|Ich traue mich nicht.
+K|aufgeben|gibt auf|gab auf|hat aufgegeben|сдаваться|Gib nicht auf!||s
+K|versagen|versagt|versagte|hat versagt|не справиться|Er hat Angst zu versagen.
+K|ärgern|ärgert|ärgerte|hat geärgert|злить|Ärgere den Hund nicht!
+K|sich ärgern (über + Akk.)|ärgert sich|ärgerte sich|hat sich geärgert|злиться|Ich ärgere mich über den Lärm.
+K|sich konzentrieren (auf + Akk.)|konzentriert sich|konzentrierte sich|hat sich konzentriert|сосредоточиться|Ich konzentriere mich auf den Text.
+K|unterrichten|unterrichtet|unterrichtete|hat unterrichtet|преподавать|Sie unterrichtet Deutsch.
+K|nachschauen|schaut nach|schaute nach|hat nachgeschaut|посмотреть, проверить|Schau im Wörterbuch nach!
+K|aufbewahren|bewahrt auf|bewahrte auf|hat aufbewahrt|хранить|Ich bewahre die Briefe auf.
+K|austragen|trägt aus|trug aus|hat ausgetragen|разносить|Er trägt Zeitungen aus.||s
+K|schleppen|schleppt|schleppte|hat geschleppt|тащить|Ich schleppe den Koffer.
+K|schütteln|schüttelt|schüttelte|hat geschüttelt|трясти|Frau Holle schüttelt die Decke.
+K|vermischen|vermischt|vermischte|hat vermischt|смешивать|Vermische Milch und Mehl.
+K|mähen|mäht|mähte|hat gemäht|косить|Papa mäht den Rasen.
+K|treiben|treibt|trieb|hat getrieben|гнать (скот)|Er treibt die Kühe auf die Weide.||s
+K|klappern|klappert|klapperte|hat geklappert|стучать, щёлкать (об аисте)|Der Storch klappert.
+`).forEach(([p,inf,er,pr,pf,ru,ex,lw,t])=>{const v={p,inf,er,pr,pf,ru,ex};if(lw)v.lw=1;if(t)v.t='strong';VB.push(v)});
+rows(`
+C|unter einem Dach liegen|находиться под одной крышей|Alle Geschäfte liegen unter einem Dach.|1
+C|im ersten Stock|на втором этаже|Schuhe finden Sie im ersten Stock.
+D|einen Einkaufsbummel machen|пройтись по магазинам|Wir machen einen Einkaufsbummel.
+D|Geld für die Kleidung ausgeben|тратить деньги на одежду|Ich gebe viel Geld für die Kleidung aus.
+D|eine Nummer größer|на размер больше|Ich brauche die Hose eine Nummer größer.
+D|zu günstigen Preisen|по выгодным ценам|Hier kauft man zu günstigen Preisen.
+D|Über Geschmack lässt sich nicht streiten.|О вкусах не спорят.|Über Geschmack lässt sich nicht streiten.
+K|ab und zu|иногда, время от времени|Ab und zu gehe ich ins Kino.
+K|im Voraus|заранее|Danke im Voraus!
+K|einander helfen|помогать друг другу|Freunde helfen einander.
+K|im Stau stehen|стоять в пробке|Wir stehen im Stau.
+K|weit entfernt sein (von + D.)|быть далеко от|Das Dorf ist weit von der Stadt entfernt.
+K|einer Sprache mächtig sein|владеть языком|Er ist drei Sprachen mächtig.
+K|auf die Nerven gehen (+ D.)|действовать на нервы|Der Lärm geht mir auf die Nerven.
+K|etwas für möglich halten|считать возможным|Ich halte es für möglich.
+K|zu jemandem halten|быть на чьей-либо стороне|Ich halte zu dir.
+`).forEach(([p,de,ru,ex,lw])=>AUS.push(Object.assign({p,de,ru,ex},lw?{lw:1}:{})));
+Object.assign(RED,{
+  hoeflich:{de:'Höflich fragen',ru:'вежливо спросить',items:[
+    ['Können Sie mir bitte sagen, wo …?','Не могли бы вы сказать, где …?','Können Sie mir bitte sagen, wo ich Schuhe finde?'],
+    ['Könnten Sie mir sagen, ob …?','Не могли бы вы сказать, … ли …?','Könnten Sie mir sagen, ob es hier auch Hefte gibt?'],
+    ['Ich möchte wissen, wann …','Я хотел(а) бы узнать, когда …','Ich möchte wissen, wann das Geschäft schließt.'],
+    ['Gibt es das auch in Blau / in Größe 38?','Есть ли это в синем цвете / 38 размера?','Gibt es das auch in Blau?']]},
+  zentrum:{de:'Über das Einkaufszentrum sprechen',ru:'о торговом центре',items:[
+    ['Ich gehe in den 3. Stock, denn man kann dort … kaufen.','Я иду на 4-й этаж, потому что там можно купить …','Ich gehe in den dritten Stock, denn man kann dort Schmuck kaufen.'],
+    ['Außerdem gibt es hier …','Кроме того, здесь есть …','Außerdem gibt es hier ein Café.'],
+    ['Das Einkaufszentrum ist von … bis … geöffnet.','Торговый центр открыт с … до …','Das Einkaufszentrum ist von zehn bis zweiundzwanzig Uhr geöffnet.'],
+    ['Das nächste Einkaufszentrum liegt … km weit weg.','Ближайший ТЦ в … км.','Das nächste Einkaufszentrum liegt fünf Kilometer weit weg.']]},
+  tipps:{de:'Tipps geben',ru:'давать советы',items:[
+    ['Du solltest dir … anziehen, denn …','Тебе следует надеть …, так как …','Du solltest dir eine Jacke anziehen, denn es ist kalt.'],
+    ['Du könntest dir … anziehen.','Ты мог(ла) бы надеть …','Du könntest dir das blaue Kleid anziehen.'],
+    ['Zieh dir … an!','Надень …!','Zieh dir bequeme Schuhe an!'],
+    ['An deiner Stelle würde ich mir … anziehen.','На твоём месте я бы надел(а) …','An deiner Stelle würde ich mir einen Anzug anziehen.']]}
+});
+const pcls=p=>p==='B'?'d':p==='C'?'c':p==='D'?'e':p==='K'?'k':'';
+function pic(p){return Array.isArray(p)?p[0]==='shop'?shop(p[1],p[2],p[3]):cloth(p[0],{c:p[1],p:p[2]}):''}
 /* ================= NEU: TEIL C + D ================= */
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
@@ -1083,7 +1759,7 @@ window.addEventListener('hashchange',fromHash);
 (function(){
   const spk=(w,ex)=>`<button class="speak" data-say="${esc(w+(ex?'. '+ex:''))}" title="Anhören">🔊</button>`;
   const picOf=w=>w.pic?pic(w.pic):'';
-  $('#dNouns').innerHTML=Object.entries(GROUPS).map(([k,g])=>`<div class="dgroup" data-sec="n-${k}"><h3><span class="dot" style="background:${g.color}"></span>${g.de} <span class="partbadge ${pcls(g.part)}">Teil ${g.part}</span> <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· ${g.ru}</span></h3>
+  $('#dNouns').innerHTML=Object.entries(GROUPS).map(([k,g])=>`<div class="dgroup" data-sec="n-${k}"><h3><span class="dot" style="background:${g.color}"></span>${g.de} <span class="partbadge ${pcls(g.part)}">${PARTLBL[g.part]}</span> <span class="ru" style="font-family:Lato,system-ui,sans-serif;font-weight:400;font-size:14px">· ${g.ru}</span></h3>
   <div class="dgrid">${W.filter(w=>w.g===k).map(w=>`<div class="drow" data-p="${g.part}" data-lw="${w.lw?1:0}" data-s="${esc((w.de+' '+w.pl+' '+w.ru+' '+w.ex).toLowerCase())}">${picOf(w)}<div class="t"><div class="de">${artHtml(w.de)} ${w.lw?LW:''}</div><div class="sm">${w.pl!=='—'?'Pl. '+w.pl+' · ':''}${w.ru}</div><div class="ex">${w.ex}</div></div>${spk(w.de,w.ex)}</div>`).join('')}</div></div>`).join('');
   $('#dVerbs tbody').innerHTML=VB.map(v=>`<tr class="drow-t ${v.t||''}" data-p="${v.p}" data-lw="${v.lw?1:0}" data-s="${esc((v.inf+' '+v.er+' '+v.pr+' '+v.pf+' '+v.ru).toLowerCase())}"><td>${v.lw?LW:''}</td><td><b>${v.inf}</b></td><td>${v.er}</td><td>${v.pr}</td><td>${v.pf}</td><td>${v.ru}</td><td>${spk(v.inf+', '+v.er+', '+v.pr+', '+v.pf,v.ex)}</td></tr>`).join('');
   const simple=list=>list.map(a=>`<div class="drow" data-p="${a.p}" data-lw="${a.lw?1:0}" data-s="${esc((a.de+' '+a.ru+' '+a.ex).toLowerCase())}"><div class="t"><div class="de">${a.de} ${a.lw?LW:''}</div><div class="sm">${a.ru}</div><div class="ex">${a.ex}</div></div>${spk(a.de,a.ex)}</div>`).join('');
@@ -1114,10 +1790,15 @@ window.addEventListener('hashchange',fromHash);
   const redCards=Object.values(RED).flatMap(r=>r.items.map(i=>({k:'r',de:i[0],ru:i[1],extra:r.de,ex:i[2],part:'A'})));
   const all=[...nounCards,...verbCards,...adjCards,...ausCards];
   const DECKS={
-    kl:{n:'Nur Kleidungsstücke (mit Bildern)',c:nounCards.filter(x=>x.pic)},
+    kl:{n:'Nur Kleidungsstücke (mit Bildern)',c:nounCards.filter(x=>x.pic&&x.part==='A')},
+    gw:{n:'Geschäfte und Waren (mit Bildern)',c:nounCards.filter(x=>x.pic&&x.part==='C')},
     a:{n:'Teil A: Kleidung und Mode',c:all.filter(x=>x.part==='A')},
     b:{n:'Teil B: Markenkleidung',c:all.filter(x=>x.part==='B')},
-    cc:{n:'Teil C: Geschäfte',c:all.filter(x=>x.part==='C')},
+    cc:{n:'Teil C: Geschäfte und Waren',c:all.filter(x=>x.part==='C')},
+    d:{n:'Teil D: Einkaufsbummel',c:all.filter(x=>x.part==='D')},
+    k1:{n:'Kap. 1–2: Aussehen und Charakter',c:[...W.filter(w=>w.g==='koerper').map(w=>nounCards.find(n=>n.de===w.de)),...adjCards.filter(x=>x.part==='K')]},
+    k2:{n:'Kap. 1–2: Menschen, Freizeit, Stadt, Natur',c:nounCards.filter(x=>x.part==='K'&&W.find(w=>w.de===x.de).g!=='koerper')},
+    k3:{n:'Kap. 1–2: Verben und Ausdrücke',c:[...verbCards,...ausCards].filter(x=>x.part==='K')},
     lw:{n:'★ Lernwortschatz (Lehrbuch)',c:all.filter(x=>x.lw)},
     verb:{n:'Verben: 3 Formen',c:verbCards},
     red:{n:'Redemittel',c:redCards},
@@ -1143,7 +1824,7 @@ window.addEventListener('hashchange',fromHash);
   }
   function face(c,side){
     const showDe=(dir==='de')===(side==='front');
-    const marks=`${c.lw?'<span class="lwmark lw">★ Lernwortschatz</span>':''}<span class="partmark partbadge ${pcls(c.part)}">Teil ${c.part}</span>`;
+    const marks=`${c.lw?'<span class="lwmark lw">★ Lernwortschatz</span>':''}<span class="partmark partbadge ${pcls(c.part)}">${PARTLBL[c.part]}</span>`;
     if(c.k==='l'){
       return side==='front'?`${marks}${pic(c.pic)}<div class="big">${artHtml(c.de)}</div><div class="small">Wie macht ${c.de}?</div><div class="tap">antippen ↻</div>`
         :`${marks}<div class="bubble">${c.laut}</div><div class="big" style="font-size:26px">${c.ans}</div><div class="small">${c.extra}</div>`;
@@ -1206,15 +1887,15 @@ function sortGame(el,baskets,items,cols){
   <div class="feedback"></div><div class="row"><button class="btn">Neu starten ↻</button></div>`;
   const pool=el.querySelector('.pool'),fb=el.querySelector('.feedback');
   function render(){sel=null;left=items.length;errs=0;fb.textContent='';el.querySelectorAll('.basket .in').forEach(x=>x.innerHTML='');
-    pool.innerHTML=shuffle(items).map(it=>`<div class="chip" draggable="true" data-ok="${it.ok.join(',')}" ${it.after?`data-after="${esc(it.after)}"`:''}>${it.t}</div>`).join('')}
+    pool.innerHTML=shuffle(items).map(it=>`<div class="chip" draggable="true" data-ok="${it.ok.join(',')}" ${it.after?`data-after="${esc(it.after)}"`:''} ${it.stem?`data-stem="${it.stem}"`:''}>${it.t}</div>`).join('')}
   function place(chip,basket){
     const ok=chip.dataset.ok.split(',');
-    if(ok.includes(basket.dataset.k)){if(chip.dataset.after)chip.textContent=chip.dataset.after;basket.querySelector('.in').appendChild(chip);chip.classList.remove('sel');chip.draggable=false;sel=null;left--;addScore();
+    if(ok.includes(basket.dataset.k)){if(chip.dataset.after)chip.textContent=chip.dataset.after;if(chip.dataset.stem){const k=basket.dataset.k;chip.textContent=(k==='laden'?'der ':k==='geschäft'?'das ':'die ')+chip.dataset.stem+k;say(chip.textContent)}basket.querySelector('.in').appendChild(chip);chip.classList.remove('sel');chip.draggable=false;sel=null;left--;addScore();
       fb.className='feedback ok';fb.textContent='✓ Richtig!';
       if(!left){fb.textContent=errs?`Fertig! Fehler: ${errs}.`:'Perfekt! Alles ohne Fehler! 🎉';if(!errs)confetti()}}
-    else{errs++;shake(basket);fb.className='feedback bad';fb.textContent=`✗ „${chip.textContent}“ passt hier nicht.`}
+    else{errs++;shake(basket);fb.className='feedback bad';fb.textContent=`✗ „${chip.textContent.trim()}“ passt hier nicht.`}
   }
-  pool.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const was=c.classList.contains('sel');pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));if(!was){c.classList.add('sel');sel=c;say(c.textContent)}else sel=null});
+  pool.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const was=c.classList.contains('sel');pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));if(!was){c.classList.add('sel');sel=c;say(c.dataset.stem||c.textContent)}else sel=null});
   el.querySelectorAll('.basket').forEach(b=>{
     b.addEventListener('click',()=>{if(sel)place(sel,b)});
     b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('hover')});
@@ -1515,6 +2196,185 @@ sortGame($('#sortWo'),[{k:'s',t:'🛒 im Supermarkt',bg:'#e2f1e6'},{k:'k',t:'�
       stxt=[s1,s2,s3].join(' ');$('#schau .combo-s').innerHTML=`♦ ${s1}<br>● ${s2}<br>♦ ${s3}`}}
   $('#schauNew').onclick=schau;$('#schauType').onclick=()=>{style=1-style;schau()};$('#schauSay').onclick=()=>say(stxt);schau();
 })();
+/* ================= TEIL C + D ================= */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sayit]');if(b)say(b.dataset.sayit)});
+const PIC2={};W.forEach(w=>{if(w.pic)PIC2[w.de]=w.pic});
+/* Satzbau: [Frage, Anfang, Wörter in richtiger Reihenfolge, Satzzeichen] */
+function satzbau(id,items){
+  const el=$('#'+id);
+  el.innerHTML=items.map((it,i)=>`<div class="sb-i" data-i="${i}"><div class="sb-q">${i+1}. ${it[0]}</div><div class="sb-s"><span>${it[1]}</span><span class="sb-line"></span><span>${it[3]||'?'}</span></div><div class="sb-p">${shuffle(it[2].split(' ')).map(w=>`<button class="w">${w}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;const box=b.closest('.sb-i');if(box.classList.contains('ok'))return;
+    const line=box.querySelector('.sb-line'),pool=box.querySelector('.sb-p'),fb=box.querySelector('.fb'),it=items[+box.dataset.i];
+    (b.parentElement===line?pool:line).appendChild(b);box.classList.remove('bad');fb.textContent='';
+    if(!pool.children.length){const s=[...line.children].map(x=>x.textContent).join(' ');
+      if(s===it[2]||(it[4]||[]).includes(s)){box.classList.add('ok');fb.textContent='✓ Richtig!';if(!box.dataset.miss)addScore();say(it[1]+' '+s);if(el.querySelectorAll('.ok').length===items.length)confetti()}
+      else{box.classList.add('bad');box.dataset.miss=1;fb.textContent='✗ Noch nicht. Tipp: Das Verb steht am Ende.'}}});
+}
+/* Wörterrätsel */
+function wordSearch(id,words,cols,rowsN){
+  const el=$('#'+id);let g,pos,found,start;const AZ='ABCDEFGHIJKLMNOPRSTUWZÄÖÜ';
+  const art=Object.fromEntries(words.map(w=>[w.replace(/^\S+ /,'').toUpperCase(),w]));const ws=Object.keys(art).sort((a,b)=>b.length-a.length);
+  function make(){for(let t=0;t<300;t++){g=Array.from({length:rowsN},()=>Array(cols).fill(''));pos={};let ok=true;
+      for(const w of ws){let put=false;for(let k=0;k<200&&!put;k++){const h=Math.random()<.5;const r=Math.floor(Math.random()*(rowsN-(h?0:w.length-1))),c=Math.floor(Math.random()*(cols-(h?w.length-1:0)));if(r<0||c<0||r>=rowsN||c>=cols)continue;
+          const cells=[...w].map((ch,i)=>[h?r:r+i,h?c+i:c,ch]);if(cells.every(([y,x,ch])=>g[y]&&x<cols&&(g[y][x]===''||g[y][x]===ch))){cells.forEach(([y,x,ch])=>g[y][x]=ch);pos[w]=cells.map(([y,x])=>y+'-'+x);put=true}}
+        if(!put){ok=false;break}}
+      if(ok)break}
+    g=g.map(r=>r.map(c=>c||pick([...AZ])));found=new Set();start=null;draw()}
+  function draw(){el.innerHTML=`<div class="ws"><div class="ws-g" style="grid-template-columns:repeat(${cols},auto)">${g.map((r,y)=>r.map((c,x)=>`<button data-p="${y}-${x}">${c}</button>`).join('')).join('')}</div><div class="ws-l">${ws.map(w=>`<span data-w="${w}">${'_ '.repeat(w.length)}</span>`).join('')}</div><button class="btn neu">Neues Rätsel ↻</button></div>`;
+    el.querySelector('.neu').onclick=make}
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;
+    if(!start){start=b;b.classList.add('s');return}
+    const a=start.dataset.p,z=b.dataset.p;start.classList.remove('s');start=null;
+    const w=ws.find(w=>!found.has(w)&&((pos[w][0]===a&&pos[w].at(-1)===z)||(pos[w][0]===z&&pos[w].at(-1)===a)));
+    if(!w){if(a!==z)shake(b);return}
+    found.add(w);addScore();pos[w].forEach(p=>el.querySelector(`[data-p="${p}"]`).classList.add('f'));const s=el.querySelector(`[data-w="${w}"]`);s.textContent=art[w];s.classList.add('f');say(art[w]);if(found.size===ws.length)confetti()});
+  make();
+}
+/* Zahlen auf Deutsch */
+const Z20=['null','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
+const Z10=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+function zahl(n){if(n===0)return 'null';const u=(n)=>n<20?Z20[n]:(n%10?Z20[n%10]+'und':'')+Z10[Math.floor(n/10)];
+  let s='';if(n>=1000){s+=zahl3(Math.floor(n/1000))+'tausend';n%=1000}
+  function zahl3(m){return (m>=100?Z20[Math.floor(m/100)]+'hundert':'')+(m%100?u(m%100):'')}
+  s+=zahl3(n);return n%100===1?s+'s':s}
+const preisW=(r,k)=>`${zahl(r).replace(/eins$/,'ein')} Rubel${k?` ${k===1?'eine Kopeke':'und '+zahl(k)+' Kopeken'}`:''}`;
+const preisZ=(r,k)=>`${r},${String(k).padStart(2,'0')} BYN`;
+
+/* ---------- C1 ---------- */
+(function(){
+  const S={'Sportgeschäft':['ball','rollschuhe'],'Spielzeuggeschäft':['puppe','teddy'],'Gemüsegeschäft':['karotte','tomate'],'Schuhgeschäft':['schuhe','stiefel'],'Uhrengeschäft':['uhr'],'Möbelgeschäft':['sofa'],'Computergeschäft':['computer'],
+    'Buchhandlung':['buch'],'Bäckerei':['brot'],'Konditorei':['kuchen'],'Schreibwarenladen':['kuli','heft','lineal'],'Musikladen':['gitarre'],'Blumenladen':['blumen'],'Parfümerie':['parfuem'],'Drogerie':['seife'],'Apotheke':['tabletten'],'Boutique':['kleid','rock']};
+  const C={ball:'weiß',karotte:'orange',tomate:'rot',brot:'braun',kuchen:'rosa',gitarre:'orange',computer:'schwarz',teddy:'braun'};
+  const A=s=>/laden$/.test(s)?'der':/geschäft$/.test(s)?'das':'die';
+  const near={Bäckerei:['Konditorei'],Konditorei:['Bäckerei'],Parfümerie:['Drogerie'],Drogerie:['Parfümerie','Apotheke'],Apotheke:['Drogerie'],Sportgeschäft:['Spielzeuggeschäft','Schuhgeschäft'],Boutique:[]};
+  let bag=[];
+  picQuiz('pqShop',()=>{if(!bag.length)bag=shuffle(Object.entries(S).flatMap(([s,l])=>l.map(i=>[s,i])));const [s,i]=bag.pop();
+    const others=shuffle(Object.keys(S).filter(x=>x!==s&&!(near[s]||[]).includes(x))).slice(0,3);const opts=shuffle([s,...others]);const loc=(A(s)==='die'?'in der ':'im ')+s;
+    return {pic:cloth(i,{c:C[i]||pick(['rot','blau','grün','pink','tuerkis','gelb'])}),q:'Wo kann man das kaufen?',opts:opts.map(x=>artHtml(A(x)+' '+x)),ok:opts.indexOf(s),fb:`Das kauft man <b>${loc}</b>.`,say:`Das kauft man ${loc}.`}},12);
+})();
+wordSearch('wsShops',['der Supermarkt','die Bäckerei','die Boutique','die Drogerie','der Bioladen','das Kaufhaus','die Apotheke','der Markt'],11,11);
+/* C3 */
+sortGame($('#sortSuf'),[{k:'laden',t:'der …laden',bg:'#e4e9fb'},{k:'geschäft',t:'das …geschäft',bg:'#e2f1e6'},{k:'handlung',t:'die …handlung',bg:'#fbe3e1'},{k:'ei',t:'die …ei',bg:'#fbf0d9'}],
+  [['Lebensmittel',['geschäft','laden']],['Sport',['geschäft']],['Geschenke',['laden']],['Schuh',['geschäft','laden']],['Spielzeug',['geschäft','laden']],['Gemüse',['geschäft','laden','handlung']],['Blumen',['laden','geschäft']],['Konditor',['ei']],
+   ['Computer',['geschäft','laden']],['Bäcker',['ei']],['Schreibwaren',['laden','geschäft','handlung']],['Buch',['handlung','laden']],['Musik',['laden','geschäft']],['Möbel',['geschäft']],['Uhren',['geschäft']]].map(([t,ok])=>({t:t+'…',ok,stem:t})));
+/* C4 */
+(function(){
+  const L=[['Ich brauche neue Turnschuhe.','ins Schuhgeschäft'],['Meine kleine Schwester möchte eine Puppe.','ins Spielzeuggeschäft'],['Wir haben keine Äpfel und keine Karotten mehr.','ins Gemüsegeschäft'],['Papa will ein Wörterbuch kaufen.','in die Buchhandlung'],
+    ['Zum Frühstück fehlen noch Brötchen.','in die Bäckerei'],['Ich brauche einen Block, einen Kuli und ein Lineal.','in den Schreibwarenladen'],['Oma mag Rosen.','in den Blumenladen'],['Wir suchen ein Sofa und einen Tisch.','ins Möbelgeschäft'],['Mein Fußball ist kaputt.','ins Sportgeschäft'],['Ich habe Kopfschmerzen und brauche Tabletten.','in die Apotheke']];
+  selLines('wohin',L.map(([s,a],i)=>({parts:[`${i+1}. ${s} → Ich gehe `,{a:[a],grp:'w'}]})),shuffle(L.map(l=>l[1])));
+})();
+/* C5 */
+const warenChip=(de,k,c)=>{const w=de.replace(/^\S+ /,'');const p=PIC2[de]||c;return {t:`${pic(p)}<span>${w}</span>`,ok:[].concat(k),after:de}};
+sortGame($('#sortWaren'),[{k:'s',t:'✏️ Schreibwarenladen',bg:'#fbf0d9'},{k:'b',t:'👗 Boutique',bg:'#efe7f8'},{k:'g',t:'🎁 Geschenkeladen',bg:'#fbe3d3'}],
+  [['der Kuli','s'],['der Pulli','b'],['das Notizbuch',['s','g']],['der Anspitzer','s'],['die Jacke','b'],['der Bilderrahmen','g'],['das Hemd','b'],['die Duftkerze','g'],['der Teddybär','g'],['das Heft','s'],['der Radiergummi','s'],['die Hose','b'],['das Lineal','s'],['das Armband',['g','b']],['die Mappe','s']].map(([d,k])=>warenChip(d,k)));
+/* C7 */
+sortGame($('#sortEZ'),[{k:'f',t:'👍 dafür',bg:'#e2f1e6'},{k:'g',t:'👎 dagegen',bg:'#fbe3d3'}],[['Katja','f'],['Anton','f'],['Vera','g'],['Alexander','f']].map(([t,k])=>({t,ok:[k]})));
+selLines('ezwer',[['Man findet alles an einem Ort, von Kleidung bis Lebensmittel.','Anton'],['Für Kinder gibt es dort am Wochenende viel Programm.','Alexander'],['Dort sind nicht nur Geschäfte, sondern auch Cafés, eine Post und eine Bank.','Katja'],['Man gibt zu viel Geld für unnötige Dinge aus.','Vera']].map(([s,a],i)=>({parts:[`${i+1}. ${s} → `,{a:[a]}]})),['Katja','Anton','Vera','Alexander']);
+/* C8 */
+(function(){
+  const F=[['4','4. Stock','Schreibwaren · Bücher · Zeitungen · Zeitschriften · Lebensmittel · Alles für den Haushalt · Möbel'],['3','3. Stock','Schmuck · Uhren · Kosmetik · Parfümerie'],['2','2. Stock','Herrenkleidung · Damenkleidung · Schuhe für Sie & Ihn'],
+    ['1','1. Stock','Mode für Kinder und Jugendliche · Babykleidung · Spielwaren'],['e','Erdgeschoss','CDs und DVDs · Computer · Technik · Foto'],['u','Untergeschoss','Fundbüro · Sportartikel · Badekleidung · Restaurant · Café']];
+  $('#plan').innerHTML=F.map(f=>`<div><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+  const bg=['#fbf0d9','#efe7f8','#e4e9fb','#fbe3ee','#e3f0f3','#e2f1e6'];
+  const X=[['Bleistifte',['bleistift','gelb'],'4'],['Tomaten',['tomate','rot'],'4'],['Töpfe',['topf','blau'],'4'],['Sofas',['sofa','tuerkis'],'4'],['Handtücher',['handtuch','pink'],'4'],['Briefumschläge',['umschlag','beige'],'4'],['Zeitungen',['zeitung','weiß'],'4'],['Ringe',['ring','blau'],'3'],['Armbänder',['armband','rot'],'3'],['Lippenstifte',['lippenstift','rot'],'3'],
+    ['Herrenhemden',['hemd','blau'],'2'],['Damenröcke',['rock','rot'],'2'],['Stiefel',['stiefel','braun'],'2'],['Puppen',['puppe','pink'],'1'],['Teddybären',['teddy','braun'],'1'],['Handys',['handy','schwarz'],'e'],['Kameras',['kamera','schwarz'],'e'],['Fernseher',['fernseher','schwarz'],'e'],['CDs',['cd','violett'],'e'],
+    ['Badehosen',['badehose','blau'],'u'],['Fahrräder',['fahrrad','rot'],'u'],['Bälle',['ball','weiß'],'u'],['Rollschuhe',['rollschuhe','rot'],'u']];
+  sortGame($('#sortStock'),F.map((f,i)=>({k:f[0],t:f[1],bg:bg[i]})),X.map(([t,p,k])=>({t:pic(p)+`<span>${t}</span>`,ok:[k]})),3);
+})();
+/* C10 */
+(function(){
+  const Q=[['Entschuldigung, wo sind hier die Töpfe?','Töpfe finden Sie im Untergeschoss.'],['Haben Sie auch Kochbücher?','Ja, natürlich. Was für ein Buch suchen Sie denn?'],['Wo finde ich Computer?','Die Elektronikabteilung ist im dritten Stock.'],['Ich brauche eine Mütze.','Mützen sind gleich hier vorne. Welche Farbe möchten Sie?'],
+    ['Haben Sie noch andere Modelle?','Leider nicht. Neue Modelle kommen erst nächste Woche.'],['Ich suche etwas zum Lesen.','Da sind Sie hier falsch. Die Buchhandlung ist im Erdgeschoss.'],['Wo gibt es denn Sporthosen?','Sportkleidung ist im fünften Stock.']];
+  selLines('passt',Q.map(([q,a])=>({parts:[`<b>${q}</b><br>`,{a:[a],grp:'p'}]})),shuffle(Q.map(q=>q[1])));
+})();
+/* C11 */
+selLines('obw',[['Wo ist die Kasse? → Können Sie mir sagen, ','wo',' die Kasse ist?'],['Haben Sie Handschuhe? → Ich möchte wissen, ','ob',' Sie Handschuhe haben.'],['Wann öffnet der Laden? → Wissen Sie, ','wann',' der Laden öffnet?'],['Kann ich das anprobieren? → Ich möchte fragen, ','ob',' ich das anprobieren kann.'],
+  ['Wie viel kostet der Rock? → Sagen Sie mir bitte, ','wie viel',' der Rock kostet.'],['Gibt es hier ein Café? → Können Sie mir sagen, ','ob',' es hier ein Café gibt?'],['Welche Größe hat die Jacke? → Ich möchte wissen, ','welche',' Größe die Jacke hat.'],['Ist das Geschäft am Sonntag geöffnet? → Wissen Sie, ','ob',' das Geschäft am Sonntag geöffnet ist?']]
+  .map(([a,w,b],i)=>({parts:[`${i+1}. ${a}`,{a:[w]},b]})),['ob','wo','wann','wie viel','welche']);
+/* C12 */
+satzbau('sbC',[['Wo finde ich hier Farbstifte?','Ich möchte wissen, wo','ich hier Farbstifte finde','.',['hier ich Farbstifte finde']],['Wie komme ich zur Kasse?','Können Sie mir bitte sagen, wie','ich zur Kasse komme','?'],['Gibt es hier auch Hefte?','Könnten Sie mir sagen, ob','es hier auch Hefte gibt','?',['es auch hier Hefte gibt','hier es auch Hefte gibt']],
+  ['Haben Sie noch andere Modelle?','Ich möchte gern wissen, ob','Sie noch andere Modelle haben','.'],['Was kostet dieser Topf?','Sagen Sie mir bitte, was','dieser Topf kostet','.'],['Wann schließt der Supermarkt?','Wissen Sie, wann','der Supermarkt schließt','?'],['Kann ich mit Karte bezahlen?','Ich möchte fragen, ob','ich mit Karte bezahlen kann','.']]);
+/* C13 */
+typeGaps('hoef',[['Wo gibt es hier Süßigkeiten?<br>Ich möchte fragen, ','.',['wo es hier Süßigkeiten gibt','wo es Süßigkeiten hier gibt','wo es Süßigkeiten gibt']],['Wie lange ist das Geschäft geöffnet?<br>Ich möchte wissen, ','.','wie lange das Geschäft geöffnet ist'],['Gibt es auch ein billigeres Fahrrad?<br>Sagen Sie mir bitte, ','.','ob es auch ein billigeres Fahrrad gibt'],
+  ['Wann macht der Laden samstags zu?<br>Könnten Sie mir sagen, ','?',['wann der Laden samstags zumacht','wann samstags der Laden zumacht','wann der Laden am Samstag zumacht']],['Welche Farbe suchen Sie?<br>Können Sie mir bitte sagen, ','?','welche Farbe Sie suchen'],['Haben Sie heute keine Sonderangebote?<br>Ich möchte wissen, ','.',['ob Sie heute keine Sonderangebote haben','ob Sie heute Sonderangebote haben']]],'hoefCheck','hoefShow');
+/* C14 */
+(function(){
+  const O=['Ich suche ein Geschenk für meine Oma.','Nein, lieber etwas Praktisches.','Die Tassen sind hübsch.','Was kostet denn die gelbe?','Gut, die nehme ich.','Danke, gleichfalls!'];
+  const L=[['Verkäufer',['Guten Tag! Kann ich Ihnen helfen?']],['Alina',[{a:[O[0]],grp:'o'}]],['Verkäufer',['Möchten Sie vielleicht eine Duftkerze?']],['Alina',[{a:[O[1]],grp:'o'}]],['Verkäufer',['Dann schauen Sie mal hier: Tassen und Handtücher.']],['Alina',[{a:[O[2]],grp:'o'},' ',{a:[O[3]],grp:'o'}]],
+    ['Verkäufer',['Zwölf Rubel. Sie ist im Sonderangebot.']],['Alina',[{a:[O[4]],grp:'o'}]],['Verkäufer',['Die Kasse ist dort links. Einen schönen Tag noch!']],['Alina',[{a:[O[5]],grp:'o'}]]];
+  selLines('oma',L.map(([who,parts])=>({who,parts})),shuffle(O),L.map(([w,p])=>p.map(x=>typeof x==='string'?x:x.a[0]).join('')).join(' '));
+})();
+/* C15 */
+typeGaps('dana',[['Das EZ Dana hat','Geschäfte als das EZ Galleria.','mehr','viel'],['Das EZ Galleria hat','Geschäfte als das EZ Dana.','weniger','wenig'],['Das EZ Dana ist also','als das EZ Galleria.','größer','groß'],['Das EZ Galleria liegt im Stadtzentrum. Es liegt','als das EZ Dana.','verkehrsgünstiger','verkehrsgünstig'],
+  ['Das EZ Dana ist genauso lange offen','das EZ Galleria.','wie','wie / als'],['In beiden Einkaufszentren gibt es gleich','Cafés und Restaurants.','viele','viel'],['Ins Kino kann man nur im EZ','gehen.','Dana','Dana / Galleria']],'danaCheck','danaShow');
+
+/* ================= TEIL D ================= */
+const TEUER=[['fahrrad','rot','das Fahrrad',150,700],['computer','schwarz','der Computer',800,2600],['handy','blau','das Handy',180,1900],['staubsauger','rot','der Staubsauger',120,600],['gitarre','orange','die Gitarre',130,500],['kamera','schwarz','die Kamera',300,1500],['fernseher','schwarz','der Fernseher',400,2400],['sofa','tuerkis','das Sofa',500,2200],
+  ['mantel','beige','der Mantel',90,390],['stiefel','braun','die Stiefel',70,280],['uhr','braun','die Uhr',40,450],['kleid','rot','das Kleid',35,240],['ball','weiß','der Ball',21,69],['teddy','braun','der Teddybär',21,89]];
+function preisAufg(){const t=pick(TEUER);let r;do r=t[3]+Math.floor(Math.random()*(t[4]-t[3]));while(r%100<21||r%10===0||r%11===0||r%10===1);
+  const k=pick([0,49,85,95,99,39]);const u=r%10,z=Math.floor(r/10)%10;const base=r-r%100;const sw=base+u*10+z;
+  const o=new Set([r,sw,base+z*10+(u+3)%10,base+((z+2)%10||3)*10+u]);let n=1;while(o.size<4)o.add(r+10*n++);
+  const opts=shuffle([...o]);return {t,r,k,opts:opts.map(x=>preisZ(x,k)),ok:opts.indexOf(r)}}
+picQuiz('pqPreis',()=>{const p=preisAufg();const w=preisW(p.r,p.k);return {pic:cloth(p.t[0],{c:p.t[1]}),q:`<span style="font-size:17px">${w}</span>`,opts:p.opts,ok:p.ok,fb:`${preisZ(p.r,p.k)}`,say:w}},10);
+picQuiz('pqHoer',()=>{const p=preisAufg();const w=preisW(p.r,p.k);const pl=p.t[0]==='stiefel';const s=`${cap(p.t[2])} ${pl?'kosten':'kostet'} ${w}.`;return {pic:cloth(p.t[0],{c:p.t[1]}),q:`<button class="btn primary" data-sayit="${s}">🔊 Preis anhören</button>`,opts:p.opts,ok:p.ok,fb:s}},10);
+(function(){let its;function neu(){const n=()=>21+Math.floor(Math.random()*78),h=()=>(1+Math.floor(Math.random()*9))*100;
+    its=[n(),n(),h()+n(),h()+Math.floor(Math.random()*18)+2,h()+n(),1000*(1+Math.floor(Math.random()*9))+h()+n(),1000*n()+h(),1000*(10+Math.floor(Math.random()*9))+h()+n()].map(x=>[`<b>${zahl(x)}</b> =`,'',[String(x),x.toLocaleString('de-DE'),x.toLocaleString('de-DE').replace('.',' ')]]);
+    const o=$('#zahl');o.replaceWith(o.cloneNode(false));typeGaps('zahl',its,'zahlCheck','zahlShow');$('#zahlFb').textContent=''}
+  $('#zahlNeu').onclick=neu;neu();})();
+/* D4 */
+typeGaps('teurer',[['Schokolade: 5,30 – Bonbons: 2,60<br>Die Schokolade ist','als die Bonbons.','teurer','teuer'],['Kuli: 2,50 – Radiergummi: 0,80<br>Der Radiergummi ist','als der Kuli.','billiger','billig'],['Bleistift: 0,69 – Buntstift: 1,30<br>Der Bleistift kostet neunundsechzig','.','Kopeken'],
+  ['Freibadkarte: 10,00 – Schwimmbadkarte: 3,70<br>Die Freibadkarte ist teurer','die Schwimmbadkarte.','als','wie / als'],['Pulli: 45,00 – Hose: 45,00<br>Der Pulli ist genauso teuer','die Hose.','wie','wie / als'],['Eis: 2,40 – Lolli: 0,90<br>Das Eis ist','der Lolli.','teurer als','teuer']],'teurerCheck','teurerShow');
+/* D5 */
+(function(){
+  const N=[['Kuli','m','kuli','blau'],['Bleistift','m','bleistift','gelb'],['Radiergummi','m','radiergummi','rosa'],['Teddybär','m','teddy','braun'],['Hut','m','hut','braun'],['Apfel','m','apfel','rot'],['Brille','f','brille','schwarz'],['Lampe','f','lampe','gelb'],['Mappe','f','mappe','orange'],['Uhr','f','uhr','braun'],['Mütze','f','muetze','rot'],['Tomate','f','tomate','rot'],
+    ['Bonbon','n','bonbon','pink'],['Eis','n','eis','rosa'],['Poster','n','poster','blau'],['Heft','n','heft','grün'],['Buch','n','buch','rot'],['Lineal','n','lineal','gelb'],['Socken','p','socken','rot'],['Handschuhe','p','handschuhe','violett'],['Rollschuhe','p','rollschuhe','rot']];
+  const E={m:'einen',f:'eine',n:'eins',p:'welche'},K={m:'keinen',f:'keine',n:'keins',p:'keine'},Q={m:'einen ',f:'eine ',n:'ein ',p:''},NO={m:'einer',f:'eine',n:'eins'},NK={m:'keiner',f:'keine',n:'keins'};
+  picQuiz('pqEins',()=>{const x=pick(N),g=x[1],ja=Math.random()<.5,da=g!=='p'&&Math.random()<.3;
+    const v=pick(['Möchtest du','Brauchst du','Kaufst du']);const vi={'Möchtest du':'möchte','Brauchst du':'brauche','Kaufst du':'kaufe'}[v];
+    const q=da?`Ist da ${Q[g].replace('einen','ein')}${x[0]}?`:`${v} ${Q[g]}${x[0]}?`;const a=da?(ja?NO:NK)[g]:(ja?E:K)[g];
+    const opts=da?(ja?['einer','eine','eins','einen']:['keiner','keine','keins','keinen']):(ja?['einen','eine','eins','welche']:['keinen','keine','keins','kein']);
+    const st=da?(ja?'Ja, da ist':'Nein, da ist'):(ja?'Ja, ich '+vi:'Nein, ich '+vi);
+    return {pic:cloth(x[2],{c:x[3]}),q:`<span style="font-size:18px">♦ ${q}<br>● ${st} ___ .</span>`,opts,ok:opts.indexOf(a),fb:`${st} <b>${a}</b>.`,say:`${q} ${st} ${a}.`}},12);
+})();
+/* D6 */
+(function(){
+  const O=['Papa, ich brauche einen neuen Rucksack.','Der alte ist kaputt.','Ich habe aber kein Geld mehr.','Ein Buch und eine Kinokarte.','Und Lena hatte Geburtstag. Ich habe ihr ein Geschenk gekauft.','Danke, Papa!'];
+  const L=[['Max',[{a:[O[0]],grp:'g'}]],['Vater',['Warum denn?']],['Max',[{a:[O[1]],grp:'g'}]],['Vater',['Dann kauf dir doch einen. Du bekommst ja Taschengeld.']],['Max',[{a:[O[2]],grp:'g'}]],['Vater',['Was? Was hast du denn gekauft?']],['Max',[{a:[O[3]],grp:'g'}]],['Vater',['Und was noch?']],['Max',[{a:[O[4]],grp:'g'}]],['Vater',['Ach so. Na gut, hier hast du 30 Rubel.']],['Max',[{a:[O[5]],grp:'g'}]]];
+  selLines('geldaus',L.map(([who,parts])=>({who,parts})),shuffle(O),L.map(([w,p])=>p.map(x=>typeof x==='string'?x:x.a[0]).join('')).join(' '));
+})();
+/* D7 */
+const AF=['A','B','C','D','E','F'];
+selLines('bild1',[['Der Pullover ist zu klein.','D'],['Welcher Rock ist besser?','B'],['Gibt es die Hose auch in Größe 42?','C'],['Diese Jeans gefällt mir nicht.','F'],['Die Ärmel sind zu lang.','A'],['Die Jeans ist im Angebot.','E']].map(([s,a],i)=>({parts:[`${i+1}. ${s} → Bild `,{a:[a]}]})),AF);
+selLines('bild2',[['Welche Bluse steht mir besser?','B'],['Wo ist die Kasse? Ich möchte bezahlen.','E'],['Gibt es die Jacke auch in Schwarz?','F'],['Die Hose ist zu klein. Ich brauche eine Nummer größer.','C'],['Haben Sie den Rock auch in Größe 164?','D'],['Wo finde ich Wörterbücher?','A']].map(([s,a],i)=>({parts:[`${i+1}. ${s} → Bild `,{a:[a]}]})),AF);
+/* D8 */
+rfQuiz('rfComic',[{s:'Marta hat 20 Rubel dabei.',a:true},{s:'Marta muss noch zum Bäcker gehen.',a:true},{s:'Julia gefällt die Bluse in Rot.',a:false,fix:'Rot gefällt ihr nicht.'},{s:'Marta braucht Größe M.',a:false,fix:'Sie braucht Größe S.'},{s:'Die Bluse gibt es in Rosa und in Schwarz.',a:true},{s:'Marta probiert nur eine Bluse an.',a:false,fix:'Sie probiert beide an.'},{s:'Marta nimmt die schwarze Bluse.',a:true},{s:'Die Bluse kostet 40 Rubel.',a:false,fix:'Sie kostet nur 14,90 Rubel.'}]);
+/* D9 */
+sortGame($('#sortLisa'),[{k:'l',t:'👧 Lisa',bg:'#fbe3ee'},{k:'m',t:'👩 die Mutter',bg:'#e3f0f3'}],[['sammelt Modetipps','l'],['geht in Billigläden','m'],['hat Ordnung im Schrank','l'],['probiert Kleidung nie an','m'],['kauft ihre Kleidung selbst','l'],['wäscht alles zusammen','m'],['hat eine Liste von ihren Sachen','l'],['kauft Sachen, die ihr nicht passen','m'],['findet den Zeitungsartikel interessant','l']].map(([t,k])=>({t,ok:[k]})));
+selLines('absch',[['Lisa findet, dass ihre Mutter keinen Stil hat.','C'],['Lisa bewahrt den Artikel auf, denn er ist nützlich für sie.','D'],['Lisa ist sehr ordentlich mit ihren Sachen.','A'],['Die Mutter kauft unpassende Kleidung und geht nicht gut damit um.','B']].map(([s,a],i)=>({parts:[`${i+1}. ${s} → Abschnitt `,{a:[a]}]})),['A','B','C','D']);
+(function(){const O=['Man hat einen guten Geschmack.','Man kann nicht objektiv sagen, was schön ist.','Jeder braucht einen eigenen Stil.'];
+  $('#mcSprich').innerHTML=`<div class="rf-item mc"><span class="s">Was bedeutet das Sprichwort?</span>${O.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}<span class="fix"></span></div>`;
+  $('#mcSprich').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.mc');if(r.dataset.done)return;if(b.dataset.k==='1'){b.classList.add('ok');r.dataset.done=1;r.querySelector('.fix').textContent='→ по-русски: О вкусах не спорят.';addScore()}else{b.classList.add('bad');shake(b)}}})();
+/* D10 */
+satzbau('sbD',[['Welches Hemd steht mir besser?','Kannst du mir sagen, welches','Hemd mir besser steht','?'],['Wo kann ich das anprobieren?','Können Sie mir sagen, wo','ich das anprobieren kann','?'],['Wie findest du diese Schuhe?','Ich möchte gern wissen, wie','du diese Schuhe findest','.'],['Welchen Pullover soll ich nehmen?','Kannst du mir empfehlen, welchen','Pullover ich nehmen soll','?'],
+  ['Haben Sie den Mantel auch in Größe 42?','Können Sie mir bitte sagen, ob','Sie den Mantel auch in Größe 42 haben','?',['Sie den Mantel in Größe 42 auch haben','Sie auch den Mantel in Größe 42 haben']],['Gibt es den Anorak auch in Blau?','Ich möchte fragen, ob','es den Anorak auch in Blau gibt','.',['es auch den Anorak in Blau gibt','es den Anorak in Blau auch gibt']]]);
+/* D11 */
+typeGaps('direkt',[['Die Kundin fragt, wie ihr das Kleid steht.<br>','','Wie steht mir das Kleid'],['Der Mann fragt, wo hier die Herrenabteilung ist.<br>','','Wo ist hier die Herrenabteilung'],['Die Frau fragt, ob es den Pullover auch in Hellgrün gibt.<br>','',['Gibt es den Pullover auch in Hellgrün','Gibt es diesen Pullover auch in Hellgrün']],['Der Junge fragt, was die Postkarte kostet.<br>','','Was kostet die Postkarte'],
+  ['Die Verkäuferin fragt die Kundin, ob sie den Mantel anprobieren möchte.<br>','','Möchten Sie den Mantel anprobieren'],['Die Tochter fragt ihre Mutter, wie sie die braunen Schuhe findet.<br>','',['Wie findest du die braunen Schuhe','Mama, wie findest du die braunen Schuhe']]],'direktCheck','direktShow');
+/* D12 */
+(function(){
+  const Q=[['Guten Tag! Kann ich Ihnen helfen?','Ja, bitte. Ich suche einen Pullover.'],['Welche Größe brauchen Sie?','Größe 40, glaube ich.'],['Wie gefällt Ihnen dieser hier?','Sehr gut! Der ist wirklich schön.'],['Und was kostet der Pullover?','71 Rubel.'],['Gibt es ihn auch in Dunkelbraun?','Leider nein, nur in Hellbraun.'],['Darf ich ihn anprobieren?','Natürlich. Die Umkleidekabinen sind links.'],['Passt Ihnen die Größe?','Nein, er ist mir viel zu klein.'],['Steht mir die Farbe?','Ja, Sie sehen toll aus!']];
+  selLines('pulli',Q.map(([q,a])=>({parts:[`<b>${q}</b><br>`,{a:[a],grp:'p'}]})),shuffle(Q.map(q=>q[1])));
+})();
+/* D13 */
+sortGame($('#sortZwei'),[{k:'m',t:'🧥 der Mantel',bg:'#e4e9fb'},{k:'s',t:'👞 die Schuhe',bg:'#f4e8dc'}],[['Ich möchte gern einen Mantel in Größe 40.','m'],['Hier habe ich einen blauen.','m'],['Blau steht mir nicht. Haben Sie einen in Grün?','m'],['Ja, diesen hier. Gefällt er Ihnen?','m'],['Kann ich ihn mal anprobieren?','m'],['Ich hätte gern ein Paar braune Schuhe.','s'],['Größe 39, bitte.','s'],['Möchten Sie diese hier anprobieren?','s'],['Die sind sehr bequem. Die nehme ich.','s']].map(([t,k])=>({t,ok:[k]})));
+/* D14 */
+rfQuiz('rfEva',[{s:'Eva und Franziska fahren mit der Straßenbahn.',a:true},{s:'Eva trägt oft Hosen.',a:false,fix:'Sie zieht nie Hosen an.'},{s:'Franziska hat keine Geduld.',a:false,fix:'Franziska hat Geduld.'},{s:'Eva hat Angst vor dem Anprobieren.',a:true},{s:'Der Laden ist sehr groß.',a:false,fix:'Der Laden ist ziemlich klein.'},{s:'Eva gefällt ein rosa Hemd.',a:true},{s:'Franziska findet, dass helle Farben Eva gut stehen.',a:true},{s:'Am Ende ist Eva traurig.',a:false,fix:'Sie ist glücklich und lacht.'}]);
+/* D15 */
+selLines('tipps',[['🎭 Theater: Du ','solltest',' dir ein Kleid anziehen, denn im Theater ist man elegant.'],['👔 Konferenz: An deiner ','Stelle',' würde ich mir einen Anzug anziehen.'],['🏃 Sportunterricht: ','Zieh',' dir den Trainingsanzug an!'],['❄️ Winterspaziergang: Setz eine warme Mütze ','auf',', denn es ist kalt.'],['🎉 Party: Ich ','würde',' mir das bunte Hemd anziehen.'],['🏖️ Strand: Vergiss den Sonnenhut nicht, ','denn',' die Sonne scheint stark.']].map(([a,w,b])=>({parts:[a,{a:[w],grp:'t'},b]})),shuffle(['solltest','Stelle','Zieh','auf','würde','denn']));
+/* D16 */
+selLines('trend',[['Haben Sie kurz Zeit für ein paar ',['Fragen'],' zur Mode?',['Fragen','Hosen','Farben']],['Welche ',['Farbe'],' ist diesen Sommer in?',['Größe','Farbe','Frage']],['Grün! Das kann man gut für die ',['Arbeit'],' anziehen.',['Größe','Arbeit','Mütze']],['Auch für die Freizeit kann man sich Grün ',['kaufen'],'.',['kosten','kaufen','passen']],['Ist Grün auch Ihre ',['Lieblingsfarbe'],'?',['Lieblingsfarbe','Umkleidekabine','Handyrechnung']],['Nein, am liebsten ',['trage'],' ich Braun.',['spiele','trage','koste']]].map(([a,w,b,opts],i)=>({parts:[`${i+1}. ${a}`,{a:w,opts},b]})),[]);
+/* D17 */
+selLines('farben',[['energisch, entschlossen, manchmal hitzig','Rot'],['freundlich, optimistisch, aber unordentlich','Violett'],['klug, warmherzig, gesellig','Gelb'],['harmonisch, friedlich, ein bisschen schüchtern','Grün'],['clever, romantisch, sensibel','Pink'],['ruhig, kreativ, ehrlich','Blau'],['humorvoll, aktiv, treu','Orange']].map(([s,a],i)=>({parts:[`${i+1}. ${s} → `,{a:[a],grp:'f'}]})),['Rot','Violett','Gelb','Grün','Pink','Blau','Orange']);
 
 $('#heroArt').innerHTML=[['kleid','rot'],['hut','beige'],['hemd','blau','kariert'],['turnschuhe','grün'],['pullover','gelb','gestreift'],['schal','violett','gepunktet']].map(([p,c,pt])=>cloth(p,{c,p:pt,bg:false})).join('');
 fromHash();
